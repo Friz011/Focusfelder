@@ -94,24 +94,38 @@ function render(){
  document.querySelectorAll(".add button,#ownb").forEach(b=>b.disabled=!ready);
  $("undo").disabled=!ready||!d.m.length;$("end").disabled=!ready;
 }
+const SB="https://pubhhtjsxlpiddptfozk.supabase.co/rest/v1/fokus_offen",SBKEY="sb_publishable_EqgY1O_g1BCfc5fUz3UTVg_Ffw_p198";
+let chain=Promise.resolve();
+function sync(){chain=chain.then(async()=>{
+ const r=await fetch(SB+"?id=eq.1&select=data",{headers:{apikey:SBKEY},cache:"no-store"});
+ if(!r.ok)throw r.status;
+ const far=(await r.json())[0]?.data||{days:{}};let push=false;
+ for(const k in far.days){const a=S.days[k],b=far.days[k];if(!a||(b.u||0)>(a.u||0))S.days[k]=b}
+ for(const k in S.days){const a=S.days[k],b=far.days[k];if(!b||(a.u||0)>(b.u||0))push=true}
+ if((far.endU||0)>(S.endU||0)){S.end=far.end;S.endU=far.endU;$("end").value=S.end}else if((S.endU||0)>(far.endU||0))push=true;
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ if(push){const w=await fetch(SB,{method:"POST",headers:{apikey:SBKEY,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:1,data:S})});if(!w.ok)throw w.status}
+ $("status").textContent="Synchronisiert.";render();
+}).catch(e=>{$("status").textContent="Sync fehlgeschlagen"+(typeof e=="number"?" (Fehler "+e+")":"")+". Dein Stand ist auf diesem Gerät gespeichert."})}
 function save(id,data){
  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ if(!col)sync();
  if(col)queue=queue.then(()=>col.doc(id).set(data)).then(()=>{$("status").textContent="Gespeichert."}).catch(()=>{$("status").textContent="Speichern in der Cloud fehlgeschlagen. Der Stand liegt nur auf diesem Gerät."});
 }
-function change(fn){const k=key(new Date()),c=today(),d={m:[...c.m],t:c.t};fn(d);S.days[k]=d;save(k,d);render()}
+function change(fn){const k=key(new Date()),c=today(),d={m:[...c.m],t:c.t,u:Date.now()};fn(d);S.days[k]=d;save(k,d);render()}
 const add=m=>{if(m>0&&m<=600)change(d=>d.m.push(Math.round(m)))};
 document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{view=b.dataset.v;try{localStorage.setItem(KEY+"-view",view)}catch(e){}render()});
 document.querySelectorAll(".add button").forEach(b=>b.onclick=()=>add(+b.dataset.m));
 $("ownb").onclick=()=>{add(+$("own").value);$("own").value=""};
 $("undo").onclick=()=>change(d=>d.m.pop());
 for(const t of ["frei","arbeit"])$(t).onclick=()=>change(d=>d.t=t);
-$("end").onchange=()=>{if(!$("end").value)return;S.end=$("end").value;save("settings",{end:S.end});render()};
+$("end").onchange=()=>{if(!$("end").value)return;S.end=$("end").value;S.endU=Date.now();save("settings",{end:S.end});render()};
 function local(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.days)S=x}catch(e){}$("end").value=S.end}
 async function start(){
  render();
  const db=await window.claude?.use("db"),user=await window.claude?.use("user");
  const id=db&&user?await user.id():null;
- if(!id){local();ready=true;$("status").textContent="Wird nur auf diesem Gerät gespeichert.";return render()}
+ if(!id){local();ready=true;last=total(key(new Date()));$("status").textContent="Synchronisiere …";render();return sync()}
  col=db.collection("data/users/"+id);
  const timer=setTimeout(()=>{$("status").textContent="Laden dauert. Prüfe die Verbindung."},10000);
  col.onSnapshot(q=>{
@@ -124,7 +138,9 @@ async function start(){
 }
 $("exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="fokusfelder-"+key(new Date())+".json";a.click()};
 $("imp").onclick=()=>$("file").click();
-$("file").onchange=async()=>{const f=$("file").files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!x.days||!Object.values(x.days).every(d=>Array.isArray(d.m)&&d.m.every(Number.isFinite)))throw 0;S={days:{...S.days,...x.days},end:x.end||S.end};$("end").value=S.end;localStorage.setItem(KEY,JSON.stringify(S));last=total(key(new Date()));$("status").textContent="Sicherung geladen.";render()}catch(e){$("status").textContent="Das ist keine gültige Sicherungsdatei."}$("file").value=""};
+$("file").onchange=async()=>{const f=$("file").files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!x.days||!Object.values(x.days).every(d=>Array.isArray(d.m)&&d.m.every(Number.isFinite)))throw 0;for(const d of Object.values(x.days))d.u=Date.now();S={days:{...S.days,...x.days},end:x.end||S.end,endU:Date.now()};$("end").value=S.end;localStorage.setItem(KEY,JSON.stringify(S));last=total(key(new Date()));render();sync()}catch(e){$("status").textContent="Das ist keine gültige Sicherungsdatei."}$("file").value=""};
 start();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ready&&!col)sync()});
+addEventListener("online",()=>{if(ready&&!col)sync()});
 setInterval(render,30000);
 </script></body></html>

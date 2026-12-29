@@ -36,50 +36,72 @@ section{margin-top:22px}
 #week div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:.75rem;color:var(--mute)}
 #week i{display:block;background:var(--fill);border-radius:6px 6px 2px 2px;margin:3px 0;min-height:3px}
 label{display:flex;align-items:center;justify-content:space-between;gap:12px}label input{padding:0 12px}
+.track{position:relative;height:12px;background:var(--cell);border-radius:6px}#bar,#wbar{height:100%;background:var(--fill);border-radius:6px}#mark{position:absolute;top:-4px;width:4px;height:20px;background:var(--gold);transform:translateX(-50%)}
+#past{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}#past[hidden]{display:none}#past button{padding:0 14px}
+#week button{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:0;background:none;color:var(--mute);font-size:.75rem;font-weight:500}#week button[aria-pressed=true]{color:var(--ink);font-weight:800}
+.cfg label{margin-top:8px}.cfg input{max-width:60%}.cfg .line input{max-width:none}
+em{position:fixed;top:-12px;width:10px;height:14px;pointer-events:none;animation:fall 1.6s ease-in both}@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+.row.r3{grid-template-columns:repeat(3,1fr) 3.2em}.r3 .c{aspect-ratio:5/3}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
 </head><body><main>
 <div class="seg"><button id="frei">Freier Tag</button><button id="arbeit">Arbeitstag</button></div>
 <h1><span id="sum">0</span> <small>von <span id="goal"></span> min</small></h1>
+<div id="past" hidden><b id="pasttxt"></b><button id="back">Zu heute</button></div>
+<div id="pace"><div class="track"><div id="bar"></div><div id="mark"></div></div><p id="pacetxt"></p></div>
 <p id="next" aria-live="polite"></p>
+<p id="rec"></p>
 <p id="buf"></p>
 <div class="seg views"><button data-v="felder">Felder</button><button data-v="stadt">Stadt</button><button data-v="kolben">Kolben</button></div>
 <section id="grid"></section>
 <div class="add"><button data-m="20">+20</button><button data-m="40">+40</button><button data-m="60">+60</button></div>
 <div class="line"><input id="own" type="number" inputmode="numeric" min="1" max="600" placeholder="Genaue Minuten"><button id="ownb">Eintragen</button><button id="undo">Zurück</button></div>
 <p id="status">Lade deinen Stand …</p>
-<section><h2>Letzte 7 Tage</h2><div id="week"></div><p id="best"></p></section>
-<section><label>Tagesende <input id="end" type="time" value="22:00"></label></section>
+<section><p id="wtxt"></p><div class="track"><div id="wbar"></div></div></section>
+<section><h2>Letzte 7 Tage (antippen zum Nachtragen)</h2><div id="week"></div><p id="best"></p></section>
+<section class="cfg"><h2>Einstellungen</h2><p>Etappen freier Tag (min)</p><div class="line"><input type="number" inputmode="numeric" data-g="frei-0" aria-label="Etappe 1 freier Tag"><input type="number" inputmode="numeric" data-g="frei-1" aria-label="Etappe 2 freier Tag"><input type="number" inputmode="numeric" data-g="frei-2" aria-label="Etappe 3 freier Tag"></div><label>Tagesbeginn freier Tag <input id="s-frei" type="time"></label><p>Etappen Arbeitstag (min)</p><div class="line"><input type="number" inputmode="numeric" data-g="arbeit-0" aria-label="Etappe 1 Arbeitstag"><input type="number" inputmode="numeric" data-g="arbeit-1" aria-label="Etappe 2 Arbeitstag"><input type="number" inputmode="numeric" data-g="arbeit-2" aria-label="Etappe 3 Arbeitstag"></div><label>Tagesbeginn Arbeitstag <input id="s-arbeit" type="time"></label><label>Wochenziel (min) <input id="wgoal" type="number" inputmode="numeric"></label><label>Tagesende <input id="end" type="time" value="22:00"></label></section>
 <section><h2>Sicherung</h2><div class="line"><button id="exp">Sicherung speichern</button><button id="imp">Laden</button><input id="file" type="file" accept=".json" hidden></div></section>
 </main>
 <script>
 const $=id=>document.getElementById(id),KEY="fokusfelder";
-const GOALS={frei:[240,360,480],arbeit:[60,90,120]};
 let S={days:{},end:"22:00"},ready=false,col=null,queue=Promise.resolve(),last=0;
 const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const total=k=>(S.days[k]?.m||[]).reduce((a,b)=>a+b,0);
-function today(){const d=new Date(),k=key(d);return S.days[k]||{m:[],t:(k<="2027-01-03"||d.getDay()%6==0)?"frei":"arbeit"}}
+let sel=null;
+const DEF={goals:{frei:[300,450,600],arbeit:[60,90,120]},week:1500,start:{frei:"08:00",arbeit:"17:00"}};
+const C=()=>S.cfg||DEF,cur=()=>sel||key(new Date()),mins=t=>{const [h,m]=t.split(":").map(Number);return h*60+m};
+function today(){const k=cur(),d=new Date(k+"T12:00");return S.days[k]||{m:[],t:(k<="2027-01-03"||d.getDay()%6==0)?"frei":"arbeit"}}
 const fmt=m=>m+" min";
 let view="felder";try{view=localStorage.getItem(KEY+"-view")||view}catch(e){}
 function city(cells,s){let h="";for(let i=0;i<cells;i+=5){let f="";for(let j=i;j<i+5&&j<cells;j++){const p=Math.max(0,Math.min(1,(s-j*20)/20))*100;f+=`<b class="${p?"on":""}${s>last&&p&&(j+1)*20>last?" new":""}" style="--p:${p}%"></b>`}const end=Math.min(cells,i+5)*20;h+=`<div class="house${s>=end?" ok":""}"><div>${f}</div>${end}</div>`}return `<div class="city">${h}</div>`}
 function flask(s,goal,g){const y=v=>232-Math.min(1,v/goal)*222,p="M75 10H125V80L185 215Q195 232 175 232H25Q5 232 15 215L75 80Z";return `<svg class="flask" viewBox="0 0 240 240" role="img" aria-label="${s} von ${goal} Minuten im Kolben"><clipPath id="k"><path d="${p}"/></clipPath><path d="${p}" fill="var(--cell)"/><g clip-path="url(#k)"><rect class="${s>last?"rise":""}" x="0" y="${y(s)}" width="200" height="240" fill="var(${s>=goal?"--gold":"--fill"})"/></g><path d="${p}" fill="none" stroke="var(--ink)" stroke-width="4"/>${g.map(v=>`<path d="M190 ${y(v)}h12" stroke="var(--ink)" stroke-width="2"/><text x="208" y="${y(v)+5}" font-size="14" fill="var(--mute)">${v}</text>`).join("")}</svg>`}
 function render(){
- const d=today(),g=GOALS[d.t],goal=g[2],s=total(key(new Date()));
+ const d=today(),g=C().goals[d.t],goal=g[2],s=total(cur()),now=new Date(),dt=new Date(cur()+"T12:00");
+ $("past").hidden=!sel;$("pasttxt").textContent="Du trägst nach für "+dt.toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"numeric"});
+ const nm=now.getHours()*60+now.getMinutes(),a=mins(C().start[d.t]),b=mins(S.end),soll=b>a?Math.round(goal*Math.max(0,Math.min(1,(nm-a)/(b-a)))):goal,diff=s-soll;
+ $("pace").hidden=!!sel;$("bar").style.width=Math.min(100,s/goal*100)+"%";$("mark").style.left=Math.min(100,soll/goal*100)+"%";
+ $("pacetxt").textContent=diff>=0?diff+" min vor dem Plan":-diff+" min hinter dem Plan";
+ let rec=0;for(const k in S.days)if(k!=cur()&&new Date(k+"T12:00").getDay()==dt.getDay())rec=Math.max(rec,total(k));
+ const wd=dt.toLocaleDateString("de-DE",{weekday:"long"});
+ $("rec").textContent=!rec?"":s>rec?"Neuer Rekord für einen "+wd+"!":"Noch "+(rec-s+1)+" min bis zum neuen "+wd+"-Rekord.";
+ let ws=0;for(let i=0;i<=(now.getDay()+6)%7;i++){const x=new Date();x.setDate(x.getDate()-i);ws+=total(key(x))}
+ $("wtxt").textContent="Diese Woche: "+ws+" von "+C().week+" min";$("wbar").style.width=Math.min(100,ws/C().week*100)+"%";
  $("sum").textContent=s;$("goal").textContent=goal;
  for(const t of ["frei","arbeit"]){$(t).setAttribute("aria-pressed",d.t==t);$(t).disabled=!ready}
  const n=g.find(x=>x>s);
  $("next").textContent=n?"Noch "+(n-s)+" min bis zur Etappe "+n+".":"Tagesziel geschafft. Alles ab jetzt ist Bonus"+(s>goal?": +"+(s-goal)+" min":"")+".";
  const [h,mi]=S.end.split(":").map(Number),e=new Date();e.setHours(h,mi,0,0);
  const rest=Math.max(0,Math.floor((e-new Date())/60000)),open=n?n-s:0;
- $("buf").textContent=fmt(rest)+" bis "+S.end+" Uhr"+(!n?".":rest>=open?", davon "+fmt(rest-open)+" Puffer für die nächste Etappe.":". Die nächste Etappe passt nicht mehr ganz, jede Minute zählt trotzdem.");
+ $("buf").hidden=!!sel;$("buf").textContent=fmt(rest)+" bis "+S.end+" Uhr"+(!n?".":rest>=open?", davon "+fmt(rest-open)+" Puffer für die nächste Etappe.":". Die nächste Etappe passt nicht mehr ganz, jede Minute zählt trotzdem.");
  const cells=Math.ceil(Math.max(goal,s)/20);let html="";
- for(let i=0;i<cells;i+=5){
-  const end=Math.min(cells,i+5);let row="";
-  for(let j=i;j<i+5;j++){
+ const per=d.t=="arbeit"?3:5;
+ for(let i=0;i<cells;i+=per){
+  const end=Math.min(cells,i+per);let row="";
+  for(let j=i;j<i+per;j++){
    const p=Math.max(0,Math.min(1,(s-j*20)/20))*100;
    row+=j<end?`<div class="c${s>last&&p>0&&(j+1)*20>last?" new":""}" style="--p:${p}%"></div>`:"<div></div>";
   }
-  html+=`<div class="row${s>=end*20?" ok":""}">${row}<span>${end*20}</span></div>`;
+  html+=`<div class="row r${per}${s>=end*20?" ok":""}">${row}<span>${end*20}</span></div>`;
  }
  if(view=="stadt")html=city(cells,s);if(view=="kolben")html=flask(s,goal,g);
  document.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==view));
@@ -87,7 +109,7 @@ function render(){
  let week="",best=0;
  const max=Math.max(120,...Object.keys(S.days).map(total));
  for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const v=total(key(x));
-  week+=`<div>${v||""}<i style="height:${v/max*80}px"></i>${x.toLocaleDateString("de-DE",{weekday:"short"})}</div>`}
+  week+=`<button data-k="${key(x)}" aria-pressed="${key(x)==cur()}">${v||""}<i style="height:${v/max*80}px"></i>${x.toLocaleDateString("de-DE",{weekday:"short"})}</button>`}
  $("week").innerHTML=week;
  for(const k in S.days)best=Math.max(best,total(k));
  $("best").textContent=best?"Bester Tag bisher: "+best+" min.":"Dein erster Eintrag setzt den Bestwert.";
@@ -102,7 +124,7 @@ function sync(){chain=chain.then(async()=>{
  const far=(await r.json())[0]?.data||{days:{}};let push=false;
  for(const k in far.days){const a=S.days[k],b=far.days[k];if(!a||(b.u||0)>(a.u||0))S.days[k]=b}
  for(const k in S.days){const a=S.days[k],b=far.days[k];if(!b||(a.u||0)>(b.u||0))push=true}
- if((far.endU||0)>(S.endU||0)){S.end=far.end;S.endU=far.endU;$("end").value=S.end}else if((S.endU||0)>(far.endU||0))push=true;
+ if((far.endU||0)>(S.endU||0)){S.end=far.end;S.cfg=far.cfg||S.cfg;S.endU=far.endU;fill()}else if((S.endU||0)>(far.endU||0))push=true;
  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
  if(push){const w=await fetch(SB,{method:"POST",headers:{apikey:SBKEY,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:1,data:S})});if(!w.ok)throw w.status}
  $("status").textContent="Synchronisiert.";render();
@@ -112,15 +134,25 @@ function save(id,data){
  if(!col)sync();
  if(col)queue=queue.then(()=>col.doc(id).set(data)).then(()=>{$("status").textContent="Gespeichert."}).catch(()=>{$("status").textContent="Speichern in der Cloud fehlgeschlagen. Der Stand liegt nur auf diesem Gerät."});
 }
-function change(fn){const k=key(new Date()),c=today(),d={m:[...c.m],t:c.t,u:Date.now()};fn(d);S.days[k]=d;save(k,d);render()}
+function change(fn){const k=cur(),c=today(),d={m:[...c.m],t:c.t,u:Date.now()},before=total(k);fn(d);S.days[k]=d;save(k,d);render();
+ if(!sel&&C().goals[d.t].some(g=>before<g&&total(k)>=g))party()}
+function party(){navigator.vibrate?.([80,60,80,60,200]);if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ for(let i=0;i<40;i++){const e=document.createElement("em");e.style.cssText=`left:${Math.random()*100}vw;background:${["#ffc247","#7d8bff","#ff6b8a"][i%3]};animation-delay:${Math.random()*.4}s`;document.body.append(e);setTimeout(()=>e.remove(),2200)}}
+$("week").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;sel=b.dataset.k==key(new Date())?null:b.dataset.k;last=total(cur());render();if(sel)scrollTo({top:0,behavior:"smooth"})};
+$("back").onclick=()=>{sel=null;last=total(cur());render()};
+function fill(){const c=C();document.querySelectorAll("[data-g]").forEach(i=>{const [t,n]=i.dataset.g.split("-");i.value=c.goals[t][n]});$("wgoal").value=c.week;for(const t in c.start)$("s-"+t).value=c.start[t];$("end").value=S.end}
+function settings(){const c={goals:{},week:+$("wgoal").value,start:{}};
+ for(const t of ["frei","arbeit"]){c.goals[t]=[0,1,2].map(n=>Math.round(+document.querySelector(`[data-g="${t}-${n}"]`).value)).sort((a,b)=>a-b);c.start[t]=$("s-"+t).value}
+ if(!$("end").value||!c.start.frei||!c.start.arbeit||!(c.week>0)||![...c.goals.frei,...c.goals.arbeit].every(v=>v>0&&v<=1440))return fill();
+ S.cfg=c;S.end=$("end").value;S.endU=Date.now();save("settings",{end:S.end});fill();render()}
 const add=m=>{if(m>0&&m<=600)change(d=>d.m.push(Math.round(m)))};
 document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{view=b.dataset.v;try{localStorage.setItem(KEY+"-view",view)}catch(e){}render()});
 document.querySelectorAll(".add button").forEach(b=>b.onclick=()=>add(+b.dataset.m));
 $("ownb").onclick=()=>{add(+$("own").value);$("own").value=""};
 $("undo").onclick=()=>change(d=>d.m.pop());
 for(const t of ["frei","arbeit"])$(t).onclick=()=>change(d=>d.t=t);
-$("end").onchange=()=>{if(!$("end").value)return;S.end=$("end").value;S.endU=Date.now();save("settings",{end:S.end});render()};
-function local(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.days)S=x}catch(e){}$("end").value=S.end}
+document.querySelectorAll(".cfg input").forEach(i=>i.onchange=settings);
+function local(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.days)S=x}catch(e){}fill()}
 async function start(){
  render();
  const db=await window.claude?.use("db"),user=await window.claude?.use("user");
@@ -138,7 +170,7 @@ async function start(){
 }
 $("exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="fokusfelder-"+key(new Date())+".json";a.click()};
 $("imp").onclick=()=>$("file").click();
-$("file").onchange=async()=>{const f=$("file").files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!x.days||!Object.values(x.days).every(d=>Array.isArray(d.m)&&d.m.every(Number.isFinite)))throw 0;for(const d of Object.values(x.days))d.u=Date.now();S={days:{...S.days,...x.days},end:x.end||S.end,endU:Date.now()};$("end").value=S.end;localStorage.setItem(KEY,JSON.stringify(S));last=total(key(new Date()));render();sync()}catch(e){$("status").textContent="Das ist keine gültige Sicherungsdatei."}$("file").value=""};
+$("file").onchange=async()=>{const f=$("file").files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!x.days||!Object.values(x.days).every(d=>Array.isArray(d.m)&&d.m.every(Number.isFinite)))throw 0;for(const d of Object.values(x.days))d.u=Date.now();S={days:{...S.days,...x.days},end:x.end||S.end,cfg:x.cfg||S.cfg,endU:Date.now()};fill();localStorage.setItem(KEY,JSON.stringify(S));last=total(key(new Date()));render();sync()}catch(e){$("status").textContent="Das ist keine gültige Sicherungsdatei."}$("file").value=""};
 start();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ready&&!col)sync()});
 addEventListener("online",()=>{if(ready&&!col)sync()});

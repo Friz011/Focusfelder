@@ -77,7 +77,7 @@ em{position:fixed;top:-12px;width:10px;height:14px;pointer-events:none;animation
 #pacetxt,#mark{display:none}#race{background:none;padding:0;margin:10px 0 0}#race div{display:block;margin:0 0 8px}#race u i{background:#f97316}#race small{display:block;color:var(--mute);margin-top:2px}#race button{width:100%;font-size:.85rem}
 #week{height:230px}#week i{width:52%;align-self:center}#week.m i{width:80%}
 #bar{background:var(--gold)}#race u{height:12px;border-radius:6px}#race .foe u i{background:#8b5cf6}#race .week u i{background:var(--mute)}#tsetup span{flex:none}#tsetup input{max-width:4.5em}
-main.noq #quote,main.noh #hero{display:none}
+main.nob #buf,main.noq #quote,main.noh #hero{display:none}
 .foer{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;margin:4px 0;border-radius:10px;background:var(--card);border:2px solid transparent}.foer small{color:var(--mute);text-align:right}.foer.done{opacity:.65}.foer.now{border-color:var(--gold);font-weight:700}.foer.lock{color:var(--mute)}
 #dwin label{flex:1;margin:0;gap:4px;min-width:0}#dwin input{width:100%;min-width:0;padding:0 6px}#dwin button{flex:none;padding:0 14px}
 h1{font-size:1.1rem;margin:12px 0 6px}h1 small{color:var(--mute)}
@@ -104,8 +104,6 @@ main.vizopen>:not(.viz):not(:first-child),main:not(.vizopen)>.views,main:not(.vi
 <div class="seg views viz"><button data-v="felder" data-en="Blocks">Felder</button><button data-v="stadt" data-en="City">Stadt</button><button data-v="kolben" data-en="Flask">Kolben</button></div>
 <p class="viz" id="cheer" role="status"></p>
 <section class="viz" id="grid"></section>
-<div class="add viz"><button data-m="1">+1</button><button data-m="5">+5</button><button data-m="20">+20</button><button data-m="40">+40</button><button data-m="60">+60</button></div>
-<div class="line viz"><input id="own" type="number" inputmode="numeric" min="1" max="600" placeholder="Genaue Minuten" data-enp="Exact minutes"><button id="ownb" data-en="Add">Eintragen</button><button id="undo" data-en="Undo">Zurück</button></div>
 <blockquote id="quote" aria-live="polite"><p id="qtext"></p><footer id="qby"></footer></blockquote>
 <details id="hero"><summary><small data-en="Inspiration of the day">Inspiration des Tages</small><b id="hname"></b><span id="hwork"></span></summary><p id="hstory"></p></details>
 <p id="status"></p>
@@ -128,8 +126,8 @@ main.vizopen>:not(.viz):not(:first-child),main:not(.vizopen)>.views,main:not(.vi
 <section><h2 data-en="Competition">Wettkampf</h2>
 <label><span data-en="Show last week">Letzte Woche zeigen</span><input type="checkbox" id="ghost"></label>
 <label><span data-en="Show rival (your past self)">Rivale zeigen (früheres Ich)</span><input type="checkbox" id="rival"></label>
-<div class="seg"><button data-l="0">Auto</button><button data-l="1" data-en="Easy">Leicht</button><button data-l="2" data-en="Medium">Mittel</button><button data-l="3" data-en="Hard">Schwer</button><button data-l="4">Prime</button></div><button id="roll" data-en="🎲 Another opponent">🎲 Anderer Gegner</button><p data-en="Auto: one opponent per category. Beat their daily total to unlock the next one.">Auto: ein Gegner je Kategorie. Schlag seinen Tageswert, um den nächsten freizuschalten.</p></section>
-<section><label><span data-en="Show quote">Zitat zeigen</span><input type="checkbox" id="showq"></label><label><span data-en="Show inspiration of the day">Inspiration des Tages zeigen</span><input type="checkbox" id="showh"></label></section>
+<div class="seg"><button data-l="0">Auto</button><button data-l="1" data-en="Easy">Leicht</button><button data-l="2" data-en="Medium">Mittel</button><button data-l="3" data-en="Hard">Schwer</button><button data-l="4">GOAT</button></div><button id="roll" data-en="🎲 Another opponent">🎲 Anderer Gegner</button><p data-en="Auto: one opponent per category. Beat their daily total to unlock the next one.">Auto: ein Gegner je Kategorie. Schlag seinen Tageswert, um den nächsten freizuschalten.</p></section>
+<section><label><span data-en="Show quote">Zitat zeigen</span><input type="checkbox" id="showq"></label><label><span data-en="Show inspiration of the day">Inspiration des Tages zeigen</span><input type="checkbox" id="showh"></label><label><span data-en="Show time left today">Restzeit heute zeigen</span><input type="checkbox" id="showt"></label></section>
 <section><label><span data-en="Show times in hours">Zeiten in Stunden zeigen</span><input type="checkbox" id="hrs"></label></section>
 <section><h2 data-en="Language">Sprache</h2><div class="seg"><button id="lang"></button></div></section>
 <section class="cfg"><h2 data-en="Settings">Einstellungen</h2><p data-en="Levels on a day off (min)">Stufen freier Tag (min)</p><div class="line"><input type="number" inputmode="numeric" data-g="frei-0" aria-label="Stufe 1 freier Tag" data-ena="Level 1, day off"><input type="number" inputmode="numeric" data-g="frei-1" aria-label="Stufe 2 freier Tag" data-ena="Level 2, day off"><input type="number" inputmode="numeric" data-g="frei-2" aria-label="Stufe 3 freier Tag" data-ena="Level 3, day off"></div><label><span data-en="Day start, day off">Tagesbeginn freier Tag</span> <input id="s-frei" type="time"></label><p data-en="Levels on a workday (min)">Stufen Arbeitstag (min)</p><div class="line"><input type="number" inputmode="numeric" data-g="arbeit-0" aria-label="Stufe 1 Arbeitstag" data-ena="Level 1, workday"><input type="number" inputmode="numeric" data-g="arbeit-1" aria-label="Stufe 2 Arbeitstag" data-ena="Level 2, workday"><input type="number" inputmode="numeric" data-g="arbeit-2" aria-label="Stufe 3 Arbeitstag" data-ena="Level 3, workday"></div><label><span data-en="Day start, workday">Tagesbeginn Arbeitstag</span> <input id="s-arbeit" type="time"></label><label><span data-en="Weekly goal (min)">Wochenziel (min)</span> <input id="wgoal" type="number" inputmode="numeric"></label><label><span data-en="Day ends">Tagesende</span> <input id="end" type="time" value="22:00"></label></section>
@@ -180,29 +178,29 @@ function doneBy(d,n,w0,w1){let sum=0;d.m.forEach((v,i)=>{const t=d.at?.[i];if(t=
  sum+=v*Math.max(0,Math.min(e,n,w1)-Math.max(f,w0))/len});return Math.round(sum)}
 // level 0 = roster: one past day per category, fought from weakest to strongest
 function firstAt(d,w0,w1){let first=null;d.m.forEach((v,i)=>{const t=d.at?.[i];if(t==null)return;let f=d.from?.[i];if(f==null)f=Math.max(0,t-v);if((t<f?t+1440:t)<=w0||f>=w1)return;f=Math.max(f,w0);if(first==null||f<first)first=f});return first}
-function roster(pool,mine,w0,w1,seed){const names=[...new Set(pool.map(x=>nickname(x.v)))];
- const list=names.map((m,i)=>{const c=pool.filter(x=>nickname(x.v)==m);return c[(seed+i)%c.length]});
- let i=list.findIndex(x=>mine<=x.v);if(i<0)i=list.length-1;return{...list[i],w0,w1,n:i+1,list}}
+function roster(pool,mine,w0,w1,seed){const g=primeDay(),goat=pool.find(x=>x.k==g),rest=pool.filter(x=>x.k!=g),names=[...new Set(rest.map(x=>nickname(x.v)))];
+ const list=names.map((m,i)=>{const c=rest.filter(x=>nickname(x.v)==m);return c[(seed+i)%c.length]});
+ if(goat)list.push(goat);let i=list.findIndex(x=>mine<=x.v);if(i<0)i=list.length-1;return{...list[i],w0,w1,n:i+1,list}}
 function pastSelf(type,mine){const w0=mins(ST()),w1=mins(EN()),now=key(new Date());
  let pool=[];for(const k in S.days){if(k>=now)continue;const v=doneBy(S.days[k],2880,w0,w1);if(v>0)pool.push({k,v,d:S.days[k]})}
  if(!pool.length)return null;pool.sort((x,y)=>x.v-y.v||x.k.localeCompare(y.k));const top=pool[pool.length-1],seed=dayNo()*7919+(riv.roll||0)*131;
  if(riv.level==0)return roster(pool,mine,w0,w1,seed);
  const solid=pool.filter(x=>x.v>=40);if(solid.length>=10&&riv.level<4)pool=solid;
  const [lo,hi]={1:[0,.3],2:[.4,.65],3:[.8,.95],4:[1,1]}[riv.level],i0=Math.min(pool.length-1,Math.floor(lo*pool.length)),i1=Math.max(i0+1,Math.ceil(hi*pool.length));
- return{...(riv.level==4?top:pool[i0+seed%(i1-i0)]),w0,w1,prime:riv.level==4}}
+ return{...(riv.level==4?pool.find(x=>x.k==primeDay())||top:pool[i0+seed%(i1-i0)]),w0,w1,prime:riv.level==4}}
 const ST=()=>{const d=today();return d.ws||C().start[entry(cur())?.length?"frei":d.t]},EN=()=>today().we||S.end;
 function race(s,scale){const now=new Date(),nm=now.getHours()*60+now.getMinutes(),rows=[];
  const line=(cls,name,v,info)=>rows.push(`<div class="${cls}"><span><b>${name}</b> · ${v} min</span><u><i style="width:${Math.min(100,v/scale*100)}%"></i></u><small>${info}</small></div>`);
  const date=k=>new Date(k+"T12:00").toLocaleDateString(loc(),{day:"2-digit",month:"2-digit",year:"numeric"});
- if(riv.rival){const d0=today(),type=d0.t,a=mins(ST()),b=mins(EN()),mine=Math.max(0,s-(doneBy(d0,2880,0,2880)-doneBy(d0,2880,a,b))),x=pastSelf(type,mine);if(x){const n=" ("+ST()+"–"+EN()+")",prime=x.prime||x.k==primeDay(type);
-   line("foe",(prime?"Prime Fraol":nickname(x.v))+(riv.level==0?L(" · Gegner "," · Opponent ")+x.n:"")+L(" · Alter: "," · Age: ")+ageOn(x.k),doneBy(x.d,nm,x.w0,x.w1),L("vom ","from ")+date(x.k)+L(" · Endstand "," · finished ")+x.v+" min"+n+" · "+(mine>x.v?L("geschlagen ✓","beaten ✓"):L("noch "+(x.v-mine+1)+" min zum Schlagen",(x.v-mine+1)+" min to beat"))+(doneBy(x.d,nm,x.w0,x.w1)?"":L(" · erster Fokus um "," · first focus at ")+hhmm(firstAt(x.d,x.w0,x.w1))+(firstAt(x.d,x.w0,x.w1)>nm?" (in "+(firstAt(x.d,x.w0,x.w1)-nm<60?firstAt(x.d,x.w0,x.w1)-nm+" min":dur(firstAt(x.d,x.w0,x.w1)-nm))+")":"")))
-   if(x.list)x.list.forEach((o,i)=>{const done=mine>o.v,now=!done&&i==x.n-1;rows.push(`<div class="foer ${done?"done":now?"now":"lock"}"><span>${done?"✓":now?"⚔️":"🔒"} ${nickname(o.v)} · ${L("Alter","Age")} ${ageOn(o.k)}</span><small>${done?L("besiegt","defeated")+" · "+date(o.k)+" · "+o.v+" min":now?L("aktuell","current")+" · "+date(o.k):""}</small></div>`)})}
+ if(riv.rival){const d0=today(),type=d0.t,a=mins(ST()),b=mins(EN()),mine=Math.max(0,s-(doneBy(d0,2880,0,2880)-doneBy(d0,2880,a,b))),x=pastSelf(type,mine);if(x){const n=" ("+ST()+"–"+EN()+")",goat=x.k==primeDay();
+   line("foe",nickname(x.v,x.k)+(riv.level==0?L(" · Gegner "," · Opponent ")+x.n:"")+L(" · Alter: "," · Age: ")+ageOn(x.k),doneBy(x.d,nm,x.w0,x.w1),L("vom ","from ")+date(x.k)+L(" · Endstand "," · finished ")+x.v+" min"+n+" · "+(mine>x.v?L("geschlagen ✓","beaten ✓"):L("noch "+(x.v-mine+1)+" min zum Schlagen",(x.v-mine+1)+" min to beat"))+(doneBy(x.d,nm,x.w0,x.w1)?"":L(" · erster Fokus um "," · first focus at ")+hhmm(firstAt(x.d,x.w0,x.w1))+(firstAt(x.d,x.w0,x.w1)>nm?" (in "+(firstAt(x.d,x.w0,x.w1)-nm<60?firstAt(x.d,x.w0,x.w1)-nm+" min":dur(firstAt(x.d,x.w0,x.w1)-nm))+")":"")))
+   if(x.list)x.list.forEach((o,i)=>{const done=mine>o.v,now=!done&&i==x.n-1;rows.push(`<div class="foer ${done?"done":now?"now":"lock"}"><span>${done?"✓":now?"⚔️":"🔒"} ${nickname(o.v,o.k)} · ${L("Alter","Age")} ${ageOn(o.k)}</span><small>${done?L("besiegt","defeated")+" · "+date(o.k)+" · "+o.v+" min":now?L("aktuell","current")+" · "+date(o.k):""}</small></div>`)})}
   else rows.push(`<small>${L("Noch keine passenden Tage mit Uhrzeit.","No matching days with times yet.")}</small>`)}
  if(riv.ghost){const w=new Date();w.setHours(12);w.setDate(w.getDate()-7);const k=key(w),d=S.days[k];if(d&&total(k))line("week",L("Du vor 1 Woche","You last week"),doneBy(d,nm,0,2880),date(k))}
  return rows.join("")}
 const ageOn=k=>+k.slice(0,4)-1997-(k.slice(5)<"07-20"?1:0);
-const nickname=v=>[[60,"Warm-up Fraol"],[100,"Steady Fraol"],[160,"Focused Fraol"],[240,"Hustle Fraol"],[360,"Beast Fraol"],[500,"Monk Fraol"],[Infinity,"Legend Fraol"]].find(([max])=>v<max)[1];
-function primeDay(type){const w0=mins(ST()),w1=mins(EN());let best=0,day="";for(const k in S.days){if(k>=key(new Date()))continue;const v=doneBy(S.days[k],2880,w0,w1);if(v>best||v==best&&k>day){best=v;day=k}}return day}
+const nickname=(v,k)=>k&&k==primeDay()?"GOAT":[[60,"Sleepy"],[100,"Awake"],[160,"Locked-in"],[240,"Driven"],[360,"Relentless"],[500,"Unstoppable"],[Infinity,"Prime"]].find(([max])=>v<max)[1];
+function primeDay(){const w0=mins(ST()),w1=mins(EN());let best=0,day="";for(const k in S.days){if(k>=key(new Date())||!doneBy(S.days[k],2880,w0,w1))continue;const v=total(k);if(v>best||v==best&&k>day){best=v;day=k}}return day}
 function showRiv(){$("ghost").checked=riv.ghost;$("rival").checked=riv.rival;document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.l==riv.level))}
 let period="week",off=0,cheer=null,hm=new Date(new Date().getFullYear(),new Date().getMonth(),1),yearly=false;
 const dayNo=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
@@ -234,7 +232,7 @@ async function awake(){try{if(T&&!T.confirm&&!document.hidden){if(!lock||lock.re
 function sinceText(){if(T)return"";let t=0,day="";for(const k in S.days){const d=S.days[k];if(!total(k))continue;if(k>day)day=k;const [y,mo,da]=k.split("-").map(Number);
   (d.at||[]).forEach((x,i)=>{if(x!=null&&d.m[i]>0)t=Math.max(t,new Date(y,mo-1,da,0,x+(d.from?.[i]>x?1440:0)).getTime())})}
  if(!day)return L("Noch keine Zeit eingetragen.","No time logged yet.");
- const ago=x=>L("Letzter Eintrag vor "+x+".","Last entry "+x+" ago."),days=n=>n+L(n==1?" Tag":" Tagen",n==1?" day":" days");
+ const ago=x=>L("Letzte Sitzung beendet vor "+x+".","Last session finished "+x+" ago."),days=n=>n+L(n==1?" Tag":" Tagen",n==1?" day":" days");
  if(!t||day>key(new Date(t))){const n=Math.round((new Date(key(new Date())+"T12:00")-new Date(day+"T12:00"))/864e5);return n>0?ago(days(n)):L("Letzter Eintrag heute.","Last entry today.")}
  const m=Math.max(0,Math.floor((Date.now()-t)/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60);
  return ago(d?days(d)+" "+h+" h "+m%60+" min":h?h+" h "+m%60+" min":m+" min")}
@@ -251,8 +249,8 @@ function tick(){const now=Date.now();
  $("tlog").disabled=$("tstart").disabled=!ready;
  $("since").textContent=sinceText();
  if(liveMin()!=liveShown)render()}
-function finish(min){const m=Math.min(600,Math.round(min));if(m<1||!ready)return;const was=sel,begin=T?.begin;sel=null;T=null;keep();
- change(d=>{const n=new Date();d.m.push(m);d.at.push(n.getHours()*60+n.getMinutes());const b=begin?new Date(begin):null;d.from.push(b?b.getHours()*60+b.getMinutes():null)});if(was){sel=was;render()}}
+function finish(min){const late=T?.confirm&&T.begin?Math.min(Date.now(),T.begin+Math.round(min)*6e4):Date.now();const m=Math.min(600,Math.round(min));if(m<1||!ready)return;const was=sel,begin=T?.begin;sel=null;T=null;keep();
+ change(d=>{const n=new Date(late);d.m.push(m);d.at.push(n.getHours()*60+n.getMinutes());const b=begin?new Date(begin):null;d.from.push(b?b.getHours()*60+b.getMinutes():null)});if(was){sel=was;render()}}
 const drop=()=>{T=null;keep();awake();render();tick()};
 let editing=null,shown=14,armed=null;
 const hhmm=m=>m==null?"":String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"),toMin=v=>v?mins(v):null;
@@ -267,7 +265,7 @@ function renderLog(){$("ldate").max=key(new Date());$("ltitle").textContent=edit
  $("lmore").hidden=keys.length<=shown}
 function render(){
  const d=today(),g=C().goals[d.t],goal=g[2],s=total(cur()),now=new Date(),dt=new Date(cur()+"T12:00");
- $("past").hidden=!sel;$("pasttxt").textContent=L("Du trägst nach für ","Adding entries for ")+dt.toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"numeric"});
+ $("past").hidden=!sel;$("pasttxt").textContent=L("Ansicht: ","Viewing ")+dt.toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"numeric"});
  const nm=now.getHours()*60+now.getMinutes(),a=mins(ST()),b=mins(EN()),soll=b>a?Math.round(goal*Math.max(0,Math.min(1,(nm-a)/(b-a)))):goal,diff=s-soll;
  $("pace").hidden=!!sel;$("bar").style.width=Math.min(100,s/goal*100)+"%";$("mark").style.left=Math.min(100,soll/goal*100)+"%";
  $("pacetxt").textContent=diff>=0?diff+L(" min vor dem Plan"," min ahead of plan"):-diff+L(" min hinter dem Plan"," min behind plan");
@@ -311,7 +309,7 @@ function render(){
  for(const id of ["pacetxt","rec","next","buf","best","cheer","race"]){const el=$(id);for(const n of [el,...el.querySelectorAll("span,p,small,b")])if(!n.children.length)n.textContent=timeText(n.textContent)}
  document.querySelectorAll(".add button,#ownb").forEach(b=>b.disabled=!ready);
  $("lsave").disabled=!ready;renderLog();
- $("undo").disabled=!ready||!d.m.length;$("end").disabled=!ready;
+ $("end").disabled=!ready;
 }
 const SB="https://pubhhtjsxlpiddptfozk.supabase.co/rest/v1/fokus_offen",SBKEY="sb_publishable_EqgY1O_g1BCfc5fUz3UTVg_Ffw_p198";
 let chain=Promise.resolve(),synced=false,pending=null;
@@ -369,11 +367,7 @@ function settings(){const c={...C(),goals:{},week:+$("wgoal").value,start:{}};
  for(const t of ["frei","arbeit"]){c.goals[t]=[0,1,2].map(n=>Math.round(+document.querySelector(`[data-g="${t}-${n}"]`).value)).sort((a,b)=>a-b);c.start[t]=$("s-"+t).value}
  if(!$("end").value||!c.start.frei||!c.start.arbeit||!(c.week>0)||![...c.goals.frei,...c.goals.arbeit].every(v=>v>0&&v<=1440))return fill();
  S.cfg=c;S.end=$("end").value;S.endU=Date.now();save("settings",{end:S.end,cfg:c});fill();render()}
-const add=m=>{if(m>0&&m<=600)change(d=>{const n=new Date();d.m.push(Math.round(m));d.at.push(sel?null:n.getHours()*60+n.getMinutes());d.from.push(null)})};
 document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{view=b.dataset.v;try{localStorage.setItem(KEY+"-view",view)}catch(e){}render()});
-document.querySelectorAll(".add button").forEach(b=>b.onclick=()=>add(+b.dataset.m));
-$("ownb").onclick=()=>{add(+$("own").value);$("own").value=""};
-$("undo").onclick=()=>change(d=>{d.m.pop();d.at.pop();d.from.pop()});
 const shift=n=>{hm=new Date(hm.getFullYear()+(yearly?n:0),hm.getMonth()+(yearly?0:n),1);heat()};
 $("prev").onclick=()=>shift(-1);$("next2").onclick=()=>shift(1);$("span").onclick=()=>{yearly=!yearly;heat()};
 $("dtype").onclick=()=>change(d=>{if(d.o){d.o=0;d.t=autoType(cur())}else{d.o=1;d.t=d.t=="arbeit"?"frei":"arbeit"}});
@@ -429,7 +423,7 @@ document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{riv.level=+b.dat
 document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{period=b.dataset.p;off=0;chart()});
 $("cprev").onclick=()=>{off--;chart()};$("cnext").onclick=()=>{off++;chart()};
 $("hrs").checked=hrs;$("hrs").onchange=()=>{hrs=$("hrs").checked;try{localStorage.setItem(KEY+"-hrs",hrs?"1":"0")}catch(e){}last=total(cur());render()};
-showRiv();translate();for(const [id,c] of [["showq","noq"],["showh","noh"]]){const m=document.querySelector("main");let on=true;try{on=localStorage.getItem(KEY+"-"+id)!="0"}catch(e){}$(id).checked=on;m.classList.toggle(c,!on);$(id).onchange=()=>{m.classList.toggle(c,!$(id).checked);try{localStorage.setItem(KEY+"-"+id,$(id).checked?"1":"0")}catch(e){}}}
+showRiv();translate();for(const [id,c] of [["showq","noq"],["showh","noh"],["showt","nob"]]){const m=document.querySelector("main");let on=true;try{on=localStorage.getItem(KEY+"-"+id)!="0"}catch(e){}$(id).checked=on;m.classList.toggle(c,!on);$(id).onchange=()=>{m.classList.toggle(c,!$(id).checked);try{localStorage.setItem(KEY+"-"+id,$(id).checked?"1":"0")}catch(e){}}}
 $("week").addEventListener("click",()=>{if(sel&&document.querySelector("main").classList.contains("logopen"))$("logbtn").click()});
 for(const id of ["ds","de"])$(id).onchange=()=>{const a=$("ds").value,b=$("de").value;if(!a||!b||mins(b)<=mins(a))return render();change(d=>{d.ws=a;d.we=b})};
 $("dreset").onclick=()=>change(d=>{delete d.ws;delete d.we});

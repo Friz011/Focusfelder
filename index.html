@@ -93,6 +93,17 @@ main.vizopen>:not(.viz):not(:first-child),main:not(.vizopen)>.views,main:not(.vi
 #dtl .live{background:linear-gradient(var(--fill),var(--gold));animation:pulse 1.6s infinite}@keyframes pulse{50%{opacity:.65}}@media (prefers-reduced-motion:reduce){#dtl .live{animation:none}}
 #dtl .now{left:36px;right:0;height:2px;background:#ff4d5e;z-index:2;border-radius:0}
 #dneed{grid-column:1;color:var(--mute)}#dtl .op.live{background:var(--gold)}
+main.vizopen.nonum>h1,main.nonum.vizopen .row>span,main.nonum.vizopen .flask text{display:none}main.nonum.vizopen .row{grid-template-columns:repeat(5,1fr)}main.nonum.vizopen .row.r3{grid-template-columns:repeat(3,1fr)}main.nonum.vizopen .house{font-size:0}
+main:not(.vizopen)>#fx{display:none!important}
+.c.now.soon,.house b.now.soon{animation:soon .9s ease-in-out infinite}@keyframes soon{50%{transform:scale(1.22)}}
+.c.new,.house b.new{animation:pop .6s ease-out}@keyframes pop{40%{transform:scale(1.3)}}
+.city{padding:18px 8px 10px;border-radius:14px;background:linear-gradient(to top,rgba(255,194,71,calc(var(--g,0)*.5)),rgba(20,23,58,calc(.4 - var(--g,0)*.3)))}
+.house.done>div::after{content:"";height:14px;background:var(--gold);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.house.done b,.house b.fin{filter:drop-shadow(0 0 5px #ffc247)}
+.bub{display:none;fill:#fff;opacity:.6}main.focusing .bub{display:block}.bub circle{animation:bub 2.7s ease-in infinite}@keyframes bub{to{transform:translateY(-190px)}}
+main.focusing .flask g[clip-path] rect{animation:slosh 2s ease-in-out infinite}@keyframes slosh{50%{transform:translateY(-4px)}}
+.flame{text-align:center;line-height:1.2;filter:drop-shadow(0 0 12px #f97316);animation:flick 1.4s ease-in-out infinite}.flame.low{opacity:.45;filter:none}@keyframes flick{50%{transform:scale(1.07) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.c,.house b,.bub circle,.flame,.flask rect{animation:none!important}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
 </head><body><main>
@@ -112,6 +123,7 @@ main.vizopen>:not(.viz):not(:first-child),main:not(.vizopen)>.views,main:not(.vi
 <p id="next" aria-live="polite"></p>
 <div class="seg views viz"><button data-v="felder" data-en="Blocks">Felder</button><button data-v="stadt" data-en="City">Stadt</button><button data-v="kolben" data-en="Flask">Kolben</button></div>
 <p class="viz" id="cheer" role="status"></p>
+<div class="viz" id="fx"></div>
 <section class="viz" id="grid"></section>
 <blockquote id="quote" aria-live="polite"><p id="qtext"></p><footer id="qby"></footer></blockquote>
 <details id="hero"><summary><small data-en="Inspiration of the day">Inspiration des Tages</small><b id="hname"></b><span id="hwork"></span></summary><p id="hstory"></p></details>
@@ -137,7 +149,7 @@ main.vizopen>:not(.viz):not(:first-child),main:not(.vizopen)>.views,main:not(.vi
 <label><span data-en="Show last week">Letzte Woche zeigen</span><input type="checkbox" id="ghost"></label>
 <label><span data-en="Show rival (your past self)">Rivale zeigen (früheres Ich)</span><input type="checkbox" id="rival"></label>
 <div class="seg"><button data-l="0">Auto</button><button data-l="1" data-en="Easy">Leicht</button><button data-l="2" data-en="Medium">Mittel</button><button data-l="3" data-en="Hard">Schwer</button><button data-l="4">GOAT</button></div><button id="roll" data-en="🎲 Another opponent">🎲 Anderer Gegner</button><p data-en="Auto: one opponent per category. Beat their daily total to unlock the next one.">Auto: ein Gegner je Kategorie. Schlag seinen Tageswert, um den nächsten freizuschalten.</p></section>
-<section><label><span data-en="Show quote">Zitat zeigen</span><input type="checkbox" id="showq"></label><label><span data-en="Show inspiration of the day">Inspiration des Tages zeigen</span><input type="checkbox" id="showh"></label><label><span data-en="Show time left today">Restzeit heute zeigen</span><input type="checkbox" id="showt"></label></section>
+<section><label><span data-en="Show quote">Zitat zeigen</span><input type="checkbox" id="showq"></label><label><span data-en="Show inspiration of the day">Inspiration des Tages zeigen</span><input type="checkbox" id="showh"></label><label><span data-en="Show time left today">Restzeit heute zeigen</span><input type="checkbox" id="showt"></label><label><span data-en="Show numbers in blocks, city, flask">Zahlen in Felder, Stadt, Kolben zeigen</span><input type="checkbox" id="shownum"></label></section>
 <section><label><span data-en="Show times in hours">Zeiten in Stunden zeigen</span><input type="checkbox" id="hrs"></label></section>
 <section><h2 data-en="Language">Sprache</h2><div class="seg"><button id="lang"></button></div></section>
 <section class="cfg"><h2 data-en="Settings">Einstellungen</h2><p data-en="Levels on a day off (min)">Stufen freier Tag (min)</p><div class="line"><input type="number" inputmode="numeric" data-g="frei-0" aria-label="Stufe 1 freier Tag" data-ena="Level 1, day off"><input type="number" inputmode="numeric" data-g="frei-1" aria-label="Stufe 2 freier Tag" data-ena="Level 2, day off"><input type="number" inputmode="numeric" data-g="frei-2" aria-label="Stufe 3 freier Tag" data-ena="Level 3, day off"></div><label><span data-en="Day start, day off">Tagesbeginn freier Tag</span> <input id="s-frei" type="time"></label><p data-en="Levels on a workday (min)">Stufen Arbeitstag (min)</p><div class="line"><input type="number" inputmode="numeric" data-g="arbeit-0" aria-label="Stufe 1 Arbeitstag" data-ena="Level 1, workday"><input type="number" inputmode="numeric" data-g="arbeit-1" aria-label="Stufe 2 Arbeitstag" data-ena="Level 2, workday"><input type="number" inputmode="numeric" data-g="arbeit-2" aria-label="Stufe 3 Arbeitstag" data-ena="Level 3, workday"></div><label><span data-en="Day start, workday">Tagesbeginn Arbeitstag</span> <input id="s-arbeit" type="time"></label><label><span data-en="Weekly goal (min)">Wochenziel (min)</span> <input id="wgoal" type="number" inputmode="numeric"></label><label><span data-en="Day ends">Tagesende</span> <input id="end" type="time" value="22:00"></label></section>
@@ -203,6 +215,7 @@ let FOE=null,FOEMINE=0,dlive=false;try{dlive=localStorage.getItem("fokusfelder-d
 function race(s,scale){const now=new Date(),nm=now.getHours()*60+now.getMinutes(),rows=[];
  const line=(cls,name,v,info)=>rows.push(`<div class="${cls}"><span><b>${name}</b> · ${v} min</span><u><i style="width:${Math.min(100,v/scale*100)}%"></i></u><small>${info}</small></div>`);
  const date=k=>new Date(k+"T12:00").toLocaleDateString(loc(),{day:"2-digit",month:"2-digit",year:"numeric"});
+ if(!sel&&s<10&&(riv.rival||riv.ghost)){FOE=null;FOEMINE=0;return `<small>${L("Dein Gegner erscheint nach 10 Fokusminuten.","Your opponent appears after 10 focused minutes.")}</small>`}
  if(riv.rival){const d0=today(),type=d0.t,a=mins(ST()),b=mins(EN()),mine=Math.max(0,s-(doneBy(d0,2880,0,2880)-doneBy(d0,2880,a,b))),x=pastSelf(type,mine);if(!sel){FOE=x;FOEMINE=mine}if(x){const n=" ("+ST()+"–"+EN()+")",goat=x.k==primeDay();
    line("foe",nickname(x.v,x.k)+(riv.level==0?L(" · Gegner "," · Opponent ")+x.n:"")+L(" · Alter: "," · Age: ")+ageOn(x.k),doneBy(x.d,nm,x.w0,x.w1),L("vom ","from ")+date(x.k)+L(" · Endstand "," · finished ")+x.v+" min"+n+" · "+(mine>x.v?L("geschlagen ✓","beaten ✓"):L("noch "+(x.v-mine+1)+" min zum Schlagen",(x.v-mine+1)+" min to beat"))+(doneBy(x.d,nm,x.w0,x.w1)?"":L(" · erster Fokus um "," · first focus at ")+hhmm(firstAt(x.d,x.w0,x.w1))+(firstAt(x.d,x.w0,x.w1)>nm?" (in "+(firstAt(x.d,x.w0,x.w1)-nm<60?firstAt(x.d,x.w0,x.w1)-nm+" min":dur(firstAt(x.d,x.w0,x.w1)-nm))+")":"")))
    if(x.list)x.list.forEach((o,i)=>{const done=mine>o.v,now=!done&&i==x.n-1;rows.push(`<div class="foer ${done?"done":now?"now":"lock"}"><span>${done?"✓":now?"⚔️":"🔒"} ${nickname(o.v,o.k)} · ${L("Alter","Age")} ${ageOn(o.k)}</span><small>${done?L("besiegt","defeated")+" · "+date(o.k)+" · "+o.v+" min":now?L("aktuell","current")+" · "+date(o.k):""}</small></div>`)})}
@@ -231,7 +244,13 @@ function chart(){const now=new Date();now.setHours(12,0,0,0);const tk=key(now),d
 function heat(){const y=hm.getFullYear(),m=hm.getMonth(),name=(i,o)=>new Date(y,i,1).toLocaleDateString(loc(),o);
  $("span").textContent=yearly?y:name(m,{month:"long",year:"numeric"});
  $("heat").innerHTML=yearly?'<div class="year">'+Array.from({length:12},(_,i)=>`<div><b>${name(i,{month:"short"})}</b><div class="month">${month(y,i)}</div></div>`).join("")+"</div>":'<div class="month">'+L("Mo Di Mi Do Fr Sa So","Mo Tu We Th Fr Sa Su").split(" ").map(x=>`<small>${x}</small>`).join("")+month(y,m,true)+"</div>"}
-function city(cells,s,per,act){let h="";for(let i=0;i<cells;i+=per){let f="";for(let j=i;j<i+per&&j<cells;j++){const p=Math.max(0,Math.min(1,(s-j*20)/20))*100;f+=`<b class="${p?"on":""}${j==act?" now":act>=0&&j>act?" lock":j<act?" fin":""}${s>last&&p&&(j+1)*20>last?" new":""}" style="--p:${p}%"></b>`}const end=Math.min(cells,i+per)*20;h+=`<div class="house${s>=end?" ok done":" cur"}"><div>${f}</div>${short(end)}</div>`}return `<div class="city">${h}</div>`}
+let duel=null;
+const bubbles=()=>`<g class="bub" clip-path="url(#k)">${[50,80,105,130,155,95].map((x,i)=>`<circle cx="${x}" cy="228" r="${3+i%3*2}" style="animation-delay:${i*.45}s"/>`).join("")}</g>`;
+const foeLine=(v,goal)=>`<path d="M20 ${232-Math.min(1,v/goal)*222}H185" stroke="#f97316" stroke-width="3" stroke-dasharray="7 5"/>`;
+function mountain(me,op){const at=p=>{p=Math.max(0,Math.min(1,p));return[20+250*p,112-90*p]},man=(p,c,i)=>{const [x,y]=at(p);return `<circle cx="${x}" cy="${y-13}" r="13" fill="var(${c})"/><text x="${x}" y="${y-8}" font-size="15" text-anchor="middle">${i}</text>`};
+ return `<svg viewBox="0 0 300 125" style="width:100%" aria-hidden="true"><path d="M20 112L270 22L295 112Z" fill="var(--cell)"/><text x="264" y="22" font-size="20">${me>=1?"🏆":"🚩"}</text>${op!=null?man(op,"--gold","⚔️"):""}${man(me,"--fill","🧗")}</svg>`}
+const flame=(n,lit)=>`<div class="flame${lit?"":" low"}" style="font-size:${28+Math.min(n,14)*3}px" aria-hidden="true">🔥</div>`;
+function city(cells,s,per,act){let h="";for(let i=0;i<cells;i+=per){let f="";for(let j=i;j<i+per&&j<cells;j++){const p=Math.max(0,Math.min(1,(s-j*20)/20))*100;f+=`<b class="${p?"on":""}${j==act?(p>=75?" now soon":" now"):act>=0&&j>act?" lock":j<act?" fin":""}${s>last&&p&&(j+1)*20>last?" new":""}" style="--p:${p}%"></b>`}const end=Math.min(cells,i+per)*20;h+=`<div class="house${s>=end?" ok done":" cur"}"><div>${f}</div>${short(end)}</div>`}return `<div class="city">${h}</div>`}
 function flask(s,goal,g){const y=v=>232-Math.min(1,v/goal)*222,p="M75 10H125V80L185 215Q195 232 175 232H25Q5 232 15 215L75 80Z";return `<svg class="flask" viewBox="0 0 240 240" role="img" aria-label="${L(s+" von "+goal+" Minuten im Kolben",s+" of "+goal+" minutes in the flask")}"><clipPath id="k"><path d="${p}"/></clipPath><path d="${p}" fill="var(--cell)"/><g clip-path="url(#k)"><rect class="${s>last?"rise":""}" x="0" y="${y(s)}" width="200" height="240" fill="var(${s>=goal?"--gold":"--fill"})"/></g><path d="${p}" fill="none" stroke="var(--ink)" stroke-width="4"/>${g.map(v=>`<path d="M190 ${y(v)}h12" stroke="var(--ink)" stroke-width="2"/><text x="208" y="${y(v)+5}" font-size="14" fill="var(--mute)">${v}</text>`).join("")}</svg>`}
 const TK=KEY+"-timer",PAUSE=3e5;
 let tm="timer";try{tm=localStorage.getItem(KEY+"-tm")||tm}catch(e){}
@@ -259,6 +278,7 @@ function tick(){const now=Date.now();
  $("tpause").textContent=T?.pauseEnd?L("Weiter","Resume"):L("Pause (5 min)","Pause (5 min)");
  $("tlog").disabled=$("tstart").disabled=!ready;
  $("since").textContent=sinceText();
+ document.querySelector("main").classList.toggle("focusing",!!(T&&T.start&&!T.pauseEnd&&!T.confirm));
  if(liveMin()!=liveShown)render()}
 function finish(min){const late=T?.confirm&&T.begin?Math.min(Date.now(),T.begin+Math.round(min)*6e4):Date.now();const m=Math.min(600,Math.round(min));if(m<1||!ready)return;const was=sel,begin=T?.begin;sel=null;T=null;keep();
  change(d=>{const n=new Date(late);d.m.push(m);d.at.push(n.getHours()*60+n.getMinutes());const b=begin?new Date(begin):null;d.from.push(b?b.getHours()*60+b.getMinutes():null)});if(was){sel=was;render()}}
@@ -300,7 +320,7 @@ function render(){
   const end=Math.min(cells,i+per);let row="";
   for(let j=i;j<i+per;j++){
    const p=Math.max(0,Math.min(1,(gs-j*20)/20))*100;
-   row+=j<end?`<div class="c${j==act?" now":act>=0&&j>act?" lock":j<act?" fin":""}${gs>last&&p>0&&(j+1)*20>last?" new":""}" style="--p:${p}%"></div>`:"<div></div>";
+   row+=j<end?`<div class="c${j==act?(p>=75?" now soon":" now"):act>=0&&j>act?" lock":j<act?" fin":""}${gs>last&&p>0&&(j+1)*20>last?" new":""}" style="--p:${p}%"></div>`:"<div></div>";
   }
   html+=`<div class="row r${per}${gs>=end*20?" ok done":" cur"}">${row}<span>${short(end*20)}</span></div>`;
  }
@@ -313,6 +333,11 @@ function render(){
  const step=per*20,upto=Math.min(goal,(Math.floor(gs/step)+1)*step);
  $("goal").textContent=hrs&&upto>=60?short(upto)+" h":upto+" min";$("bar").style.width=Math.min(100,gs/upto*100)+"%";$("sum").textContent=short(gs);
  $("race").innerHTML=sel?"":race(gs,upto);
+ const lv=!sel&&FOE?doneBy(FOE.d,nm,FOE.w0,FOE.w1):0,mine=FOE?FOEMINE:gs;
+ if(view=="kolben")html=flask(gs,goal,g).replace("</svg>",bubbles()+(lv?foeLine(lv,goal):"")+"</svg>");
+ $("grid").style.setProperty("--g",Math.min(1,gs/goal));
+ $("fx").innerHTML=sel?"":mountain(mine/goal,lv?lv/goal:null)+flame(streak(),gs>=40);
+ if(!sel&&lv&&duel!=null&&duel<=lv&&mine>lv)party();duel=sel?null:mine;
  $("grid").innerHTML=html;last=gs;$("cheer").textContent=cheer?L(...cheer):"";
  let best=0;chart();
  for(const k in S.days)best=Math.max(best,total(k));
@@ -330,12 +355,15 @@ function sync(){chain=chain.then(async()=>{
  const far=(await r.json())[0]?.data||{days:{}};let push=false;
  for(const k in far.days){const a=S.days[k],b=far.days[k];if(!a||(b.u||0)>(a.u||0))S.days[k]=b}
  for(const k in S.days){const a=S.days[k],b=far.days[k];if(!b||(a.u||0)>(b.u||0))push=true}
- if((far.endU||0)>(S.endU||0)){S.end=far.end;S.cfg=far.cfg||S.cfg;S.endU=far.endU;fill()}else if((S.endU||0)>(far.endU||0))push=true;
+ if((far.endU||0)>(S.endU||0)){S.end=far.end;S.cfg=far.cfg||S.cfg;S.endU=far.endU;useRiv(far.riv);fill()}else if((S.endU||0)>(far.endU||0))push=true;
  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
  if(push){const w=await fetch(SB,{method:"POST",headers:{apikey:SBKEY,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:1,data:S})});if(!w.ok)throw w.status}
  synced=true;status("Synchronisiert.","Synced.");render();
 }).catch(e=>{synced=false;const c=typeof e=="number";status("Sync fehlgeschlagen"+(c?" (Fehler "+e+")":"")+". Dein Stand ist auf diesem Gerät gespeichert.","Sync failed"+(c?" (error "+e+")":"")+". Your data is saved on this device.")})}
+function useRiv(r){if(!r)return;S.riv=r;Object.assign(riv,r);try{localStorage.setItem(KEY+"-riv",JSON.stringify(riv))}catch(e){}showRiv()}
+function shareRiv(){if(!ready)return;S.riv={level:riv.level,roll:riv.roll||0};S.endU=Date.now();save("settings",{end:S.end,cfg:C()})}
 function save(id,data){
+ if(id=="settings"&&S.riv)data={...data,riv:S.riv};
  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
  if(!col)sync();
  if(col)queue=queue.then(()=>col.doc(id).set(data)).then(()=>{status("Gespeichert.","Saved.")}).catch(()=>{status("Speichern in der Cloud fehlgeschlagen. Der Stand liegt nur auf diesem Gerät.","Cloud save failed. Your data is only on this device.")});
@@ -394,7 +422,7 @@ async function start(){
  col.onSnapshot(q=>{
   if(!q.docs.length&&q.metadata?.fromCache)return;
   clearTimeout(timer);
-  for(const doc of q.docs){const v=doc.data();if(doc.id=="settings"){S.end=v.end;S.cfg=v.cfg||S.cfg;fill()}else S.days[doc.id]={m:[...(v.m||[])],t:v.t,c:v.c,at:v.at,from:v.from}}
+  for(const doc of q.docs){const v=doc.data();if(doc.id=="settings"){S.end=v.end;S.cfg=v.cfg||S.cfg;useRiv(v.riv);fill()}else S.days[doc.id]={m:[...(v.m||[])],t:v.t,c:v.c,at:v.at,from:v.from}}
   if(!ready){ready=true;last=total(key(new Date()));status("Stand geladen.","Data loaded.")}
   render();
  },()=>{clearTimeout(timer);status("Stand konnte nicht geladen werden. Öffne die Seite neu.","Couldn’t load your data. Reopen the page.")});
@@ -425,18 +453,18 @@ $("lsave").onclick=()=>{const k=$("ldate").value,v=Math.round(+$("ldur").value),
  if(editing&&editing.k==k){const d=dayCopy(k);d.m[editing.i]=v;d.from[editing.i]=f;d.at[editing.i]=t;put(k,d)}
  else{if(editing)removeEntry(editing.k,editing.i);const d=dayCopy(k);d.m.push(v);d.from.push(f);d.at.push(t);put(k,d)}
  clearForm();cheer=null;last=total(cur());render();$("lmsg").textContent=L("Gespeichert.","Saved.")};
-$("roll").onclick=()=>{riv.roll=(riv.roll||0)+1;setRiv()};
+$("roll").onclick=()=>{riv.roll=(riv.roll||0)+1;setRiv();shareRiv()};
 $("llist").onclick=e=>{const b=e.target.closest("button");if(!b||!ready)return;const id=b.dataset.edit||b.dataset.del,[k,n]=id.split("|"),i=+n;
  if(b.dataset.edit){const d=dayCopy(k);editing={k,i};armed=null;$("ldate").value=k;$("lfrom").value=hhmm(d.from[i]);$("lto").value=hhmm(d.at[i]);if(d.from[i]==null)$("lto").value="";$("ldur").value=d.m[i];$("lmsg").textContent="";renderLog();scrollTo(0,0)}
  else if(armed==id){armed=null;removeEntry(k,i);clearForm();cheer=null;last=total(cur());render()}
  else{armed=id;renderLog()}};
 const setRiv=()=>{try{localStorage.setItem(KEY+"-riv",JSON.stringify(riv))}catch(e){}showRiv();render()};
 for(const id of ["ghost","rival"])$(id).onchange=()=>{riv[id]=$(id).checked;setRiv()};
-document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{riv.level=+b.dataset.l;setRiv()});
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{riv.level=+b.dataset.l;setRiv();shareRiv()});
 document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{period=b.dataset.p;off=0;chart()});
 $("cprev").onclick=()=>{off--;chart()};$("cnext").onclick=()=>{off++;chart()};
 $("hrs").checked=hrs;$("hrs").onchange=()=>{hrs=$("hrs").checked;try{localStorage.setItem(KEY+"-hrs",hrs?"1":"0")}catch(e){}last=total(cur());render()};
-showRiv();translate();for(const [id,c] of [["showq","noq"],["showh","noh"],["showt","nob"]]){const m=document.querySelector("main");let on=true;try{on=localStorage.getItem(KEY+"-"+id)!="0"}catch(e){}$(id).checked=on;m.classList.toggle(c,!on);$(id).onchange=()=>{m.classList.toggle(c,!$(id).checked);try{localStorage.setItem(KEY+"-"+id,$(id).checked?"1":"0")}catch(e){}}}
+showRiv();translate();for(const [id,c] of [["showq","noq"],["showh","noh"],["showt","nob"],["shownum","nonum"]]){const m=document.querySelector("main");let on=true;try{on=localStorage.getItem(KEY+"-"+id)!="0"}catch(e){}$(id).checked=on;m.classList.toggle(c,!on);$(id).onchange=()=>{m.classList.toggle(c,!$(id).checked);try{localStorage.setItem(KEY+"-"+id,$(id).checked?"1":"0")}catch(e){}}}
 $("week").addEventListener("click",()=>{if(sel&&document.querySelector("main").classList.contains("logopen"))$("logbtn").click()});
 for(const id of ["ds","de"])$(id).onchange=()=>{const a=$("ds").value,b=$("de").value;if(!a||!b||mins(b)<=mins(a))return render();change(d=>{d.ws=a;d.we=b})};
 $("dreset").onclick=()=>change(d=>{delete d.ws;delete d.we});
@@ -456,7 +484,7 @@ function drawDay(){if(!document.querySelector("main").classList.contains("dayope
  $("dtl").style.height=(hi-lo)*px+14+"px";$("dtl").innerHTML=h;
  const sum=l=>l.reduce((q,e)=>q+e.v,0),upto=l=>Math.round(l.reduce((q,e)=>q+e.v*Math.max(0,Math.min(1,(nm-e.f)/Math.max(1,e.t-e.f))),0));
  $("dme").textContent=L("Du","You")+" · "+(sum(me.out)+me.lost)+" min";
- $("dfoe").textContent=x?(x.k==primeDay()?"GOAT":nickname(x.v))+" · "+L("Alter","Age")+" "+ageOn(x.k)+" · "+(dlive?upto(op.out)+" / ":"")+(sum(op.out)+op.lost)+" min":L("Kein Gegner","No opponent");
+ $("dfoe").textContent=x?(x.k==primeDay()?"GOAT":nickname(x.v))+" · "+L("Alter","Age")+" "+ageOn(x.k)+" · "+(dlive?upto(op.out)+" / ":"")+(sum(op.out)+op.lost)+" min":riv.rival&&total(k)+live<10?L("Gegner ab 10 min","Opponent after 10 min"):L("Kein Gegner","No opponent");
  $("dneed").textContent=!x?"":FOEMINE>x.v?L("geschlagen ✓","beaten ✓"):L("noch "+(x.v-FOEMINE+1)+" min zum Schlagen",(x.v-FOEMINE+1)+" min to beat");
  document.querySelectorAll("[data-dl]").forEach(q=>q.setAttribute("aria-pressed",(q.dataset.dl=="1")==dlive));
  $("dnote").textContent=me.lost||op.lost?L("Ohne Uhrzeit, daher nicht eingezeichnet: du ","No time of day, so not drawn: you ")+me.lost+" min, "+L("Gegner ","opponent ")+op.lost+" min.":""}
@@ -477,7 +505,7 @@ $("tend").onclick=()=>{const m=Math.floor(spent()/6e4),over=spent()-(T.len||150)
 $("tlog").onclick=()=>{finish(+$("tmin").value);awake();tick()};
 $("tdrop").onclick=drop;
 if(T?.confirm)$("tmin").value=liveMin();
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){awake();tick()}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){awake();tick();if(ready&&!col)sync()}});
 document.addEventListener("click",awake);
 setInterval(tick,500);
 </script></body></html>

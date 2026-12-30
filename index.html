@@ -77,36 +77,39 @@ em{position:fixed;top:-12px;width:10px;height:14px;pointer-events:none;animation
 #pacetxt,#mark{display:none}#race{background:none;padding:0;margin:10px 0 0}#race div{display:block;margin:0 0 8px}#race u i{background:#f97316}#race small{display:block;color:var(--mute);margin-top:2px}#race button{width:100%;font-size:.85rem}
 #week{height:230px}#week i{width:52%;align-self:center}#week.m i{width:80%}
 #bar{background:var(--gold)}#race u{height:12px;border-radius:6px}#race .foe u i{background:#8b5cf6}#race .week u i{background:var(--mute)}#tsetup span{flex:none}#tsetup input{max-width:4.5em}
+main.noq #quote,main.noh #hero{display:none}
+.foer{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;margin:4px 0;border-radius:10px;background:var(--card);border:2px solid transparent}.foer small{color:var(--mute);text-align:right}.foer.done{opacity:.65}.foer.now{border-color:var(--gold);font-weight:700}.foer.lock{color:var(--mute)}
+#dwin label{flex:1;margin:0;gap:4px;min-width:0}#dwin input{width:100%;min-width:0;padding:0 6px}#dwin button{flex:none;padding:0 14px}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
 </head><body><main>
-<div class="seg"><button id="frei" data-en="Day off">Freier Tag</button><button id="arbeit" data-en="Workday">Arbeitstag</button><button id="logbtn" style="flex:none;padding:0 14px" aria-label="Protokoll" data-ena="Log" aria-expanded="false">📋</button><button id="gear" style="flex:none;padding:0 14px" aria-label="Einstellungen" data-ena="Settings" aria-expanded="false">⚙️</button></div>
+<div class="seg"><button id="frei" data-en="Day off">Freier Tag</button><button id="arbeit" data-en="Workday">Arbeitstag</button><button id="logbtn" style="flex:none;padding:0 14px" aria-label="Daten" data-ena="Stats" aria-expanded="false">📊</button><button id="gear" style="flex:none;padding:0 14px" aria-label="Einstellungen" data-ena="Settings" aria-expanded="false">⚙️</button></div>
 <div id="daily"><label><input type="checkbox" id="checkin"><span data-en="I’m here today">Heute dabei</span></label><b id="streak"></b></div>
 <h1><span id="sum">0</span> <small><span data-en="of">von</span> <span id="goal"></span></small></h1>
 <div id="past" hidden><b id="pasttxt"></b><button id="back" data-en="Back to today">Zu heute</button></div>
-<div id="pace"><div class="track"><div id="bar"></div><div id="mark"></div></div><p id="pacetxt"></p><div id="race"></div></div>
+<div id="pace"><div class="track"><div id="bar"></div><div id="mark"></div></div><p id="pacetxt"></p><div class="line" id="dwin"><label>Start <input id="ds" type="time"></label><label><span data-en="End">Ende</span> <input id="de" type="time"></label><button id="dreset" aria-label="Standard" data-ena="Default">↺</button></div><div id="race"></div></div>
 <div id="timer">
-<p id="tlabel"></p><div id="tclock"></div>
-<div class="line" id="tsetup"><input id="tlen" type="number" inputmode="numeric" min="1" max="600" aria-label="Minuten" data-ena="Minutes"><span>min</span><button id="tstart" data-en="Start">Timer</button><button id="sstart" data-en="Stopwatch">Stoppuhr</button></div>
+<p id="tlabel"></p><div class="seg" id="tmode"><button data-tm="timer">Timer</button><button data-tm="sw" data-en="Stopwatch">Stoppuhr</button></div><div id="tclock"></div>
+<div class="line" id="tsetup"><input id="tlen" type="number" inputmode="numeric" min="1" max="600" aria-label="Minuten" data-ena="Minutes"><span id="tunit">min</span><button id="tstart">Start</button></div>
 <div class="line" id="trun" hidden><button id="tpause"></button><button id="tend" data-en="End">Beenden</button></div>
 <div class="line" id="tconf" hidden><input id="tmin" type="number" inputmode="numeric" min="1" max="600" aria-label="Minuten" data-ena="Minutes"><button id="tlog" data-en="Log">Eintragen</button><button id="tdrop" data-en="Discard">Verwerfen</button></div>
 </div>
 <p id="since"></p>
 <p id="next" aria-live="polite"></p>
-<p id="rec"></p>
-<blockquote id="quote" aria-live="polite"><p id="qtext"></p><footer id="qby"></footer></blockquote>
-<details id="hero"><summary><small data-en="Inspiration of the day">Inspiration des Tages</small><b id="hname"></b><span id="hwork"></span></summary><p id="hstory"></p></details>
 <div class="seg views"><button data-v="felder" data-en="Blocks">Felder</button><button data-v="stadt" data-en="City">Stadt</button><button data-v="kolben" data-en="Flask">Kolben</button></div>
 <p id="cheer" role="status"></p>
 <section id="grid"></section>
 <div class="add"><button data-m="1">+1</button><button data-m="5">+5</button><button data-m="20">+20</button><button data-m="40">+40</button><button data-m="60">+60</button></div>
 <div class="line"><input id="own" type="number" inputmode="numeric" min="1" max="600" placeholder="Genaue Minuten" data-enp="Exact minutes"><button id="ownb" data-en="Add">Eintragen</button><button id="undo" data-en="Undo">Zurück</button></div>
+<blockquote id="quote" aria-live="polite"><p id="qtext"></p><footer id="qby"></footer></blockquote>
+<details id="hero"><summary><small data-en="Inspiration of the day">Inspiration des Tages</small><b id="hname"></b><span id="hwork"></span></summary><p id="hstory"></p></details>
 <p id="status"></p>
-<section><h2 data-en="History">Verlauf</h2><div class="seg"><button data-p="week" data-en="Week">Woche</button><button data-p="month" data-en="Month">Monat</button><button data-p="year" data-en="Year">Jahr</button></div><div class="seg nav"><button id="cprev">‹</button><b id="ctitle"></b><button id="cnext">›</button></div><div id="week"></div><p id="ctotal"></p><p id="best"></p></section>
-<section><p id="wtxt"></p><div class="track"><div id="wbar"></div></div></section>
 <p id="buf"></p>
+<div id="logpanel"><section><h2 data-en="History">Verlauf</h2><div class="seg"><button data-p="week" data-en="Week">Woche</button><button data-p="month" data-en="Month">Monat</button><button data-p="year" data-en="Year">Jahr</button></div><div class="seg nav"><button id="cprev">‹</button><b id="ctitle"></b><button id="cnext">›</button></div><div id="week"></div><p id="ctotal"></p><p id="best"></p></section>
+<section><p id="wtxt"></p><div class="track"><div id="wbar"></div></div></section>
+<p id="rec"></p>
 <section><h2 data-en="Focus calendar">Fokus-Kalender</h2><div class="seg"><button id="prev" style="flex:none;width:48px">‹</button><button id="span" style="text-transform:capitalize"></button><button id="next2" style="flex:none;width:48px">›</button></div><div id="heat"></div><p data-en="Tap the title to switch month / year. Darker means more focus.">Titel antippen: Monat / Jahr. Kräftiger heißt mehr Fokus.</p></section>
-<div id="logpanel"><section><h2 id="ltitle"></h2>
+<section><h2 id="ltitle"></h2>
 <label><span data-en="Date">Datum</span><input id="ldate" type="date"></label>
 <label><span data-en="From">Von</span><input id="lfrom" type="time"></label>
 <label><span data-en="To">Bis</span><input id="lto" type="time"></label>
@@ -118,7 +121,8 @@ em{position:fixed;top:-12px;width:10px;height:14px;pointer-events:none;animation
 <section><h2 data-en="Competition">Wettkampf</h2>
 <label><span data-en="Show last week">Letzte Woche zeigen</span><input type="checkbox" id="ghost"></label>
 <label><span data-en="Show rival (your past self)">Rivale zeigen (früheres Ich)</span><input type="checkbox" id="rival"></label>
-<div class="seg"><button data-l="0">Auto</button><button data-l="1" data-en="Easy">Leicht</button><button data-l="2" data-en="Medium">Mittel</button><button data-l="3" data-en="Hard">Schwer</button><button data-l="4">Prime</button></div><button id="roll" data-en="🎲 Another opponent">🎲 Anderer Gegner</button><p data-en="Auto: starts small and moves up each time you beat an opponent.">Auto: fängt klein an und steigt, sobald du einen Gegner schlägst.</p></section>
+<div class="seg"><button data-l="0">Auto</button><button data-l="1" data-en="Easy">Leicht</button><button data-l="2" data-en="Medium">Mittel</button><button data-l="3" data-en="Hard">Schwer</button><button data-l="4">Prime</button></div><button id="roll" data-en="🎲 Another opponent">🎲 Anderer Gegner</button><p data-en="Auto: one opponent per category. Beat their daily total to unlock the next one.">Auto: ein Gegner je Kategorie. Schlag seinen Tageswert, um den nächsten freizuschalten.</p></section>
+<section><label><span data-en="Show quote">Zitat zeigen</span><input type="checkbox" id="showq"></label><label><span data-en="Show inspiration of the day">Inspiration des Tages zeigen</span><input type="checkbox" id="showh"></label></section>
 <section><label><span data-en="Show times in hours">Zeiten in Stunden zeigen</span><input type="checkbox" id="hrs"></label></section>
 <section><h2 data-en="Language">Sprache</h2><div class="seg"><button id="lang"></button></div></section>
 <section class="cfg"><h2 data-en="Settings">Einstellungen</h2><p data-en="Levels on a day off (min)">Stufen freier Tag (min)</p><div class="line"><input type="number" inputmode="numeric" data-g="frei-0" aria-label="Stufe 1 freier Tag" data-ena="Level 1, day off"><input type="number" inputmode="numeric" data-g="frei-1" aria-label="Stufe 2 freier Tag" data-ena="Level 2, day off"><input type="number" inputmode="numeric" data-g="frei-2" aria-label="Stufe 3 freier Tag" data-ena="Level 3, day off"></div><label><span data-en="Day start, day off">Tagesbeginn freier Tag</span> <input id="s-frei" type="time"></label><p data-en="Levels on a workday (min)">Stufen Arbeitstag (min)</p><div class="line"><input type="number" inputmode="numeric" data-g="arbeit-0" aria-label="Stufe 1 Arbeitstag" data-ena="Level 1, workday"><input type="number" inputmode="numeric" data-g="arbeit-1" aria-label="Stufe 2 Arbeitstag" data-ena="Level 2, workday"><input type="number" inputmode="numeric" data-g="arbeit-2" aria-label="Stufe 3 Arbeitstag" data-ena="Level 3, workday"></div><label><span data-en="Day start, workday">Tagesbeginn Arbeitstag</span> <input id="s-arbeit" type="time"></label><label><span data-en="Weekly goal (min)">Wochenziel (min)</span> <input id="wgoal" type="number" inputmode="numeric"></label><label><span data-en="Day ends">Tagesende</span> <input id="end" type="time" value="22:00"></label></section>
@@ -149,28 +153,31 @@ let riv={ghost:true,rival:true,level:0};try{riv={...riv,...JSON.parse(localStora
 // minutes of one day focused up to clock minute n, counted only from minute w0 to w1
 function doneBy(d,n,w0,w1){let sum=0;d.m.forEach((v,i)=>{const t=d.at?.[i];if(t==null)return;let f=d.from?.[i];if(f==null)f=Math.max(0,t-v);const e=t<f?t+1440:t,len=Math.max(1,e-f);
  sum+=v*Math.max(0,Math.min(e,n,w1)-Math.max(f,w0))/len});return Math.round(sum)}
-// level 0 = step ladder: each opponent finished a reachable bit above the last one you beat
-function pastSelf(type,mine){const w0=type=="arbeit"?mins(C().start.arbeit):0,w1=type=="arbeit"?mins(S.end):2880,now=key(new Date());
+// level 0 = roster: one past day per category, fought from weakest to strongest
+function firstAt(d,w0,w1){let first=null;d.m.forEach((v,i)=>{const t=d.at?.[i];if(t==null)return;let f=d.from?.[i];if(f==null)f=Math.max(0,t-v);if((t<f?t+1440:t)<=w0||f>=w1)return;f=Math.max(f,w0);if(first==null||f<first)first=f});return first}
+function roster(pool,mine,w0,w1,seed){const names=[...new Set(pool.map(x=>nickname(x.v)))];
+ const list=names.map((m,i)=>{const c=pool.filter(x=>nickname(x.v)==m);return c[(seed+i)%c.length]});
+ let i=list.findIndex(x=>mine<=x.v);if(i<0)i=list.length-1;return{...list[i],w0,w1,n:i+1,list}}
+function pastSelf(type,mine){const w0=mins(ST()),w1=mins(EN()),now=key(new Date());
  let pool=[];for(const k in S.days){if(k>=now)continue;const v=doneBy(S.days[k],2880,w0,w1);if(v>0)pool.push({k,v,d:S.days[k]})}
  if(!pool.length)return null;pool.sort((x,y)=>x.v-y.v||x.k.localeCompare(y.k));const top=pool[pool.length-1],seed=dayNo()*7919+(riv.roll||0)*131;
- if(riv.level==0){let beaten=0,n=1;for(;;n++){const need=n==1?40:beaten+Math.max(20,Math.min(60,Math.round(beaten*.25)));
-   const i=pool.findIndex(x=>x.v>=need);if(i<0)return{...top,w0,w1,n};
-   const near=pool.slice(i).filter(x=>x.v<=pool[i].v+5),pick=near[(seed+n)%near.length];
-   if(mine<=pick.v)return{...pick,w0,w1,n};beaten=pick.v}}
+ if(riv.level==0)return roster(pool,mine,w0,w1,seed);
  const solid=pool.filter(x=>x.v>=40);if(solid.length>=10&&riv.level<4)pool=solid;
  const [lo,hi]={1:[0,.3],2:[.4,.65],3:[.8,.95],4:[1,1]}[riv.level],i0=Math.min(pool.length-1,Math.floor(lo*pool.length)),i1=Math.max(i0+1,Math.ceil(hi*pool.length));
  return{...(riv.level==4?top:pool[i0+seed%(i1-i0)]),w0,w1,prime:riv.level==4}}
+const ST=()=>{const d=today();return d.ws||C().start[d.t]},EN=()=>today().we||S.end;
 function race(s,scale){const now=new Date(),nm=now.getHours()*60+now.getMinutes(),rows=[];
  const line=(cls,name,v,info)=>rows.push(`<div class="${cls}"><span><b>${name}</b> · ${v} min</span><u><i style="width:${Math.min(100,v/scale*100)}%"></i></u><small>${info}</small></div>`);
  const date=k=>new Date(k+"T12:00").toLocaleDateString(loc(),{day:"2-digit",month:"2-digit",year:"numeric"});
- if(riv.rival){const type=today().t,x=pastSelf(type,s);if(x){const n=type=="arbeit"?L(" ("+C().start.arbeit+"–"+S.end+")"," ("+C().start.arbeit+"–"+S.end+")"):"",prime=x.prime||x.k==primeDay(type);
-   line("foe",(prime?"Prime Fraol":nickname(x.v))+(riv.level==0?L(" · Gegner "," · Opponent ")+x.n:"")+L(" · Alter: "," · Age: ")+ageOn(x.k),doneBy(x.d,nm,x.w0,x.w1),L("vom ","from ")+date(x.k)+L(" · Endstand "," · finished ")+x.v+" min"+n+" · "+(s>x.v?L("geschlagen ✓","beaten ✓"):L("noch "+(x.v-s+1)+" min zum Schlagen",(x.v-s+1)+" min to beat")))}
+ if(riv.rival){const d0=today(),type=d0.t,a=mins(ST()),b=mins(EN()),mine=Math.max(0,s-(doneBy(d0,2880,0,2880)-doneBy(d0,2880,a,b))),x=pastSelf(type,mine);if(x){const n=" ("+ST()+"–"+EN()+")",prime=x.prime||x.k==primeDay(type);
+   line("foe",(prime?"Prime Fraol":nickname(x.v))+(riv.level==0?L(" · Gegner "," · Opponent ")+x.n:"")+L(" · Alter: "," · Age: ")+ageOn(x.k),doneBy(x.d,nm,x.w0,x.w1),L("vom ","from ")+date(x.k)+L(" · Endstand "," · finished ")+x.v+" min"+n+" · "+(mine>x.v?L("geschlagen ✓","beaten ✓"):L("noch "+(x.v-mine+1)+" min zum Schlagen",(x.v-mine+1)+" min to beat"))+(doneBy(x.d,nm,x.w0,x.w1)?"":L(" · erster Fokus um "," · first focus at ")+hhmm(firstAt(x.d,x.w0,x.w1))))
+   if(x.list)x.list.forEach((o,i)=>{const done=mine>o.v,now=!done&&i==x.n-1;rows.push(`<div class="foer ${done?"done":now?"now":"lock"}"><span>${done?"✓":now?"⚔️":"🔒"} ${nickname(o.v)} · ${L("Alter","Age")} ${ageOn(o.k)}</span><small>${done?L("besiegt","defeated")+" · "+date(o.k)+" · "+o.v+" min":now?L("aktuell","current")+" · "+date(o.k):""}</small></div>`)})}
   else rows.push(`<small>${L("Noch keine passenden Tage mit Uhrzeit.","No matching days with times yet.")}</small>`)}
  if(riv.ghost){const w=new Date();w.setHours(12);w.setDate(w.getDate()-7);const k=key(w),d=S.days[k];if(d&&total(k))line("week",L("Du vor 1 Woche","You last week"),doneBy(d,nm,0,2880),date(k))}
  return rows.join("")}
 const ageOn=k=>+k.slice(0,4)-1997-(k.slice(5)<"07-20"?1:0);
 const nickname=v=>[[60,"Warm-up Fraol"],[100,"Steady Fraol"],[160,"Focused Fraol"],[240,"Hustle Fraol"],[360,"Beast Fraol"],[500,"Monk Fraol"],[Infinity,"Legend Fraol"]].find(([max])=>v<max)[1];
-function primeDay(type){const w0=type=="arbeit"?mins(C().start.arbeit):0,w1=type=="arbeit"?mins(S.end):2880;let best=0,day="";for(const k in S.days){if(k>=key(new Date()))continue;const v=doneBy(S.days[k],2880,w0,w1);if(v>best||v==best&&k>day){best=v;day=k}}return day}
+function primeDay(type){const w0=mins(ST()),w1=mins(EN());let best=0,day="";for(const k in S.days){if(k>=key(new Date()))continue;const v=doneBy(S.days[k],2880,w0,w1);if(v>best||v==best&&k>day){best=v;day=k}}return day}
 function showRiv(){$("ghost").checked=riv.ghost;$("rival").checked=riv.rival;document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.l==riv.level))}
 let period="week",off=0,cheer=null,hm=new Date(new Date().getFullYear(),new Date().getMonth(),1),yearly=false;
 const dayNo=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
@@ -193,6 +200,7 @@ function heat(){const y=hm.getFullYear(),m=hm.getMonth(),name=(i,o)=>new Date(y,
 function city(cells,s,per,act){let h="";for(let i=0;i<cells;i+=per){let f="";for(let j=i;j<i+per&&j<cells;j++){const p=Math.max(0,Math.min(1,(s-j*20)/20))*100;f+=`<b class="${p?"on":""}${j==act?" now":act>=0&&j>act?" lock":j<act?" fin":""}${s>last&&p&&(j+1)*20>last?" new":""}" style="--p:${p}%"></b>`}const end=Math.min(cells,i+per)*20;h+=`<div class="house${s>=end?" ok done":" cur"}"><div>${f}</div>${short(end)}</div>`}return `<div class="city">${h}</div>`}
 function flask(s,goal,g){const y=v=>232-Math.min(1,v/goal)*222,p="M75 10H125V80L185 215Q195 232 175 232H25Q5 232 15 215L75 80Z";return `<svg class="flask" viewBox="0 0 240 240" role="img" aria-label="${L(s+" von "+goal+" Minuten im Kolben",s+" of "+goal+" minutes in the flask")}"><clipPath id="k"><path d="${p}"/></clipPath><path d="${p}" fill="var(--cell)"/><g clip-path="url(#k)"><rect class="${s>last?"rise":""}" x="0" y="${y(s)}" width="200" height="240" fill="var(${s>=goal?"--gold":"--fill"})"/></g><path d="${p}" fill="none" stroke="var(--ink)" stroke-width="4"/>${g.map(v=>`<path d="M190 ${y(v)}h12" stroke="var(--ink)" stroke-width="2"/><text x="208" y="${y(v)+5}" font-size="14" fill="var(--mute)">${v}</text>`).join("")}</svg>`}
 const TK=KEY+"-timer",PAUSE=3e5;
+let tm="timer";try{tm=localStorage.getItem(KEY+"-tm")||tm}catch(e){}
 let T=null,liveShown=0,lock=null;try{T=JSON.parse(localStorage.getItem(TK))}catch(e){}
 const keep=()=>{try{T?localStorage.setItem(TK,JSON.stringify(T)):localStorage.removeItem(TK)}catch(e){}};
 const spent=()=>T?T.acc+(T.start?Math.max(0,Date.now()-T.start):0):0,liveMin=()=>Math.min(600,Math.floor(spent()/6e4));
@@ -210,11 +218,12 @@ function tick(){const now=Date.now();
  const e=spent(),len=T?T.len*6e4:0,sw=T&&!T.len,over=T&&!sw&&e>=len;
  if(over&&!T.buzzed){T.buzzed=true;keep();navigator.vibrate?.([500,200,500,200,800])}
  const mode=!T?"setup":T.confirm?"conf":"run";
+ $("tmode").hidden=!!T;$("tlen").hidden=$("tunit").hidden=tm=="sw";document.querySelectorAll("[data-tm]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tm==tm));
  for(const [id,m] of [["tsetup","setup"],["trun","run"],["tconf","conf"]])$(id).hidden=mode!=m;
- $("tclock").textContent=!T?clock((+$("tlen").value||0)*6e4):T.pauseEnd?clock(T.pauseEnd-now+999):sw?clock(e):over?"+"+clock(e-len):clock(len-e+999);
+ $("tclock").textContent=!T?clock(tm=="sw"?0:(+$("tlen").value||0)*6e4):T.pauseEnd?clock(T.pauseEnd-now+999):sw?clock(e):over?"+"+clock(e-len):clock(len-e+999);
  $("tlabel").textContent=!T?L("Fokus-Timer","Focus timer"):T.confirm?L("Wie viele Minuten hast du fokussiert?","How many minutes did you focus?"):T.pauseEnd?L("Pause","Break"):sw?L("Stoppuhr läuft","Stopwatch running"):over?L("Bonuszeit","Overtime"):L("Fokus läuft","Focusing");
  $("tpause").textContent=T?.pauseEnd?L("Weiter","Resume"):L("Pause (5 min)","Pause (5 min)");
- $("tlog").disabled=$("tstart").disabled=$("sstart").disabled=!ready;
+ $("tlog").disabled=$("tstart").disabled=!ready;
  $("since").textContent=sinceText();
  if(liveMin()!=liveShown)render()}
 function finish(min){const m=Math.min(600,Math.round(min));if(m<1||!ready)return;const was=sel,begin=T?.begin;sel=null;T=null;keep();
@@ -222,7 +231,7 @@ function finish(min){const m=Math.min(600,Math.round(min));if(m<1||!ready)return
 const drop=()=>{T=null;keep();awake();render();tick()};
 let editing=null,shown=14,armed=null;
 const hhmm=m=>m==null?"":String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"),toMin=v=>v?mins(v):null;
-function dayCopy(k){const was=sel;sel=k==key(new Date())?null:k;const c=today();sel=was;return{m:[...c.m],at:c.m.map((_,i)=>c.at?.[i]??null),from:c.m.map((_,i)=>c.from?.[i]??null),t:c.t,c:c.c,u:Date.now()}}
+function dayCopy(k){const was=sel;sel=k==key(new Date())?null:k;const c=today();sel=was;return{m:[...c.m],at:c.m.map((_,i)=>c.at?.[i]??null),from:c.m.map((_,i)=>c.from?.[i]??null),t:c.t,c:c.c,ws:c.ws,we:c.we,u:Date.now()}}
 function put(k,d){S.days[k]=d;save(k,d)}
 function removeEntry(k,i){const d=dayCopy(k);for(const a of [d.m,d.at,d.from])a.splice(i,1);put(k,d)}
 function clearForm(){editing=null;$("ldate").value=key(new Date());$("lfrom").value=$("lto").value=$("ldur").value=""}
@@ -234,7 +243,7 @@ function renderLog(){$("ldate").max=key(new Date());$("ltitle").textContent=edit
 function render(){
  const d=today(),g=C().goals[d.t],goal=g[2],s=total(cur()),now=new Date(),dt=new Date(cur()+"T12:00");
  $("past").hidden=!sel;$("pasttxt").textContent=L("Du trägst nach für ","Adding entries for ")+dt.toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"numeric"});
- const nm=now.getHours()*60+now.getMinutes(),a=mins(C().start[d.t]),b=mins(S.end),soll=b>a?Math.round(goal*Math.max(0,Math.min(1,(nm-a)/(b-a)))):goal,diff=s-soll;
+ const nm=now.getHours()*60+now.getMinutes(),a=mins(ST()),b=mins(EN()),soll=b>a?Math.round(goal*Math.max(0,Math.min(1,(nm-a)/(b-a)))):goal,diff=s-soll;
  $("pace").hidden=!!sel;$("bar").style.width=Math.min(100,s/goal*100)+"%";$("mark").style.left=Math.min(100,soll/goal*100)+"%";
  $("pacetxt").textContent=diff>=0?diff+L(" min vor dem Plan"," min ahead of plan"):-diff+L(" min hinter dem Plan"," min behind plan");
  let rec=0;for(const k in S.days)if(k!=cur()&&new Date(k+"T12:00").getDay()==dt.getDay())rec=Math.max(rec,total(k));
@@ -245,10 +254,11 @@ function render(){
  $("sum").textContent=short(s);$("goal").textContent=fmt(goal);
  for(const t of ["frei","arbeit"]){$(t).setAttribute("aria-pressed",d.t==t);$(t).disabled=!ready}
  const n=g.find(x=>x>s);
- $("next").textContent=s<40?L("Tagesminimum: noch "+(40-s)+" min.","Daily minimum: "+(40-s)+" min to go."):"Minimum ✓ · "+(n?L("Noch "+(n-s)+" min bis zur Stufe "+(hrs?fmt(n):n)+".",(n-s)+" min to level "+(hrs?fmt(n):n)+"."):L("Tagesziel geschafft. Alles ab jetzt ist Bonus","Daily goal reached. Everything from here is bonus")+(s>goal?": +"+(s-goal)+" min":"")+".");
- const [h,mi]=S.end.split(":").map(Number),e=new Date();e.setHours(h,mi,0,0);
+ $("next").textContent=s<40?L("Tagesminimum: noch "+(40-s)+" min.","Daily minimum: "+(40-s)+" min to go."):"";
+ const [h,mi]=EN().split(":").map(Number),e=new Date();e.setHours(h,mi,0,0);
  const rest=Math.max(0,Math.floor((e-new Date())/60000));
- $("buf").hidden=!!sel;$("buf").textContent=fmt(rest)+L(" bis "+S.end+" Uhr"," until "+S.end)+(s<goal?L(" · Puffer: "," · Spare time: ")+(rest<goal-s?"−":"")+fmt(Math.abs(rest-(goal-s))):"")+".";
+ for(const [id,v] of [["ds",ST()],["de",EN()]]){const i=$(id);if(document.activeElement!==i)i.value=v;i.disabled=!ready}$("dreset").disabled=!ready;
+ $("buf").hidden=!!sel;$("buf").textContent=fmt(rest)+L(" bis "+EN()+" Uhr"," until "+EN())+(s<goal?L(" · Puffer: "," · Spare time: ")+(rest<goal-s?"−":"")+fmt(Math.abs(rest-(goal-s))):"")+".";
  const [qd,qe,who,wd1,we1]=QUOTES[dayNo()%QUOTES.length];
  $("quote").hidden=!!sel;$("qtext").textContent=L("„"+qd+"“","“"+qe+"”");$("qby").textContent=who?who+", "+L(wd1,we1):"";
  liveShown=liveMin();const gs=s+(sel?0:liveShown),per=d.t=="arbeit"?3:5,act=gs<goal?Math.floor(gs/20):-1,cells=Math.min(Math.ceil(goal/20),(Math.floor(gs/(per*20))+1)*per);let html="";
@@ -296,7 +306,7 @@ function save(id,data){
  if(!col)sync();
  if(col)queue=queue.then(()=>col.doc(id).set(data)).then(()=>{status("Gespeichert.","Saved.")}).catch(()=>{status("Speichern in der Cloud fehlgeschlagen. Der Stand liegt nur auf diesem Gerät.","Cloud save failed. Your data is only on this device.")});
 }
-function change(fn){const k=cur(),c=today(),d={m:[...c.m],at:c.m.map((_,i)=>c.at?.[i]??null),from:c.m.map((_,i)=>c.from?.[i]??null),t:c.t,c:c.c,u:Date.now()},before=total(k);fn(d);S.days[k]=d;
+function change(fn){const k=cur(),c=today(),d={m:[...c.m],at:c.m.map((_,i)=>c.at?.[i]??null),from:c.m.map((_,i)=>c.from?.[i]??null),t:c.t,c:c.c,ws:c.ws,we:c.we,u:Date.now()},before=total(k);fn(d);S.days[k]=d;
  const g=C().goals[d.t],max=g[2],step=d.t=="arbeit"?60:100,after=total(k),reached=v=>v>=max?max:Math.floor(v/step)*step,m=reached(after);
  const done=!sel&&d.t==c.t&&m>reached(before);
  cheer=!done?null:m>=max?["Tagesmaximum geschafft. Großartig!","Daily maximum reached. Brilliant!"]:["Stark! "+m+" Minuten geschafft. Weiter so!","Great work! "+m+" minutes done. Keep going!"];
@@ -322,7 +332,7 @@ async function forestRead(file){$("fask").hidden=true;pending=null;const say=(de
 async function forestImport(){const say=(de,en)=>$("fmsg").textContent=L(de,en);if(!pending||!ready)return;$("fask").hidden=true;
  if(!col){sync();await chain;if(!synced){$("fask").hidden=false;return say("Keine Verbindung. Bitte später erneut versuchen.","No connection. Please try again later.")}}
  const add=freshSessions(pending),changed=new Set();pending=null;
- for(const n of add){let d=S.days[n.k];if(!changed.has(n.k)){const w=new Date(n.k+"T12:00").getDay();d={m:[...(d?.m||[])],at:(d?.m||[]).map((_,i)=>d.at?.[i]??null),from:(d?.m||[]).map((_,i)=>d.from?.[i]??null),t:d?.t||(w%6==0?"frei":"arbeit"),c:d?.c,u:Date.now()};S.days[n.k]=d;changed.add(n.k)}d.m.push(n.m);d.at.push(n.t);d.from.push(n.f)}
+ for(const n of add){let d=S.days[n.k];if(!changed.has(n.k)){const w=new Date(n.k+"T12:00").getDay();d={ws:d?.ws,we:d?.we,m:[...(d?.m||[])],at:(d?.m||[]).map((_,i)=>d.at?.[i]??null),from:(d?.m||[]).map((_,i)=>d.from?.[i]??null),t:d?.t||(w%6==0?"frei":"arbeit"),c:d?.c,u:Date.now()};S.days[n.k]=d;changed.add(n.k)}d.m.push(n.m);d.at.push(n.t);d.from.push(n.f)}
  if(col)for(const k of changed)save(k,S.days[k]);else save();
  cheer=null;last=total(cur());render();say(add.length+" Sitzungen importiert.",add.length+" sessions imported.")}
 function party(){navigator.vibrate?.([80,60,80,60,200]);if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
@@ -339,7 +349,7 @@ document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{view=b.dataset.v
 document.querySelectorAll(".add button").forEach(b=>b.onclick=()=>add(+b.dataset.m));
 $("ownb").onclick=()=>{add(+$("own").value);$("own").value=""};
 $("undo").onclick=()=>change(d=>{d.m.pop();d.at.pop();d.from.pop()});
-$("checkin").onchange=()=>{const k=key(new Date()),was=sel;sel=null;const c=today();sel=was;const d={m:[...c.m],t:c.t,c:$("checkin").checked?1:0,at:c.at||c.m.map(()=>null),from:c.from||c.m.map(()=>null),u:Date.now()};S.days[k]=d;save(k,d);render()};
+$("checkin").onchange=()=>{const k=key(new Date()),was=sel;sel=null;const c=today();sel=was;const d={m:[...c.m],t:c.t,ws:c.ws,we:c.we,c:$("checkin").checked?1:0,at:c.at||c.m.map(()=>null),from:c.from||c.m.map(()=>null),u:Date.now()};S.days[k]=d;save(k,d);render()};
 const shift=n=>{hm=new Date(hm.getFullYear()+(yearly?n:0),hm.getMonth()+(yearly?0:n),1);heat()};
 $("prev").onclick=()=>shift(-1);$("next2").onclick=()=>shift(1);$("span").onclick=()=>{yearly=!yearly;heat()};
 for(const t of ["frei","arbeit"])$(t).onclick=()=>change(d=>d.t=t);
@@ -368,7 +378,7 @@ function theme(c){document.documentElement.dataset.c=c;document.querySelectorAll
 document.querySelectorAll("button[data-c]").forEach(b=>b.onclick=()=>theme(b.dataset.c));
 let saved="";try{saved=localStorage.getItem(KEY+"-theme")||""}catch(e){}theme(saved);
 const openView=name=>{const m=document.querySelector("main"),o=!m.classList.contains(name);m.classList.remove("cfgopen","logopen");if(o)m.classList.add(name);
- for(const [id,c,icon] of [["gear","cfgopen","⚙️"],["logbtn","logopen","📋"]]){const on=o&&c==name;$(id).textContent=on?"✕":icon;$(id).setAttribute("aria-expanded",on)}scrollTo(0,0)};
+ for(const [id,c,icon] of [["gear","cfgopen","⚙️"],["logbtn","logopen","📊"]]){const on=o&&c==name;$(id).textContent=on?"✕":icon;$(id).setAttribute("aria-expanded",on)}scrollTo(0,0)};
 $("gear").onclick=()=>openView("cfgopen");$("logbtn").onclick=()=>{clearForm();armed=null;$("lmsg").textContent="";renderLog();openView("logopen")};
 const span=()=>{const f=toMin($("lfrom").value),t=toMin($("lto").value);return f==null||t==null?null:(t-f+1440)%1440};
 $("lfrom").oninput=$("lto").oninput=()=>{const x=span();if(x)$("ldur").value=x};
@@ -395,14 +405,18 @@ document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{riv.level=+b.dat
 document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{period=b.dataset.p;off=0;chart()});
 $("cprev").onclick=()=>{off--;chart()};$("cnext").onclick=()=>{off++;chart()};
 $("hrs").checked=hrs;$("hrs").onchange=()=>{hrs=$("hrs").checked;try{localStorage.setItem(KEY+"-hrs",hrs?"1":"0")}catch(e){}last=total(cur());render()};
-showRiv();translate();start();
+showRiv();translate();for(const [id,c] of [["showq","noq"],["showh","noh"]]){const m=document.querySelector("main");let on=true;try{on=localStorage.getItem(KEY+"-"+id)!="0"}catch(e){}$(id).checked=on;m.classList.toggle(c,!on);$(id).onchange=()=>{m.classList.toggle(c,!$(id).checked);try{localStorage.setItem(KEY+"-"+id,$(id).checked?"1":"0")}catch(e){}}}
+$("week").addEventListener("click",()=>{if(sel&&document.querySelector("main").classList.contains("logopen"))$("logbtn").click()});
+for(const id of ["ds","de"])$(id).onchange=()=>{const a=$("ds").value,b=$("de").value;if(!a||!b||mins(b)<=mins(a))return render();change(d=>{d.ws=a;d.we=b})};
+$("dreset").onclick=()=>change(d=>{delete d.ws;delete d.we});
+start();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ready&&!col)sync()});
 addEventListener("online",()=>{if(ready&&!col)sync()});
 setInterval(render,30000);
 try{$("tlen").value=localStorage.getItem(KEY+"-len")||20}catch(e){$("tlen").value=20}
 $("tlen").oninput=tick;
-$("tstart").onclick=()=>{const len=Math.round(+$("tlen").value);if(!(len>0&&len<=600))return;try{localStorage.setItem(KEY+"-len",len)}catch(e){}sel=null;T={len,begin:Date.now(),acc:0,start:Date.now(),pauseEnd:null};keep();awake();render();tick()};
-$("sstart").onclick=()=>{sel=null;T={len:0,begin:Date.now(),acc:0,start:Date.now(),pauseEnd:null};keep();awake();render();tick()};
+$("tstart").onclick=()=>{const len=tm=="sw"?0:Math.round(+$("tlen").value);if(tm!="sw"){if(!(len>0&&len<=600))return;try{localStorage.setItem(KEY+"-len",len)}catch(e){}}sel=null;T={len,begin:Date.now(),acc:0,start:Date.now(),pauseEnd:null};keep();awake();render();tick()};
+document.querySelectorAll("[data-tm]").forEach(b=>b.onclick=()=>{tm=b.dataset.tm;try{localStorage.setItem(KEY+"-tm",tm)}catch(e){}tick()});
 $("tpause").onclick=()=>{if(T.pauseEnd){T.pauseEnd=null;T.start=Date.now()}else{T.acc=spent();T.start=null;T.pauseEnd=Date.now()+PAUSE}keep();tick()};
 $("tend").onclick=()=>{const m=Math.floor(spent()/6e4),over=spent()-(T.len||150)*6e4;if(m<1)return drop();if(over>18e5){T.acc=spent();T.start=null;T.pauseEnd=null;T.confirm=true;$("tmin").value=Math.min(600,m);keep();awake();render();tick()}else{finish(m);awake();tick()}};
 $("tlog").onclick=()=>{finish(+$("tmin").value);awake();tick()};

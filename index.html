@@ -164,10 +164,11 @@ function race(s,scale){const now=new Date(),nm=now.getHours()*60+now.getMinutes(
  const line=(cls,name,v,info)=>rows.push(`<div class="${cls}"><span><b>${name}</b> · ${v} min</span><u><i style="width:${Math.min(100,v/scale*100)}%"></i></u><small>${info}</small></div>`);
  const date=k=>new Date(k+"T12:00").toLocaleDateString(loc(),{day:"2-digit",month:"2-digit",year:"numeric"});
  if(riv.rival){const type=today().t,x=pastSelf(type,s);if(x){const n=type=="arbeit"?L(" ("+C().start.arbeit+"–"+S.end+")"," ("+C().start.arbeit+"–"+S.end+")"):"",prime=x.prime||x.k==primeDay(type);
-   line("foe",(prime?"Prime Fraol":nickname(x.v))+(riv.level==0?L(" · Gegner "," · Opponent ")+x.n:""),doneBy(x.d,nm,x.w0,x.w1),L("vom ","from ")+date(x.k)+L(" · Endstand "," · finished ")+x.v+" min"+n+" · "+(s>x.v?L("geschlagen ✓","beaten ✓"):L("noch "+(x.v-s+1)+" min zum Schlagen",(x.v-s+1)+" min to beat")))}
+   line("foe",(prime?"Prime Fraol":nickname(x.v))+(riv.level==0?L(" · Gegner "," · Opponent ")+x.n:"")+L(" · Alter: "," · Age: ")+ageOn(x.k),doneBy(x.d,nm,x.w0,x.w1),L("vom ","from ")+date(x.k)+L(" · Endstand "," · finished ")+x.v+" min"+n+" · "+(s>x.v?L("geschlagen ✓","beaten ✓"):L("noch "+(x.v-s+1)+" min zum Schlagen",(x.v-s+1)+" min to beat")))}
   else rows.push(`<small>${L("Noch keine passenden Tage mit Uhrzeit.","No matching days with times yet.")}</small>`)}
  if(riv.ghost){const w=new Date();w.setHours(12);w.setDate(w.getDate()-7);const k=key(w),d=S.days[k];if(d&&total(k))line("week",L("Du vor 1 Woche","You last week"),doneBy(d,nm,0,2880),date(k))}
  return rows.join("")}
+const ageOn=k=>+k.slice(0,4)-1997-(k.slice(5)<"07-20"?1:0);
 const nickname=v=>[[60,"Warm-up Fraol"],[100,"Steady Fraol"],[160,"Focused Fraol"],[240,"Hustle Fraol"],[360,"Beast Fraol"],[500,"Monk Fraol"],[Infinity,"Legend Fraol"]].find(([max])=>v<max)[1];
 function primeDay(type){const w0=type=="arbeit"?mins(C().start.arbeit):0,w1=type=="arbeit"?mins(S.end):2880;let best=0,day="";for(const k in S.days){if(k>=key(new Date()))continue;const v=doneBy(S.days[k],2880,w0,w1);if(v>best||v==best&&k>day){best=v;day=k}}return day}
 function showRiv(){$("ghost").checked=riv.ghost;$("rival").checked=riv.rival;document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.l==riv.level))}

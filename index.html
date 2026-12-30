@@ -92,6 +92,7 @@ main.vizopen>:not(.viz):not(:first-child),main:not(.vizopen)>.views,main:not(.vi
 #dtl .me,#dtl .op{width:calc(50% - 25px);padding:0 5px;z-index:1}#dtl .me{left:44px;background:var(--fill);color:var(--on)}#dtl .op{right:0;background:var(--gold);color:#14173a}#dtl .later{opacity:.4}
 #dtl .live{background:linear-gradient(var(--fill),var(--gold));animation:pulse 1.6s infinite}@keyframes pulse{50%{opacity:.65}}@media (prefers-reduced-motion:reduce){#dtl .live{animation:none}}
 #dtl .now{left:36px;right:0;height:2px;background:#ff4d5e;z-index:2;border-radius:0}
+#dneed{grid-column:1;color:var(--mute)}#dtl .op.live{background:var(--gold)}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
 </head><body><main>
@@ -116,7 +117,7 @@ main.vizopen>:not(.viz):not(:first-child),main:not(.vizopen)>.views,main:not(.vi
 <details id="hero"><summary><small data-en="Inspiration of the day">Inspiration des Tages</small><b id="hname"></b><span id="hwork"></span></summary><p id="hstory"></p></details>
 <p id="status"></p>
 <p id="buf"></p>
-<div id="daypanel"><h2 data-en="Today">Heute</h2><div class="dh"><b id="dme"></b><b id="dfoe"></b></div><div id="dtl"></div><p id="dnote"></p></div>
+<div id="daypanel"><h2 data-en="Today">Heute</h2><div id="dslot"></div><div class="seg"><button data-dl="0" data-en="Static">Statisch</button><button data-dl="1">Live</button></div><div class="dh"><b id="dme"></b><b id="dfoe"></b><span id="dneed"></span></div><div id="dtl"></div><p id="dnote"></p></div>
 <div id="logpanel"><section><h2 data-en="History">Verlauf</h2><div class="seg"><button data-p="week" data-en="Week">Woche</button><button data-p="month" data-en="Month">Monat</button><button data-p="year" data-en="Year">Jahr</button></div><div class="seg nav"><button id="cprev">‹</button><b id="ctitle"></b><button id="cnext">›</button></div><div id="week"></div><p id="ctotal"></p><p id="best"></p></section>
 <section><p id="wtxt"></p><div class="track"><div id="wbar"></div></div></section>
 <p id="rec"></p>
@@ -198,11 +199,11 @@ function pastSelf(type,mine){const w0=mins(ST()),w1=mins(EN()),now=key(new Date(
  const [lo,hi]={1:[0,.3],2:[.4,.65],3:[.8,.95],4:[1,1]}[riv.level],i0=Math.min(pool.length-1,Math.floor(lo*pool.length)),i1=Math.max(i0+1,Math.ceil(hi*pool.length));
  return{...(riv.level==4?pool.find(x=>x.k==primeDay())||top:pool[i0+seed%(i1-i0)]),w0,w1,prime:riv.level==4}}
 const ST=()=>{const d=today();return d.ws||C().start[entry(cur())?.length?"frei":d.t]},EN=()=>today().we||S.end;
-let FOE=null;
+let FOE=null,FOEMINE=0,dlive=false;try{dlive=localStorage.getItem("fokusfelder-dlive")=="1"}catch(e){}
 function race(s,scale){const now=new Date(),nm=now.getHours()*60+now.getMinutes(),rows=[];
  const line=(cls,name,v,info)=>rows.push(`<div class="${cls}"><span><b>${name}</b> · ${v} min</span><u><i style="width:${Math.min(100,v/scale*100)}%"></i></u><small>${info}</small></div>`);
  const date=k=>new Date(k+"T12:00").toLocaleDateString(loc(),{day:"2-digit",month:"2-digit",year:"numeric"});
- if(riv.rival){const d0=today(),type=d0.t,a=mins(ST()),b=mins(EN()),mine=Math.max(0,s-(doneBy(d0,2880,0,2880)-doneBy(d0,2880,a,b))),x=pastSelf(type,mine);if(!sel)FOE=x;if(x){const n=" ("+ST()+"–"+EN()+")",goat=x.k==primeDay();
+ if(riv.rival){const d0=today(),type=d0.t,a=mins(ST()),b=mins(EN()),mine=Math.max(0,s-(doneBy(d0,2880,0,2880)-doneBy(d0,2880,a,b))),x=pastSelf(type,mine);if(!sel){FOE=x;FOEMINE=mine}if(x){const n=" ("+ST()+"–"+EN()+")",goat=x.k==primeDay();
    line("foe",nickname(x.v,x.k)+(riv.level==0?L(" · Gegner "," · Opponent ")+x.n:"")+L(" · Alter: "," · Age: ")+ageOn(x.k),doneBy(x.d,nm,x.w0,x.w1),L("vom ","from ")+date(x.k)+L(" · Endstand "," · finished ")+x.v+" min"+n+" · "+(mine>x.v?L("geschlagen ✓","beaten ✓"):L("noch "+(x.v-mine+1)+" min zum Schlagen",(x.v-mine+1)+" min to beat"))+(doneBy(x.d,nm,x.w0,x.w1)?"":L(" · erster Fokus um "," · first focus at ")+hhmm(firstAt(x.d,x.w0,x.w1))+(firstAt(x.d,x.w0,x.w1)>nm?" (in "+(firstAt(x.d,x.w0,x.w1)-nm<60?firstAt(x.d,x.w0,x.w1)-nm+" min":dur(firstAt(x.d,x.w0,x.w1)-nm))+")":"")))
    if(x.list)x.list.forEach((o,i)=>{const done=mine>o.v,now=!done&&i==x.n-1;rows.push(`<div class="foer ${done?"done":now?"now":"lock"}"><span>${done?"✓":now?"⚔️":"🔒"} ${nickname(o.v,o.k)} · ${L("Alter","Age")} ${ageOn(o.k)}</span><small>${done?L("besiegt","defeated")+" · "+date(o.k)+" · "+o.v+" min":now?L("aktuell","current")+" · "+date(o.k):""}</small></div>`)})}
   else rows.push(`<small>${L("Noch keine passenden Tage mit Uhrzeit.","No matching days with times yet.")}</small>`)}
@@ -405,8 +406,10 @@ $("lang").onclick=()=>{lang=L("en","de");try{localStorage.setItem(KEY+"-lang",la
 function theme(c){document.documentElement.dataset.c=c;document.querySelectorAll("button[data-c]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c==c));try{localStorage.setItem(KEY+"-theme",c)}catch(e){}}
 document.querySelectorAll("button[data-c]").forEach(b=>b.onclick=()=>theme(b.dataset.c));
 let saved="";try{saved=localStorage.getItem(KEY+"-theme")||""}catch(e){}theme(saved);
+const tbox=$("timer"),thome=document.createComment("timer");tbox.before(thome);
+const placeTimer=()=>{if(document.querySelector("main").classList.contains("dayopen"))$("dslot").append(tbox);else thome.after(tbox)};
 const openView=name=>{const m=document.querySelector("main"),o=!m.classList.contains(name);m.classList.remove("cfgopen","logopen","vizopen","dayopen");if(o)m.classList.add(name);
- for(const [id,c,icon] of [["gear","cfgopen","⚙️"],["logbtn","logopen","📊"],["vizbtn","vizopen","🧱"],["daybtn","dayopen","🕒"]]){const on=o&&c==name;$(id).textContent=on?"✕":icon;$(id).setAttribute("aria-expanded",on)}scrollTo(0,0)};
+ for(const [id,c,icon] of [["gear","cfgopen","⚙️"],["logbtn","logopen","📊"],["vizbtn","vizopen","🧱"],["daybtn","dayopen","🕒"]]){const on=o&&c==name;$(id).textContent=on?"✕":icon;$(id).setAttribute("aria-expanded",on)}scrollTo(0,0);placeTimer()};
 $("gear").onclick=$("sunday").onclick=()=>openView("cfgopen");$("vizbtn").onclick=()=>openView("vizopen");$("logbtn").onclick=()=>{clearForm();armed=null;$("lmsg").textContent="";renderLog();openView("logopen")};
 const span=()=>{const f=toMin($("lfrom").value),t=toMin($("lto").value);return f==null||t==null?null:(t-f+1440)%1440};
 $("lfrom").oninput=$("lto").oninput=()=>{const x=span();if(x)$("ldur").value=x};
@@ -448,15 +451,19 @@ function drawDay(){if(!document.querySelector("main").classList.contains("dayope
  for(const [f,t] of entry(k)||[])if(f&&t)h+=box("bl",mins(f),mins(t),L("blockiert","blocked"));
  if(lo<a)h+=box("bl",lo,a);if(hi>b)h+=box("bl",b,hi);
  for(const e of me.out)h+=box("me"+(e.live?" live":""),e.f,e.t,e.v+" min");
- for(const e of op.out){if(e.f<nm&&e.t>nm)h+=box("op",e.f,nm,e.v+" min")+box("op later",nm,e.t);else h+=box("op"+(e.f>=nm?" later":""),e.f,e.t,e.v+" min")}
+ for(const e of op.out){if(dlive){if(e.f<nm){const run=e.t>nm;h+=box("op"+(run?" live":""),e.f,Math.min(e.t,nm),(run?Math.round(e.v*(nm-e.f)/(e.t-e.f)):e.v)+" min")}}else if(e.f<nm&&e.t>nm)h+=box("op",e.f,nm,e.v+" min")+box("op later",nm,e.t);else h+=box("op"+(e.f>=nm?" later":""),e.f,e.t,e.v+" min")}
  h+=box("now",nm,nm);
  $("dtl").style.height=(hi-lo)*px+14+"px";$("dtl").innerHTML=h;
  const sum=l=>l.reduce((q,e)=>q+e.v,0),upto=l=>Math.round(l.reduce((q,e)=>q+e.v*Math.max(0,Math.min(1,(nm-e.f)/Math.max(1,e.t-e.f))),0));
  $("dme").textContent=L("Du","You")+" · "+(sum(me.out)+me.lost)+" min";
- $("dfoe").textContent=x?(x.k==primeDay()?"GOAT":nickname(x.v))+" · "+L("Alter","Age")+" "+ageOn(x.k)+" · "+upto(op.out)+" / "+(sum(op.out)+op.lost)+" min":L("Kein Gegner","No opponent");
+ $("dfoe").textContent=x?(x.k==primeDay()?"GOAT":nickname(x.v))+" · "+L("Alter","Age")+" "+ageOn(x.k)+" · "+(dlive?upto(op.out)+" / ":"")+(sum(op.out)+op.lost)+" min":L("Kein Gegner","No opponent");
+ $("dneed").textContent=!x?"":FOEMINE>x.v?L("geschlagen ✓","beaten ✓"):L("noch "+(x.v-FOEMINE+1)+" min zum Schlagen",(x.v-FOEMINE+1)+" min to beat");
+ document.querySelectorAll("[data-dl]").forEach(q=>q.setAttribute("aria-pressed",(q.dataset.dl=="1")==dlive));
  $("dnote").textContent=me.lost||op.lost?L("Ohne Uhrzeit, daher nicht eingezeichnet: du ","No time of day, so not drawn: you ")+me.lost+" min, "+L("Gegner ","opponent ")+op.lost+" min.":""}
 $("daybtn").onclick=()=>{sel=null;render();openView("dayopen");drawDay()};
 setInterval(drawDay,5000);
+document.querySelectorAll("[data-dl]").forEach(q=>q.onclick=()=>{dlive=q.dataset.dl=="1";try{localStorage.setItem("fokusfelder-dlive",dlive?"1":"0")}catch(e){}drawDay()});
+$("daypanel").addEventListener("click",()=>setTimeout(drawDay,100));
 start();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ready&&!col)sync()});
 addEventListener("online",()=>{if(ready&&!col)sync()});

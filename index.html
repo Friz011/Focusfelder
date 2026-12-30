@@ -80,20 +80,21 @@ em{position:fixed;top:-12px;width:10px;height:14px;pointer-events:none;animation
 main.noq #quote,main.noh #hero{display:none}
 .foer{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;margin:4px 0;border-radius:10px;background:var(--card);border:2px solid transparent}.foer small{color:var(--mute);text-align:right}.foer.done{opacity:.65}.foer.now{border-color:var(--gold);font-weight:700}.foer.lock{color:var(--mute)}
 #dwin label{flex:1;margin:0;gap:4px;min-width:0}#dwin input{width:100%;min-width:0;padding:0 6px}#dwin button{flex:none;padding:0 14px}
+h1{font-size:1.1rem;margin:12px 0 6px}h1 small{color:var(--mute)}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
 </head><body><main>
 <div class="seg"><button id="frei" data-en="Day off">Freier Tag</button><button id="arbeit" data-en="Workday">Arbeitstag</button><button id="logbtn" style="flex:none;padding:0 14px" aria-label="Daten" data-ena="Stats" aria-expanded="false">📊</button><button id="gear" style="flex:none;padding:0 14px" aria-label="Einstellungen" data-ena="Settings" aria-expanded="false">⚙️</button></div>
 <div id="daily"><label><input type="checkbox" id="checkin"><span data-en="I’m here today">Heute dabei</span></label><b id="streak"></b></div>
-<h1><span id="sum">0</span> <small><span data-en="of">von</span> <span id="goal"></span></small></h1>
-<div id="past" hidden><b id="pasttxt"></b><button id="back" data-en="Back to today">Zu heute</button></div>
-<div id="pace"><div class="track"><div id="bar"></div><div id="mark"></div></div><p id="pacetxt"></p><div class="line" id="dwin"><label>Start <input id="ds" type="time"></label><label><span data-en="End">Ende</span> <input id="de" type="time"></label><button id="dreset" aria-label="Standard" data-ena="Default">↺</button></div><div id="race"></div></div>
 <div id="timer">
 <p id="tlabel"></p><div class="seg" id="tmode"><button data-tm="timer">Timer</button><button data-tm="sw" data-en="Stopwatch">Stoppuhr</button></div><div id="tclock"></div>
 <div class="line" id="tsetup"><input id="tlen" type="number" inputmode="numeric" min="1" max="600" aria-label="Minuten" data-ena="Minutes"><span id="tunit">min</span><button id="tstart">Start</button></div>
 <div class="line" id="trun" hidden><button id="tpause"></button><button id="tend" data-en="End">Beenden</button></div>
 <div class="line" id="tconf" hidden><input id="tmin" type="number" inputmode="numeric" min="1" max="600" aria-label="Minuten" data-ena="Minutes"><button id="tlog" data-en="Log">Eintragen</button><button id="tdrop" data-en="Discard">Verwerfen</button></div>
 </div>
+<h1><span id="sum">0</span> <small><span data-en="of">von</span> <span id="goal"></span></small></h1>
+<div id="past" hidden><b id="pasttxt"></b><button id="back" data-en="Back to today">Zu heute</button></div>
+<div id="pace"><div class="track"><div id="bar"></div><div id="mark"></div></div><p id="pacetxt"></p><div class="line" id="dwin"><label>Start <input id="ds" type="time"></label><label><span data-en="End">Ende</span> <input id="de" type="time"></label><button id="dreset" aria-label="Standard" data-ena="Default">↺</button></div><div id="race"></div></div>
 <p id="since"></p>
 <p id="next" aria-live="polite"></p>
 <div class="seg views"><button data-v="felder" data-en="Blocks">Felder</button><button data-v="stadt" data-en="City">Stadt</button><button data-v="kolben" data-en="Flask">Kolben</button></div>

@@ -94,8 +94,11 @@ main.vizopen>:not(.viz):not(:first-child),main:not(.vizopen)>#grid{display:none!
 #dtl .now{left:36px;right:0;height:2px;background:#ff4d5e;z-index:2;border-radius:0}
 #dneed{grid-column:1;color:var(--mute)}#dtl .op.live{background:var(--gold)}
 main.vizopen>h1{margin-top:18vh}
-.c.ov{position:relative}.c.ov::before{content:"⚔️";position:absolute;top:-6px;right:-5px;font-size:.85rem;line-height:1;z-index:3}
+.c[data-sw]{position:relative}.c[data-sw]::before{content:attr(data-sw);white-space:pre;position:absolute;top:-6px;right:-5px;font-size:.85rem;line-height:1;z-index:3}
 #spoken{font-size:1.35rem;font-weight:800;color:var(--ink);margin:12px 0}main:not(.vizopen)>h1{display:none}
+main.vizopen>h1,main.vizopen>#cheer,main.vizopen>#past{display:none!important}
+#grid .row{grid-template-columns:repeat(var(--per,5),1fr)!important}#grid .row>span{display:none}main.vizopen>#grid{margin-top:20vh}
+#vctl{display:none}main.vizopen>#vctl{display:flex;justify-content:center;margin-top:48px}#vctl button{width:84px;height:84px;border-radius:50%;font-size:1.8rem;background:var(--fill);color:var(--on)}#vctl [hidden]{display:none}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
 </head><body><main>
@@ -116,6 +119,7 @@ main.vizopen>h1{margin-top:18vh}
 <p id="next" aria-live="polite"></p>
 <p class="viz" id="cheer" role="status"></p>
 <section class="viz" id="grid"></section>
+<div class="viz" id="vctl"><button id="vstart" aria-label="Timer starten">▶</button><button id="vend" aria-label="Timer beenden" hidden>■</button></div>
 <blockquote id="quote" aria-live="polite"><p id="qtext"></p><footer id="qby"></footer></blockquote>
 <details id="hero"><summary><small data-en="Inspiration of the day">Inspiration des Tages</small><b id="hname"></b><span id="hwork"></span></summary><p id="hstory"></p></details>
 <p id="status"></p>
@@ -260,6 +264,7 @@ function tick(){const now=Date.now();
  const mode=!T?"setup":T.confirm?"conf":"run";
  $("tmode").hidden=!!T;$("tlen").hidden=$("tunit").hidden=tm=="sw";document.querySelectorAll("[data-tm]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tm==tm));
  for(const [id,m] of [["tsetup","setup"],["trun","run"],["tconf","conf"]])$(id).hidden=mode!=m;
+ $("vstart").hidden=mode!="setup";$("vend").hidden=mode=="setup";$("vstart").disabled=!ready;
  $("tclock").textContent=!T?clock(tm=="sw"?0:(+$("tlen").value||0)*6e4):T.pauseEnd?clock(T.pauseEnd-now+999):sw?clock(e):over?"+"+clock(e-len):clock(len-e+999);
  $("tlabel").textContent=!T?L("Fokus-Timer","Focus timer"):T.confirm?L("Wie viele Minuten hast du fokussiert?","How many minutes did you focus?"):T.pauseEnd?L("Pause","Break"):sw?L("Stoppuhr läuft","Stopwatch running"):over?L("Bonuszeit","Overtime"):L("Fokus läuft","Focusing");
  $("tpause").textContent=T?.pauseEnd?L("Weiter","Resume"):L("Pause (5 min)","Pause (5 min)");
@@ -308,7 +313,7 @@ function render(){
    const p=Math.max(0,Math.min(1,(gs-j*bm)/bm))*100;
    row+=j<end?`<div class="c${j==act?" now":act>=0&&j>act?" lock":j<act?" fin":""}${gs>last&&p>0&&(j+1)*bm>last?" new":""}" data-j="${j}" style="--p:${p}%;aspect-ratio:${per<3?3:per<5?"5/3":1}"></div>`:"<div></div>";
   }
-  html+=`<div class="row${gs>=end*bm?" ok done":act>=end-per&&act<end?" cur":""}" style="grid-template-columns:repeat(${per},1fr) 3.2em">${row}<span>${short(end*bm)}</span></div>`;
+  html+=`<div class="row${gs>=end*bm?" ok done":act>=end-per&&act<end?" cur":""}" style="--per:${per}">${row}<span>${short(end*bm)}</span></div>`;
  }
  const who5=HEROES[dayNo()%HEROES.length];
  $("hname").textContent=who5[0]+" "+who5[1];$("hwork").textContent=L(who5[2],who5[3]);$("hstory").textContent=L(who5[4],who5[5]);
@@ -321,7 +326,7 @@ function render(){
  if(!sel&&riv.rival&&FOE){const prev=FOE.list&&FOE.n>1?FOE.list[FOE.n-2].v:0;$("bar").style.width=Math.max(0,Math.min(100,(FOEMINE-prev)/Math.max(1,FOE.v-prev)*100))+"%"}
  const hh=Math.floor(gs/60),mm=gs%60,part=(n,de,dp,en)=>n+" "+L(n==1?de:dp,n==1?en:en+"s"),time=[hh?part(hh,"Stunde","Stunden","hour"):"",mm||!hh?part(mm,"Minute","Minuten","minute"):""].filter(Boolean).join(L(" und "," and "));
  $("spoken").textContent=sel?L("An diesem Tag: "+time+" fokussiert.","That day you focused "+time+"."):L("Du hast heute "+time+" fokussiert.","You’ve focused "+time+" today.");
- if(BK.x&&!sel&&riv.rival&&FOE){const off=Math.max(0,gs-FOEMINE);for(const o of FOE.list?FOE.list.slice(0,FOE.n):[FOE])$("grid").querySelector(`[data-j="${Math.floor((o.v+off)/bm)}"]`)?.classList.add("ov")}$("cheer").textContent=cheer?L(...cheer):"";
+ if(BK.x&&!sel&&riv.rival&&FOE){const off=Math.max(0,gs-FOEMINE);for(const o of FOE.list?FOE.list.slice(0,FOE.n):[FOE])$("grid").querySelector(`[data-j="${Math.floor((o.v+off)/bm)}"]`)?.setAttribute("data-sw",($("grid").querySelector(`[data-j="${Math.floor((o.v+off)/bm)}"]`).dataset.sw||"")+"⚔️\n")}$("cheer").textContent=cheer?L(...cheer):"";
  let best=0;chart();
  for(const k in S.days)best=Math.max(best,total(k));
  $("best").textContent=best?L("Bester Tag bisher: ","Best day so far: ")+best+" min.":L("Dein erster Eintrag setzt den Bestwert.","Your first entry sets the record.");
@@ -488,6 +493,8 @@ $("tpause").onclick=()=>{if(T.pauseEnd){T.pauseEnd=null;T.start=Date.now()}else{
 $("tend").onclick=()=>{const m=Math.floor(spent()/6e4),over=spent()-(T.len||150)*6e4;if(m<1)return drop();if(over>18e5){T.acc=spent();T.start=null;T.pauseEnd=null;T.confirm=true;$("tmin").value=Math.min(600,m);keep();awake();render();tick()}else{finish(m);awake();tick()}};
 $("tlog").onclick=()=>{finish(+$("tmin").value);awake();tick()};
 $("tdrop").onclick=drop;
+$("vstart").onclick=()=>{$("tstart").click();tick()};
+$("vend").onclick=()=>{if(!T?.confirm)$("tend").click();tick();if(T?.confirm)$("vizbtn").click()};
 if(T?.confirm)$("tmin").value=liveMin();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){awake();tick()}});
 document.addEventListener("click",awake);

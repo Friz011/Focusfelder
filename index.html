@@ -70,19 +70,31 @@ em{position:fixed;top:-12px;width:10px;height:14px;pointer-events:none;animation
 :root[data-c="wald"]{--gold:#eeac0c}
 @media (prefers-color-scheme:dark){:root:not([data-c="wald"]):not([data-c="ozean"]):not([data-c="rose"]){--gold:#e9a81c}}
 .nav{align-items:center;margin-top:8px}.seg.nav button{flex:none;width:48px}.nav b{flex:1;text-align:center}#week{margin-top:8px}#week.m{gap:1px}#week.m button{font-size:.6rem;min-width:0;overflow:visible;white-space:nowrap}#week.m i{border-radius:2px}#week div,#week button{min-width:0}#week.y{gap:3px;font-size:.65rem}#week.y div{color:#555}#week button:disabled{opacity:.4}
+#timer{margin:12px 0 4px;padding:12px 14px;background:var(--card);border-radius:14px;text-align:center}#tlabel{margin:0}#tclock{font-size:3rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.2}#timer .line{margin-top:8px;align-items:center}#timer input{min-width:0;flex:1;background:var(--bg)}#timer button{flex:1;background:var(--fill);color:var(--on)}#timer [hidden]{display:none!important}#since{font-size:.85rem;text-align:center;margin:4px 0 12px}
+#logpanel{display:none}main.logopen>#logpanel{display:block}main.logopen>:not(#logpanel):not(:first-child){display:none!important}
+#logpanel input{width:11em}#llist h3{font-size:.95rem;margin:14px 0 4px}#llist .e{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:12px;padding:6px 8px 6px 12px;margin:4px 0}#llist .e span{flex:1}#llist .e small{display:block;color:var(--mute)}#llist .e button{flex:none;min-width:44px;background:var(--bg)}
+#fask[hidden]{display:none}
+#pacetxt,#mark{display:none}#race{background:none;padding:0;margin:10px 0 0}#race div{display:block;margin:0 0 8px}#race u i{background:#f97316}#race small{display:block;color:var(--mute);margin-top:2px}#race button{width:100%;font-size:.85rem}
+#week{height:230px}#week i{width:52%;align-self:center}#week.m i{width:80%}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
 </head><body><main>
-<div class="seg"><button id="frei" data-en="Day off">Freier Tag</button><button id="arbeit" data-en="Workday">Arbeitstag</button><button id="gear" style="flex:none;padding:0 14px" aria-label="Einstellungen" data-ena="Settings" aria-expanded="false">⚙️</button></div>
+<div class="seg"><button id="frei" data-en="Day off">Freier Tag</button><button id="arbeit" data-en="Workday">Arbeitstag</button><button id="logbtn" style="flex:none;padding:0 14px" aria-label="Protokoll" data-ena="Log" aria-expanded="false">📋</button><button id="gear" style="flex:none;padding:0 14px" aria-label="Einstellungen" data-ena="Settings" aria-expanded="false">⚙️</button></div>
 <div id="daily"><label><input type="checkbox" id="checkin"><span data-en="I’m here today">Heute dabei</span></label><b id="streak"></b></div>
 <h1><span id="sum">0</span> <small><span data-en="of">von</span> <span id="goal"></span></small></h1>
 <div id="past" hidden><b id="pasttxt"></b><button id="back" data-en="Back to today">Zu heute</button></div>
-<div id="pace"><div class="track"><div id="bar"></div><div id="mark"></div></div><p id="pacetxt"></p></div>
+<div id="pace"><div class="track"><div id="bar"></div><div id="mark"></div></div><p id="pacetxt"></p><div id="race"></div></div>
 <p id="next" aria-live="polite"></p>
 <p id="rec"></p>
-<div id="race"></div>
 <blockquote id="quote" aria-live="polite"><p id="qtext"></p><footer id="qby"></footer></blockquote>
 <details id="hero"><summary><small data-en="Inspiration of the day">Inspiration des Tages</small><b id="hname"></b><span id="hwork"></span></summary><p id="hstory"></p></details>
+<div id="timer">
+<p id="tlabel"></p><div id="tclock"></div>
+<div class="line" id="tsetup"><input id="tlen" type="number" inputmode="numeric" min="1" max="600" aria-label="Minuten" data-ena="Minutes"><span>min</span><button id="tstart" data-en="Start">Start</button></div>
+<div class="line" id="trun" hidden><button id="tpause"></button><button id="tend" data-en="End">Beenden</button></div>
+<div class="line" id="tconf" hidden><input id="tmin" type="number" inputmode="numeric" min="1" max="600" aria-label="Minuten" data-ena="Minutes"><button id="tlog" data-en="Log">Eintragen</button><button id="tdrop" data-en="Discard">Verwerfen</button></div>
+</div>
+<p id="since"></p>
 <div class="seg views"><button data-v="felder" data-en="Blocks">Felder</button><button data-v="stadt" data-en="City">Stadt</button><button data-v="kolben" data-en="Flask">Kolben</button></div>
 <p id="cheer" role="status"></p>
 <section id="grid"></section>
@@ -93,16 +105,24 @@ em{position:fixed;top:-12px;width:10px;height:14px;pointer-events:none;animation
 <section><p id="wtxt"></p><div class="track"><div id="wbar"></div></div></section>
 <p id="buf"></p>
 <section><h2 data-en="Focus calendar">Fokus-Kalender</h2><div class="seg"><button id="prev" style="flex:none;width:48px">‹</button><button id="span" style="text-transform:capitalize"></button><button id="next2" style="flex:none;width:48px">›</button></div><div id="heat"></div><p data-en="Tap the title to switch month / year. Darker means more focus.">Titel antippen: Monat / Jahr. Kräftiger heißt mehr Fokus.</p></section>
+<div id="logpanel"><section><h2 id="ltitle"></h2>
+<label><span data-en="Date">Datum</span><input id="ldate" type="date"></label>
+<label><span data-en="From">Von</span><input id="lfrom" type="time"></label>
+<label><span data-en="To">Bis</span><input id="lto" type="time"></label>
+<label><span data-en="Focused minutes">Fokussierte Minuten</span><input id="ldur" type="number" inputmode="numeric" min="1" max="600"></label>
+<div class="line"><button id="lsave" data-en="Save">Speichern</button><button id="lcancel" data-en="Cancel">Abbrechen</button></div>
+<p id="lmsg" role="status"></p></section>
+<section><h2 data-en="Sessions">Sitzungen</h2><div id="llist"></div><button id="lmore" data-en="Show more">Mehr anzeigen</button></section></div>
 <div id="panel">
 <section><h2 data-en="Competition">Wettkampf</h2>
-<label><span data-en="Show my past self">Mein früheres Ich zeigen</span><input type="checkbox" id="ghost"></label>
-<label><span data-en="Show rival Mika">Rivalin Mika zeigen</span><input type="checkbox" id="rival"></label>
-<div class="seg"><button data-l="0.8" data-en="Easy">Leicht</button><button data-l="1.1" data-en="Medium">Mittel</button><button data-l="1.35" data-en="Hard">Schwer</button></div></section>
+<label><span data-en="Show last week">Letzte Woche zeigen</span><input type="checkbox" id="ghost"></label>
+<label><span data-en="Show rival (your past self)">Rivale zeigen (früheres Ich)</span><input type="checkbox" id="rival"></label>
+<div class="seg"><button data-l="1" data-en="Easy">Leicht</button><button data-l="2" data-en="Medium">Mittel</button><button data-l="3" data-en="Hard">Schwer</button><button data-l="4">Best Fraol</button></div></section>
 <section><label><span data-en="Show times in hours">Zeiten in Stunden zeigen</span><input type="checkbox" id="hrs"></label></section>
 <section><h2 data-en="Language">Sprache</h2><div class="seg"><button id="lang"></button></div></section>
 <section class="cfg"><h2 data-en="Settings">Einstellungen</h2><p data-en="Levels on a day off (min)">Stufen freier Tag (min)</p><div class="line"><input type="number" inputmode="numeric" data-g="frei-0" aria-label="Stufe 1 freier Tag" data-ena="Level 1, day off"><input type="number" inputmode="numeric" data-g="frei-1" aria-label="Stufe 2 freier Tag" data-ena="Level 2, day off"><input type="number" inputmode="numeric" data-g="frei-2" aria-label="Stufe 3 freier Tag" data-ena="Level 3, day off"></div><label><span data-en="Day start, day off">Tagesbeginn freier Tag</span> <input id="s-frei" type="time"></label><p data-en="Levels on a workday (min)">Stufen Arbeitstag (min)</p><div class="line"><input type="number" inputmode="numeric" data-g="arbeit-0" aria-label="Stufe 1 Arbeitstag" data-ena="Level 1, workday"><input type="number" inputmode="numeric" data-g="arbeit-1" aria-label="Stufe 2 Arbeitstag" data-ena="Level 2, workday"><input type="number" inputmode="numeric" data-g="arbeit-2" aria-label="Stufe 3 Arbeitstag" data-ena="Level 3, workday"></div><label><span data-en="Day start, workday">Tagesbeginn Arbeitstag</span> <input id="s-arbeit" type="time"></label><label><span data-en="Weekly goal (min)">Wochenziel (min)</span> <input id="wgoal" type="number" inputmode="numeric"></label><label><span data-en="Day ends">Tagesende</span> <input id="end" type="time" value="22:00"></label></section>
 <section><h2 data-en="Colours">Farben</h2><div class="seg"><button data-c="" data-en="Default">Standard</button><button data-c="wald" data-en="Forest">Wald</button><button data-c="ozean" data-en="Ocean">Ozean</button><button data-c="rose">Rosé</button></div></section>
-<section><h2 data-en="Backup">Sicherung</h2><div class="line"><button id="exp" data-en="Save backup">Sicherung speichern</button><button id="imp" data-en="Load">Laden</button><input id="file" type="file" accept=".json" hidden></div></section>
+<section><h2 data-en="Backup">Sicherung</h2><div class="line"><button id="exp" data-en="Save backup">Sicherung speichern</button><button id="imp" data-en="Load">Laden</button><input id="file" type="file" accept=".json" hidden></div><div class="line"><button id="forest" data-en="Import Forest CSV">Forest-CSV importieren</button><input id="ffile" type="file" accept=".csv,text/csv" hidden></div><p id="fmsg" role="status"></p><div class="line" id="fask" hidden><button id="fyes" data-en="Import">Importieren</button><button id="fno" data-en="Cancel">Abbrechen</button></div></section>
 </div>
 </main>
 <script>
@@ -124,16 +144,24 @@ function translate(){document.documentElement.lang=lang;
 let view="felder";try{view=localStorage.getItem(KEY+"-view")||view}catch(e){}
 const QUOTES=[["Nicht weil es schwer ist, wagen wir es nicht; weil wir es nicht wagen, ist es schwer.","It is not because things are hard that we do not dare; they are hard because we do not dare.","Seneca","römischer Stoiker und Staatsmann","Roman Stoic philosopher and statesman"],["Was im Weg steht, wird zum Weg.","What stands in the way becomes the way.","Marcus Aurelius","römischer Kaiser, Autor der „Selbstbetrachtungen“","Roman emperor, author of Meditations"],["Schnitzt du ohne Unterlass, lassen sich selbst Metall und Stein gravieren.","Carve without stopping and even metal and stone can be engraved.","Xunzi","konfuzianischer Philosoph","Confucian philosopher"],["Steter Tropfen höhlt den Stein.","Dripping water hollows out stone.","Ovid","römischer Dichter der „Metamorphosen“","Roman poet of the Metamorphoses"],["Sie können es, weil sie glauben, es zu können.","They can because they believe they can.","Virgil","Dichter der „Aeneis“","poet of the Aeneid"],["Scheitern ist hart, es nie versucht zu haben ist schlimmer.","It is hard to fail, but worse never to have tried.","Theodore Roosevelt","US-Präsident, Friedensnobelpreis 1906","US president, 1906 Nobel Peace Prize"],["Erfolg misst sich an den Hindernissen, die man überwunden hat.","Success is measured by the obstacles you have overcome.","Booker T. Washington","aus der Sklaverei zum Hochschulgründer","rose from slavery to found a college"],["Ohne Kampf kein Fortschritt.","If there is no struggle, there is no progress.","Frederick Douglass","entkam der Sklaverei, kämpfte für ihre Abschaffung","escaped slavery, led abolitionist"],["Die Welt ist voller Leid, aber auch voll seiner Überwindung.","The world is full of suffering, but also of the overcoming of it.","Helen Keller","taubblinde Autorin und Aktivistin","deafblind author and activist"],["Schwer heißt nicht unmöglich. Mach den nächsten Block.","Hard doesn’t mean impossible. Do the next block."],["Du musst dich nicht bereit fühlen, um anzufangen.","You don’t have to feel ready to start."],["Ein schlechter Tag löscht deine Arbeit nicht aus.","A bad day doesn’t erase your work."],["Gefallen? Fang wieder an. Genau das ist Stärke.","Slipped? Start again. That is strength."],["Heute nur 40 Minuten? Dann hast du trotzdem nicht aufgegeben.","Only 40 minutes today? You still didn’t give up."],["Widerstand zeigt, dass du gerade wächst.","Resistance can be a sign you’re growing."],["Du hast schon schwere Tage überstanden.","You have made it through hard days before."],["Mach es müde, mach es langsam, aber mach einen Anfang.","Do it tired, do it slowly, but make a start."],["Nicht die Stimmung entscheidet, sondern der erste Schritt.","The first step matters more than your mood."],["Was heute zäh ist, kann morgen leichter sein.","What drags today may come easier tomorrow."],["Rückschläge gehören zum Weg, sie sind nicht sein Ende.","Setbacks are part of the road, not the end of it."],["Gib dir 20 Minuten, bevor du urteilst.","Give it 20 minutes before you judge."],["Geduld ist auch eine Form von Mut.","Patience is a kind of courage too."],["Du schuldest dir keinen perfekten Tag, nur einen ehrlichen Versuch.","You don’t owe yourself a perfect day, just an honest try."],["Wenn alles zu groß wirkt, mach die Aufgabe kleiner.","When it all feels too big, make the task smaller."],["Zweifel dürfen mitkommen. Arbeite trotzdem.","Doubt can come along. Work anyway."],["Gestern ist vorbei. Heute kannst du neu ansetzen.","Yesterday is done. Today you can begin again."],["Stärke ist oft unspektakulär: hinsetzen und weitermachen.","Strength is often quiet: sit down and carry on."],["Frag nicht, ob du Lust hast. Frag, wofür du es tust.","Don’t ask if you feel like it. Ask what it’s for."],["Jeder Versuch macht den nächsten vertrauter.","Each attempt makes the next one more familiar."],["Pausieren ist erlaubt. Zurückkommen zählt.","Pausing is allowed. Coming back counts."],["Du bist noch nicht dort, aber du bist unterwegs.","You’re not there yet, but you’re on your way."]];
 const HEROES=[["🔬","Marie Curie","Rührte tonnenweise Erz in einem zugigen Schuppen.","Processed tonnes of ore in a draughty shed.","Als Frau durfte sie in Warschau nicht studieren und sparte als Gouvernante. Später erhielt sie zwei Nobelpreise.","Barred from university in Warsaw as a woman, she saved up as a governess. She later won two Nobel Prizes."],["🏃","Wilma Rudolph","Trainierte sich von der Beinschiene zur Sprinterin.","Worked her way from a leg brace to the track.","Als Kind hatte sie Kinderlähmung. 1960 gewann sie drei olympische Goldmedaillen.","She had polio as a child. In 1960 she won three Olympic gold medals."],["📚","Frederick Douglass","Brachte sich heimlich das Lesen bei.","Secretly taught himself to read.","In die Sklaverei geboren, entkam er und wurde ein großer Redner und Autor.","Born into slavery, he escaped and became a great orator and author."],["📚","Helen Keller","Lernte Wort für Wort, durch die Hand buchstabiert.","Learned word by word, spelled into her hand.","Seit ihrem zweiten Lebensjahr taub und blind, schloss sie 1904 ein Studium ab.","Deaf and blind from before age two, she earned a college degree in 1904."],["🎵","Ludwig van Beethoven","Feilte in Skizzenbüchern immer wieder an seinen Ideen.","Reworked his ideas again and again in sketchbooks.","Er verlor sein Gehör und schrieb die Neunte Sinfonie dennoch.","He lost his hearing and still wrote the Ninth Symphony."],["🔬","Michael Faraday","Las die Bücher, die er als Lehrling band.","Read the books he was binding as an apprentice.","Mit wenig Schulbildung entdeckte er die elektromagnetische Induktion.","With little schooling, he went on to discover electromagnetic induction."],["🔬","Katherine Johnson","Rechnete sorgfältig und fragte immer nach dem Warum.","Calculated with care and kept asking why.","Trotz Rassentrennung prüfte sie bei der NASA die Flugbahn für John Glenn.","Despite segregation, she checked John Glenn’s orbit calculations at NASA."],["🔬","Srinivasa Ramanujan","Füllte Notizbücher mit eigenen Formeln.","Filled notebook after notebook with his own formulas.","Arm und weitgehend Autodidakt, wurde er ein bedeutender Mathematiker.","Poor and largely self-taught, he became a major mathematician."],["🏃","Abebe Bikila","Trainierte ausdauernd im äthiopischen Hochland.","Trained patiently in the Ethiopian highlands.","1960 gewann er barfuß den olympischen Marathon.","In 1960 he won the Olympic marathon barefoot."],["🏃","Jesse Owens","Trainierte neben Studium und Nebenjobs.","Trained while studying and working jobs.","Der Sohn armer Pachtbauern gewann 1936 vier Goldmedaillen.","The son of poor sharecroppers, he won four gold medals in 1936."],["🔬","Mary Anning","Suchte bei jedem Wetter die Klippen ab.","Searched the cliffs in all weathers.","Arm und ohne höhere Bildung, wurde sie eine Pionierin der Fossilienkunde.","Poor and with little schooling, she became a fossil pioneer."],["📚","Louis Braille","Tüftelte jahrelang an einer Schrift zum Tasten.","Spent years refining a script you can feel.","Als Kind erblindet, schuf er als Jugendlicher die Brailleschrift.","Blinded as a child, he created braille as a teenager."],["🔬","Stephen Hawking","Arbeitete jahrzehntelang trotz fortschreitender Lähmung.","Kept working for decades despite growing paralysis.","Mit 21 erhielt er die Diagnose ALS. Er erforschte Schwarze Löcher.","Diagnosed with motor neurone disease at 21, he transformed black hole research."],["📚","Booker T. Washington","Putzte, um seine Ausbildung zu bezahlen.","Worked as a janitor to pay for school.","Er war versklavt geboren und baute später das Tuskegee Institute auf.","Born enslaved, he later built up the Tuskegee Institute."],["🔬","Percy Julian","Machte trotz verschlossener Türen beharrlich weiter.","Kept going when doors were closed to him.","Gegen rassistische Hürden wurde er ein führender Chemiker mit über 100 Patenten.","Against racist barriers, he became a leading chemist with over 100 patents."],["🔬","Chien-Shiung Wu","War für äußerst genaue Experimente bekannt.","Was known for exacting, careful experiments.","Fern der Heimat widerlegte sie 1956 ein vermeintliches Naturgesetz (Parität).","Far from home, she overturned an assumed law of physics (parity) in 1956."],["🏃","Terry Fox","Lief fast täglich einen Marathon.","Ran close to a marathon a day.","Nach einer Beinamputation durch Krebs lief er über 5.000 km für die Forschung.","After losing a leg to cancer, he ran over 5,000 km to fund research."],["🏃","Alex Zanardi","Fing in einem neuen Sport von vorn an.","Started from scratch in a new sport.","Er verlor beide Beine und gewann später vier Paralympics-Goldmedaillen.","He lost both legs and later won four Paralympic golds."],["📚","Anthony Trollope","Schrieb früh morgens, vor der Arbeit bei der Post.","Wrote early, before his post office job.","Nach einer armen, unglücklichen Jugend schrieb er 47 Romane.","After a poor, unhappy youth, he wrote 47 novels."],["🏃","Emil Zátopek","Lief harte Intervalle, sogar in Armeestiefeln.","Ran hard intervals, even in army boots.","Der frühere Fabrikarbeiter gewann 1952 drei Goldmedaillen.","The former factory worker won three golds in 1952."],["🔬","Vera Rubin","Sammelte geduldig Messung um Messung.","Patiently gathered measurement after measurement.","Als Frau oft ausgebremst, lieferte sie starke Belege für Dunkle Materie.","Often held back as a woman, she found key evidence for dark matter."],["🔬","Mario Capecchi","Verfolgte eine Idee, die andere für aussichtslos hielten.","Pursued an idea others thought hopeless.","Als Kind lebte er im Krieg auf der Straße. 2007 erhielt er den Nobelpreis.","As a child in wartime he lived on the streets. He won a Nobel Prize in 2007."],["🔬","Tu Youyou","Prüfte Hunderte Extrakte, Fehlschlag für Fehlschlag.","Tested hundreds of extracts, failure after failure.","Ohne Doktortitel fand sie das Malariamittel Artemisinin. Nobelpreis 2015.","Without a doctorate, she found the malaria drug artemisinin. Nobel Prize 2015."],["🔬","Barbara McClintock","Forschte weiter, als kaum jemand zuhörte.","Carried on when few were listening.","Ihre springenden Gene wurden lange verkannt. 1983 kam der Nobelpreis.","Her jumping genes were long underrated. The Nobel came in 1983."],["🏃","Jim Abbott","Übte unzählige Male Wurf und Fangwechsel.","Drilled his throw-and-catch switch endlessly.","Ohne rechte Hand geboren, warf er 1993 in der MLB einen No-Hitter.","Born without a right hand, he pitched an MLB no-hitter in 1993."],["✈️","Bessie Coleman","Lernte Französisch, um fliegen lernen zu können.","Learned French so she could learn to fly.","US-Flugschulen wiesen sie ab. 1921 erhielt sie in Frankreich ihre Lizenz.","US flight schools turned her away. She earned her licence in France in 1921."],["📚","Sophie Germain","Lernte aus geliehenen Vorlesungsnotizen.","Studied from borrowed lecture notes.","Als Frau vom Studium ausgeschlossen, wurde sie eine große Mathematikerin.","Shut out of university as a woman, she became a great mathematician."],["📚","Toni Morrison","Schrieb vor Tagesanbruch, bevor die Kinder wach waren.","Wrote before dawn, before her children woke.","Alleinerziehend und berufstätig, schrieb sie Romane. Nobelpreis 1993.","A working single mother, she wrote novels and won the 1993 Nobel Prize."],["📚","Nelson Mandela","Studierte im Gefängnis per Fernkurs weiter.","Kept studying by correspondence in prison.","Nach 27 Jahren Haft wurde er Südafrikas Präsident.","After 27 years in prison, he became South Africa’s president."],["🔬","George Washington Carver","Stand früh auf, um Pflanzen zu studieren.","Rose early to study plants.","Versklavt geboren, wurde er ein angesehener Agrarwissenschaftler.","Born into slavery, he became a respected agricultural scientist."]];
-let riv={ghost:true,rival:true,level:1.1};try{riv={...riv,...JSON.parse(localStorage.getItem(KEY+"-riv"))}}catch(e){}
-function race(s,max){const now=new Date(),a=mins(C().start[today().t]),b=mins(S.end),nm=now.getHours()*60+now.getMinutes(),f=b>a?Math.max(0,Math.min(1,(nm-a)/(b-a))):1,rows=[[L("Du","You"),s,"me"]];
- const back=n=>{const d=new Date();d.setHours(12);d.setDate(d.getDate()-n);return key(d)};
- if(riv.ghost){const k=back(7),d=S.days[k],timed=d?.m.length&&d.at?.length==d.m.length&&d.at.every(x=>x!=null);
-  rows.push([L("Du vor 1 Woche","You last week"),timed?d.m.reduce((t,v,i)=>t+(d.at[i]<=nm?v:0),0):Math.round(total(k)*f),""])}
- if(riv.rival){const past=[1,2,3,4,5,6,7].map(n=>total(back(n))).filter(v=>v>0),avg=past.length?past.reduce((x,y)=>x+y)/past.length:40;
-  rows.push(["Mika",Math.round(Math.min(max,Math.max(40,avg*riv.level))*f),""])}
- if(rows.length<2)return "";
- const lead=Math.max(...rows.slice(1).map(r=>r[1])),d=s-lead;
- return rows.map(([n,v,c])=>`<div class="${c}"><span>${n}</span><u><i style="width:${Math.min(100,v/max*100)}%"></i></u><span>${v} min</span></div>`).join("")+"<p>"+(d>0?L("Du führst mit "+d+" min.","You’re ahead by "+d+" min."):d<0?L("Noch "+(1-d)+" min, dann führst du.",(1-d)+" more min and you lead."):L("Gleichstand. Ein Block bringt dich nach vorn.","Level pegging. One block puts you ahead."))+"</p>"}
+let riv={ghost:true,rival:true,level:1.1};try{riv={...riv,...JSON.parse(localStorage.getItem(KEY+"-riv"))}}catch(e){}if(![1,2,3,4].includes(riv.level))riv.level=2;
+// minutes of one day focused up to clock minute n, counted only from minute w0 to w1
+function doneBy(d,n,w0,w1){let sum=0;d.m.forEach((v,i)=>{const t=d.at?.[i];if(t==null)return;let f=d.from?.[i];if(f==null)f=Math.max(0,t-v);const e=t<f?t+1440:t,len=Math.max(1,e-f);
+ sum+=v*Math.max(0,Math.min(e,n,w1)-Math.max(f,w0))/len});return Math.round(sum)}
+function pastSelf(type){const w0=type=="arbeit"?mins(C().start.arbeit):0,w1=type=="arbeit"?mins(S.end):2880,now=key(new Date());
+ let pool=[];for(const k in S.days){if(k>=now)continue;const v=doneBy(S.days[k],2880,w0,w1);if(v>0)pool.push({k,v,d:S.days[k]})}
+ if(!pool.length)return null;pool.sort((x,y)=>x.v-y.v||x.k.localeCompare(y.k));
+ const solid=pool.filter(x=>x.v>=40);if(solid.length>=10&&riv.level<4)pool=solid;
+ const [lo,hi]={1:[0,.3],2:[.4,.65],3:[.8,.95],4:[1,1]}[riv.level],i0=Math.min(pool.length-1,Math.floor(lo*pool.length)),i1=Math.max(i0+1,Math.ceil(hi*pool.length));
+ const pick=pool[riv.level==4?pool.length-1:i0+(dayNo()*7919+(riv.roll||0)*131)%(i1-i0)];return{...pick,w0,w1}}
+function race(s,scale){const now=new Date(),nm=now.getHours()*60+now.getMinutes(),rows=[];
+ const line=(name,v,info)=>{const d=s-v;rows.push(`<div><span><b>${name}</b> · ${v} min</span><u><i style="width:${Math.min(100,v/scale*100)}%"></i></u><small>${info} · ${d>0?L("du führst mit "+d+" min","you’re ahead by "+d+" min"):d<0?L("noch "+(1-d)+" min zum Überholen",(1-d)+" min to pass"):L("gleichauf","level")}</small></div>`)};
+ const date=k=>new Date(k+"T12:00").toLocaleDateString(loc(),{day:"2-digit",month:"2-digit",year:"numeric"});
+ if(riv.rival){const type=today().t,x=pastSelf(type);if(x){const n=type=="arbeit"?L(" zwischen "+C().start.arbeit+" und "+S.end," between "+C().start.arbeit+" and "+S.end):"";
+   line(riv.level==4?"Best Fraol":"Fraol "+L(["leicht","mittel","schwer"][riv.level-1],["easy","medium","hard"][riv.level-1]),doneBy(x.d,nm,x.w0,x.w1),L("vom ","from ")+date(x.k)+L(", am Ende ",", finished with ")+x.v+" min"+n)}
+  else rows.push(`<small>${L("Noch keine passenden Tage mit Uhrzeit.","No matching days with times yet.")}</small>`)}
+ if(riv.ghost){const w=new Date();w.setHours(12);w.setDate(w.getDate()-7);const k=key(w),d=S.days[k];if(d&&total(k))line(L("Du vor 1 Woche","You last week"),doneBy(d,nm,0,2880),date(k))}
+ return rows.join("")+(riv.rival&&riv.level<4?`<button data-roll>🎲 ${L("Anderer Gegner","Another opponent")}</button>`:"")}
 function showRiv(){$("ghost").checked=riv.ghost;$("rival").checked=riv.rival;document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.l==riv.level))}
 let period="week",off=0,cheer=null,hm=new Date(new Date().getFullYear(),new Date().getMonth(),1),yearly=false;
 const dayNo=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
@@ -147,7 +175,7 @@ function chart(){const now=new Date();now.setHours(12,0,0,0);const tk=key(now),d
  else{const y=now.getFullYear()+off;title=String(y);for(let i=0;i<12;i++){const pre=y+"-"+String(i+1).padStart(2,"0");items.push({v:Object.keys(S.days).filter(k=>k.startsWith(pre)).reduce((t,k)=>t+total(k),0),label:day(new Date(y,i,1),{month:"narrow"})})}}
  const max=Math.max(period=="year"?1:120,...items.map(x=>x.v)),val=v=>!v?"":period=="month"?"":period=="year"&&hrs&&v>=60?Math.round(v/60)+"h":short(v);
  $("ctitle").textContent=title;$("week").className=period=="month"?"m":period=="year"?"y":"";
- $("week").innerHTML=items.map(x=>{const inner=`${val(x.v)||"&nbsp;"}<i style="height:${x.v/max*70}px"></i>${x.label}`;return x.k?`<button data-k="${x.k}" title="${fmt(x.v)}" aria-pressed="${x.k==cur()}"${x.future?" disabled":""}>${inner}</button>`:`<div title="${fmt(x.v)}">${inner}</div>`}).join("");
+ $("week").innerHTML=items.map(x=>{const inner=`${val(x.v)||"&nbsp;"}<i style="height:${x.v/max*160}px"></i>${x.label}`;return x.k?`<button data-k="${x.k}" title="${fmt(x.v)}" aria-pressed="${x.k==cur()}"${x.future?" disabled":""}>${inner}</button>`:`<div title="${fmt(x.v)}">${inner}</div>`}).join("");
  $("ctotal").textContent=L("Summe: ","Total: ")+fmt(items.reduce((t,x)=>t+x.v,0));$("cnext").disabled=off>=0;
  document.querySelectorAll("[data-p]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p==period))}
 function heat(){const y=hm.getFullYear(),m=hm.getMonth(),name=(i,o)=>new Date(y,i,1).toLocaleDateString(loc(),o);
@@ -155,6 +183,45 @@ function heat(){const y=hm.getFullYear(),m=hm.getMonth(),name=(i,o)=>new Date(y,
  $("heat").innerHTML=yearly?'<div class="year">'+Array.from({length:12},(_,i)=>`<div><b>${name(i,{month:"short"})}</b><div class="month">${month(y,i)}</div></div>`).join("")+"</div>":'<div class="month">'+L("Mo Di Mi Do Fr Sa So","Mo Tu We Th Fr Sa Su").split(" ").map(x=>`<small>${x}</small>`).join("")+month(y,m,true)+"</div>"}
 function city(cells,s,per,act){let h="";for(let i=0;i<cells;i+=per){let f="";for(let j=i;j<i+per&&j<cells;j++){const p=Math.max(0,Math.min(1,(s-j*20)/20))*100;f+=`<b class="${p?"on":""}${j==act?" now":act>=0&&j>act?" lock":j<act?" fin":""}${s>last&&p&&(j+1)*20>last?" new":""}" style="--p:${p}%"></b>`}const end=Math.min(cells,i+per)*20;h+=`<div class="house${s>=end?" ok done":" cur"}"><div>${f}</div>${short(end)}</div>`}return `<div class="city">${h}</div>`}
 function flask(s,goal,g){const y=v=>232-Math.min(1,v/goal)*222,p="M75 10H125V80L185 215Q195 232 175 232H25Q5 232 15 215L75 80Z";return `<svg class="flask" viewBox="0 0 240 240" role="img" aria-label="${L(s+" von "+goal+" Minuten im Kolben",s+" of "+goal+" minutes in the flask")}"><clipPath id="k"><path d="${p}"/></clipPath><path d="${p}" fill="var(--cell)"/><g clip-path="url(#k)"><rect class="${s>last?"rise":""}" x="0" y="${y(s)}" width="200" height="240" fill="var(${s>=goal?"--gold":"--fill"})"/></g><path d="${p}" fill="none" stroke="var(--ink)" stroke-width="4"/>${g.map(v=>`<path d="M190 ${y(v)}h12" stroke="var(--ink)" stroke-width="2"/><text x="208" y="${y(v)+5}" font-size="14" fill="var(--mute)">${v}</text>`).join("")}</svg>`}
+const TK=KEY+"-timer",PAUSE=3e5;
+let T=null,liveShown=0,lock=null;try{T=JSON.parse(localStorage.getItem(TK))}catch(e){}
+const keep=()=>{try{T?localStorage.setItem(TK,JSON.stringify(T)):localStorage.removeItem(TK)}catch(e){}};
+const spent=()=>T?T.acc+(T.start?Math.max(0,Date.now()-T.start):0):0,liveMin=()=>Math.min(600,Math.floor(spent()/6e4));
+const clock=ms=>{const x=Math.floor(ms/1000),h=Math.floor(x/3600);return(h?h+":":"")+String(Math.floor(x/60)%60).padStart(2,"0")+":"+String(x%60).padStart(2,"0")};
+async function awake(){try{if(T&&!T.confirm&&!document.hidden){if(!lock||lock.released)lock=await navigator.wakeLock?.request("screen")}else if(lock){const l=lock;lock=null;await l.release()}}catch(e){}}
+function sinceText(){if(T)return"";let t=0,day="";for(const k in S.days){const d=S.days[k];if(!total(k))continue;if(k>day)day=k;const [y,mo,da]=k.split("-").map(Number);
+  (d.at||[]).forEach((x,i)=>{if(x!=null&&d.m[i]>0)t=Math.max(t,new Date(y,mo-1,da,0,x+(d.from?.[i]>x?1440:0)).getTime())})}
+ if(!day)return L("Noch keine Zeit eingetragen.","No time logged yet.");
+ const ago=x=>L("Letzter Eintrag vor "+x+".","Last entry "+x+" ago."),days=n=>n+L(n==1?" Tag":" Tagen",n==1?" day":" days");
+ if(!t||day>key(new Date(t))){const n=Math.round((new Date(key(new Date())+"T12:00")-new Date(day+"T12:00"))/864e5);return n>0?ago(days(n)):L("Letzter Eintrag heute.","Last entry today.")}
+ const m=Math.max(0,Math.floor((Date.now()-t)/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60);
+ return ago(d?days(d)+" "+h+" h "+m%60+" min":h?h+" h "+m%60+" min":m+" min")}
+function tick(){const now=Date.now();
+ if(T&&T.pauseEnd&&now>=T.pauseEnd){T.start=T.pauseEnd;T.pauseEnd=null;keep();navigator.vibrate?.([200,100,200])}
+ const e=spent(),len=T?T.len*6e4:0,over=T&&e>=len;
+ if(over&&!T.buzzed){T.buzzed=true;keep();navigator.vibrate?.([500,200,500,200,800])}
+ const mode=!T?"setup":T.confirm?"conf":"run";
+ for(const [id,m] of [["tsetup","setup"],["trun","run"],["tconf","conf"]])$(id).hidden=mode!=m;
+ $("tclock").textContent=!T?clock((+$("tlen").value||0)*6e4):T.pauseEnd?clock(T.pauseEnd-now+999):over?"+"+clock(e-len):clock(len-e+999);
+ $("tlabel").textContent=!T?L("Fokus-Timer","Focus timer"):T.confirm?L("Wie viele Minuten hast du fokussiert?","How many minutes did you focus?"):T.pauseEnd?L("Pause","Break"):over?L("Bonuszeit","Overtime"):L("Fokus läuft","Focusing");
+ $("tpause").textContent=T?.pauseEnd?L("Weiter","Resume"):L("Pause (5 min)","Pause (5 min)");
+ $("tlog").disabled=$("tstart").disabled=!ready;
+ $("since").textContent=sinceText();
+ if(liveMin()!=liveShown)render()}
+function finish(min){const m=Math.min(600,Math.round(min));if(m<1||!ready)return;const was=sel,begin=T?.begin;sel=null;T=null;keep();
+ change(d=>{const n=new Date();d.m.push(m);d.at.push(n.getHours()*60+n.getMinutes());const b=begin?new Date(begin):null;d.from.push(b?b.getHours()*60+b.getMinutes():null)});if(was){sel=was;render()}}
+const drop=()=>{T=null;keep();awake();render();tick()};
+let editing=null,shown=14,armed=null;
+const hhmm=m=>m==null?"":String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"),toMin=v=>v?mins(v):null;
+function dayCopy(k){const was=sel;sel=k==key(new Date())?null:k;const c=today();sel=was;return{m:[...c.m],at:c.m.map((_,i)=>c.at?.[i]??null),from:c.m.map((_,i)=>c.from?.[i]??null),t:c.t,c:c.c,u:Date.now()}}
+function put(k,d){S.days[k]=d;save(k,d)}
+function removeEntry(k,i){const d=dayCopy(k);for(const a of [d.m,d.at,d.from])a.splice(i,1);put(k,d)}
+function clearForm(){editing=null;$("ldate").value=key(new Date());$("lfrom").value=$("lto").value=$("ldur").value=""}
+function renderLog(){$("ldate").max=key(new Date());$("ltitle").textContent=editing?L("Sitzung bearbeiten","Edit session"):L("Sitzung nachtragen","Add a session");
+ const keys=Object.keys(S.days).filter(k=>S.days[k].m?.length).sort().reverse();
+ $("llist").innerHTML=keys.slice(0,shown).map(k=>{const d=S.days[k];return`<h3>${new Date(k+"T12:00").toLocaleDateString(loc(),{weekday:"short",day:"numeric",month:"short",year:"numeric"})} · ${fmt(total(k))}</h3>`+d.m.map((v,i)=>{const f=d.from?.[i],t=d.at?.[i],when=f!=null&&t!=null?hhmm(f)+" – "+hhmm(t):t!=null?L("Eingetragen um ","Logged at ")+hhmm(t):L("Ohne Uhrzeit","No time");
+  return`<div class="e"><span>${when}<small>${fmt(v)}</small></span><button data-edit="${k}|${i}" aria-label="${L("Bearbeiten","Edit")}">✎</button><button data-del="${k}|${i}" aria-label="${L("Löschen","Delete")}">${armed==k+"|"+i?L("Löschen?","Delete?"):"✕"}</button></div>`}).join("")}).join("")||`<p>${L("Noch keine Sitzungen.","No sessions yet.")}</p>`;
+ $("lmore").hidden=keys.length<=shown}
 function render(){
  const d=today(),g=C().goals[d.t],goal=g[2],s=total(cur()),now=new Date(),dt=new Date(cur()+"T12:00");
  $("past").hidden=!sel;$("pasttxt").textContent=L("Du trägst nach für ","Adding entries for ")+dt.toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"numeric"});
@@ -175,32 +242,35 @@ function render(){
  $("buf").hidden=!!sel;$("buf").textContent=fmt(rest)+L(" bis "+S.end+" Uhr"," until "+S.end)+(s<goal?L(" · Puffer: "," · Spare time: ")+(rest<goal-s?"−":"")+fmt(Math.abs(rest-(goal-s))):"")+".";
  const [qd,qe,who,wd1,we1]=QUOTES[dayNo()%QUOTES.length];
  $("quote").hidden=!!sel;$("qtext").textContent=L("„"+qd+"“","“"+qe+"”");$("qby").textContent=who?who+", "+L(wd1,we1):"";
- const per=d.t=="arbeit"?3:5,act=s<goal?Math.floor(s/20):-1,cells=Math.min(Math.ceil(goal/20),(Math.floor(s/(per*20))+1)*per);let html="";
+ liveShown=liveMin();const gs=s+(sel?0:liveShown),per=d.t=="arbeit"?3:5,act=gs<goal?Math.floor(gs/20):-1,cells=Math.min(Math.ceil(goal/20),(Math.floor(gs/(per*20))+1)*per);let html="";
  for(let i=0;i<cells;i+=per){
   const end=Math.min(cells,i+per);let row="";
   for(let j=i;j<i+per;j++){
-   const p=Math.max(0,Math.min(1,(s-j*20)/20))*100;
-   row+=j<end?`<div class="c${j==act?" now":act>=0&&j>act?" lock":j<act?" fin":""}${s>last&&p>0&&(j+1)*20>last?" new":""}" style="--p:${p}%"></div>`:"<div></div>";
+   const p=Math.max(0,Math.min(1,(gs-j*20)/20))*100;
+   row+=j<end?`<div class="c${j==act?" now":act>=0&&j>act?" lock":j<act?" fin":""}${gs>last&&p>0&&(j+1)*20>last?" new":""}" style="--p:${p}%"></div>`:"<div></div>";
   }
-  html+=`<div class="row r${per}${s>=end*20?" ok done":" cur"}">${row}<span>${short(end*20)}</span></div>`;
+  html+=`<div class="row r${per}${gs>=end*20?" ok done":" cur"}">${row}<span>${short(end*20)}</span></div>`;
  }
- if(view=="stadt")html=city(cells,s,per,act);if(view=="kolben")html=flask(s,goal,g);
+ if(view=="stadt")html=city(cells,gs,per,act);if(view=="kolben")html=flask(gs,goal,g);
  document.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==view));
  const who5=HEROES[dayNo()%HEROES.length];
  $("hname").textContent=who5[0]+" "+who5[1];$("hwork").textContent=L(who5[2],who5[3]);$("hstory").textContent=L(who5[4],who5[5]);
  const n2=streak();$("streak").textContent="🔥 "+L("Serie: ","Streak: ")+n2+L(n2==1?" Tag":" Tage",n2==1?" day":" days");
  $("checkin").checked=!!S.days[key(new Date())]?.c;$("checkin").disabled=!ready;heat();
- $("race").innerHTML=sel?"":race(s,goal);
- $("grid").innerHTML=html;last=s;$("cheer").textContent=cheer?L(...cheer):"";
+ const step=per*20,upto=Math.min(goal,(Math.floor(gs/step)+1)*step);
+ $("goal").textContent=hrs&&upto>=60?short(upto)+" h":upto+" min";$("bar").style.width=Math.min(100,gs/upto*100)+"%";
+ $("race").innerHTML=sel?"":race(gs,upto);
+ $("grid").innerHTML=html;last=gs;$("cheer").textContent=cheer?L(...cheer):"";
  let best=0;chart();
  for(const k in S.days)best=Math.max(best,total(k));
  $("best").textContent=best?L("Bester Tag bisher: ","Best day so far: ")+best+" min.":L("Dein erster Eintrag setzt den Bestwert.","Your first entry sets the record.");
- for(const id of ["pacetxt","rec","next","buf","best","cheer","race"]){const el=$(id);for(const n of [el,...el.querySelectorAll("span,p")])if(!n.children.length)n.textContent=timeText(n.textContent)}
+ for(const id of ["pacetxt","rec","next","buf","best","cheer","race"]){const el=$(id);for(const n of [el,...el.querySelectorAll("span,p,small,b")])if(!n.children.length)n.textContent=timeText(n.textContent)}
  document.querySelectorAll(".add button,#ownb").forEach(b=>b.disabled=!ready);
+ $("lsave").disabled=!ready;renderLog();
  $("undo").disabled=!ready||!d.m.length;$("end").disabled=!ready;
 }
 const SB="https://pubhhtjsxlpiddptfozk.supabase.co/rest/v1/fokus_offen",SBKEY="sb_publishable_EqgY1O_g1BCfc5fUz3UTVg_Ffw_p198";
-let chain=Promise.resolve();
+let chain=Promise.resolve(),synced=false,pending=null;
 function sync(){chain=chain.then(async()=>{
  const r=await fetch(SB+"?id=eq.1&select=data",{headers:{apikey:SBKEY},cache:"no-store"});
  if(!r.ok)throw r.status;
@@ -210,19 +280,42 @@ function sync(){chain=chain.then(async()=>{
  if((far.endU||0)>(S.endU||0)){S.end=far.end;S.cfg=far.cfg||S.cfg;S.endU=far.endU;fill()}else if((S.endU||0)>(far.endU||0))push=true;
  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
  if(push){const w=await fetch(SB,{method:"POST",headers:{apikey:SBKEY,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:1,data:S})});if(!w.ok)throw w.status}
- status("Synchronisiert.","Synced.");render();
-}).catch(e=>{const c=typeof e=="number";status("Sync fehlgeschlagen"+(c?" (Fehler "+e+")":"")+". Dein Stand ist auf diesem Gerät gespeichert.","Sync failed"+(c?" (error "+e+")":"")+". Your data is saved on this device.")})}
+ synced=true;status("Synchronisiert.","Synced.");render();
+}).catch(e=>{synced=false;const c=typeof e=="number";status("Sync fehlgeschlagen"+(c?" (Fehler "+e+")":"")+". Dein Stand ist auf diesem Gerät gespeichert.","Sync failed"+(c?" (error "+e+")":"")+". Your data is saved on this device.")})}
 function save(id,data){
  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
  if(!col)sync();
  if(col)queue=queue.then(()=>col.doc(id).set(data)).then(()=>{status("Gespeichert.","Saved.")}).catch(()=>{status("Speichern in der Cloud fehlgeschlagen. Der Stand liegt nur auf diesem Gerät.","Cloud save failed. Your data is only on this device.")});
 }
-function change(fn){const k=cur(),c=today(),d={m:[...c.m],at:c.m.map((_,i)=>c.at?.[i]??null),t:c.t,c:c.c,u:Date.now()},before=total(k);fn(d);S.days[k]=d;
+function change(fn){const k=cur(),c=today(),d={m:[...c.m],at:c.m.map((_,i)=>c.at?.[i]??null),from:c.m.map((_,i)=>c.from?.[i]??null),t:c.t,c:c.c,u:Date.now()},before=total(k);fn(d);S.days[k]=d;
  const g=C().goals[d.t],max=g[2],step=d.t=="arbeit"?60:100,after=total(k),reached=v=>v>=max?max:Math.floor(v/step)*step,m=reached(after);
  const done=!sel&&d.t==c.t&&m>reached(before);
  cheer=!done?null:m>=max?["Tagesmaximum geschafft. Großartig!","Daily maximum reached. Brilliant!"]:["Stark! "+m+" Minuten geschafft. Weiter so!","Great work! "+m+" minutes done. Keep going!"];
  save(k,d);render();
  if(done||!sel&&g.some(x=>before<x&&after>=x))party()}
+function csvRows(t){const rows=[];let row=[],f="",q=false;t=t.replace(/^\uFEFF/,"");
+ for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c!='"')f+=c;else if(t[i+1]=='"'){f+='"';i++}else q=false}else if(c=='"')q=true;else if(c==","){row.push(f);f=""}else if(c=="\n"){row.push(f.replace(/\r$/,""));rows.push(row);row=[];f=""}else f+=c}
+ if(f||row.length){row.push(f);rows.push(row)}return rows}
+function forestDate(x){const m=/^\w{3} (\w{3}) (\d\d) ([\d:]{8}) GMT([+-]\d\d:\d\d) (\d{4})$/.exec(x||"");if(!m)return null;
+ const mo="JanFebMarAprMayJunJulAugSepOctNovDec".indexOf(m[1])/3+1;return new Date(`${m[5]}-${String(mo).padStart(2,"0")}-${m[2]}T${m[3]}${m[4]}`)}
+function forestSessions(text){const [head,...rows]=csvRows(text),a=head.indexOf("Start Time"),b=head.indexOf("End Time"),ok=head.indexOf("Is Success");if(a<0||b<0||ok<0)return null;
+ const min=d=>d.getHours()*60+d.getMinutes(),out=[];
+ for(const r of rows){if(r[ok]!="True")continue;const x=forestDate(r[a]),y=forestDate(r[b]);if(!x||!y)continue;const m=Math.round((y-x)/6e4);if(m>0&&m<=600)out.push({k:key(x),m,f:min(x),t:min(y)})}
+ return out}
+function freshSessions(list){return list.filter(n=>{const d=S.days[n.k];if(!d)return true;return !d.m.some((v,i)=>{const f=d.from?.[i],t=d.at?.[i];if(f==null||t==null)return false;return(f==n.f&&t==n.t&&v==n.m)||(n.f<(t<f?t+1440:t)&&(n.t<n.f?n.t+1440:n.t)>f)})})}
+async function forestRead(file){$("fask").hidden=true;pending=null;const say=(de,en)=>$("fmsg").textContent=L(de,en);
+ let list=null;try{list=forestSessions(await file.text())}catch(e){}
+ if(!list)return say("Das ist kein Forest-Export.","That isn’t a Forest export.");
+ const add=freshSessions(list);if(!add.length)return say("Alles ist schon importiert.","Everything is already imported.");
+ const days=[...new Set(add.map(x=>x.k))].sort(),had=days.filter(k=>total(k)>0).length,sum=add.reduce((t,x)=>t+x.m,0),h=Math.floor(sum/60),d=k=>new Date(k+"T12:00").toLocaleDateString(loc());
+ pending=list;$("fask").hidden=false;
+ say(`${add.length} Sitzungen, ${h} h, ${d(days[0])} bis ${d(days.at(-1))}. ${had} dieser Tage haben schon Minuten. Schnelleinträge dort könnten doppelt zählen.`,`${add.length} sessions, ${h} h, ${d(days[0])} to ${d(days.at(-1))}. ${had} of these days already have minutes. Quick entries there could count twice.`)}
+async function forestImport(){const say=(de,en)=>$("fmsg").textContent=L(de,en);if(!pending||!ready)return;$("fask").hidden=true;
+ if(!col){sync();await chain;if(!synced){$("fask").hidden=false;return say("Keine Verbindung. Bitte später erneut versuchen.","No connection. Please try again later.")}}
+ const add=freshSessions(pending),changed=new Set();pending=null;
+ for(const n of add){let d=S.days[n.k];if(!changed.has(n.k)){const w=new Date(n.k+"T12:00").getDay();d={m:[...(d?.m||[])],at:(d?.m||[]).map((_,i)=>d.at?.[i]??null),from:(d?.m||[]).map((_,i)=>d.from?.[i]??null),t:d?.t||(w%6==0?"frei":"arbeit"),c:d?.c,u:Date.now()};S.days[n.k]=d;changed.add(n.k)}d.m.push(n.m);d.at.push(n.t);d.from.push(n.f)}
+ if(col)for(const k of changed)save(k,S.days[k]);else save();
+ cheer=null;last=total(cur());render();say(add.length+" Sitzungen importiert.",add.length+" sessions imported.")}
 function party(){navigator.vibrate?.([80,60,80,60,200]);if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
  for(let i=0;i<40;i++){const e=document.createElement("em");e.style.cssText=`left:${Math.random()*100}vw;background:${["#ffc247","#7d8bff","#ff6b8a"][i%3]};animation-delay:${Math.random()*.4}s`;document.body.append(e);setTimeout(()=>e.remove(),2200)}}
 $("week").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;sel=b.dataset.k==key(new Date())?null:b.dataset.k;cheer=null;last=total(cur());render();if(sel)scrollTo({top:0,behavior:"smooth"})};
@@ -232,12 +325,12 @@ function settings(){const c={goals:{},week:+$("wgoal").value,start:{}};
  for(const t of ["frei","arbeit"]){c.goals[t]=[0,1,2].map(n=>Math.round(+document.querySelector(`[data-g="${t}-${n}"]`).value)).sort((a,b)=>a-b);c.start[t]=$("s-"+t).value}
  if(!$("end").value||!c.start.frei||!c.start.arbeit||!(c.week>0)||![...c.goals.frei,...c.goals.arbeit].every(v=>v>0&&v<=1440))return fill();
  S.cfg=c;S.end=$("end").value;S.endU=Date.now();save("settings",{end:S.end});fill();render()}
-const add=m=>{if(m>0&&m<=600)change(d=>{const n=new Date();d.m.push(Math.round(m));d.at.push(sel?null:n.getHours()*60+n.getMinutes())})};
+const add=m=>{if(m>0&&m<=600)change(d=>{const n=new Date();d.m.push(Math.round(m));d.at.push(sel?null:n.getHours()*60+n.getMinutes());d.from.push(null)})};
 document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{view=b.dataset.v;try{localStorage.setItem(KEY+"-view",view)}catch(e){}render()});
 document.querySelectorAll(".add button").forEach(b=>b.onclick=()=>add(+b.dataset.m));
 $("ownb").onclick=()=>{add(+$("own").value);$("own").value=""};
-$("undo").onclick=()=>change(d=>{d.m.pop();d.at.pop()});
-$("checkin").onchange=()=>{const k=key(new Date()),was=sel;sel=null;const c=today();sel=was;const d={m:[...c.m],t:c.t,c:$("checkin").checked?1:0,at:c.at||c.m.map(()=>null),u:Date.now()};S.days[k]=d;save(k,d);render()};
+$("undo").onclick=()=>change(d=>{d.m.pop();d.at.pop();d.from.pop()});
+$("checkin").onchange=()=>{const k=key(new Date()),was=sel;sel=null;const c=today();sel=was;const d={m:[...c.m],t:c.t,c:$("checkin").checked?1:0,at:c.at||c.m.map(()=>null),from:c.from||c.m.map(()=>null),u:Date.now()};S.days[k]=d;save(k,d);render()};
 const shift=n=>{hm=new Date(hm.getFullYear()+(yearly?n:0),hm.getMonth()+(yearly?0:n),1);heat()};
 $("prev").onclick=()=>shift(-1);$("next2").onclick=()=>shift(1);$("span").onclick=()=>{yearly=!yearly;heat()};
 for(const t of ["frei","arbeit"])$(t).onclick=()=>change(d=>d.t=t);
@@ -253,7 +346,7 @@ async function start(){
  col.onSnapshot(q=>{
   if(!q.docs.length&&q.metadata?.fromCache)return;
   clearTimeout(timer);
-  for(const doc of q.docs){const v=doc.data();if(doc.id=="settings"){S.end=v.end;$("end").value=v.end}else S.days[doc.id]={m:[...(v.m||[])],t:v.t,c:v.c,at:v.at}}
+  for(const doc of q.docs){const v=doc.data();if(doc.id=="settings"){S.end=v.end;$("end").value=v.end}else S.days[doc.id]={m:[...(v.m||[])],t:v.t,c:v.c,at:v.at,from:v.from}}
   if(!ready){ready=true;last=total(key(new Date()));status("Stand geladen.","Data loaded.")}
   render();
  },()=>{clearTimeout(timer);status("Stand konnte nicht geladen werden. Öffne die Seite neu.","Couldn’t load your data. Reopen the page.")});
@@ -265,7 +358,28 @@ $("lang").onclick=()=>{lang=L("en","de");try{localStorage.setItem(KEY+"-lang",la
 function theme(c){document.documentElement.dataset.c=c;document.querySelectorAll("button[data-c]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c==c));try{localStorage.setItem(KEY+"-theme",c)}catch(e){}}
 document.querySelectorAll("button[data-c]").forEach(b=>b.onclick=()=>theme(b.dataset.c));
 let saved="";try{saved=localStorage.getItem(KEY+"-theme")||""}catch(e){}theme(saved);
-$("gear").onclick=()=>{const o=document.querySelector("main").classList.toggle("cfgopen");$("gear").textContent=o?"✕":"⚙️";$("gear").setAttribute("aria-expanded",o);scrollTo(0,0)};
+const openView=name=>{const m=document.querySelector("main"),o=!m.classList.contains(name);m.classList.remove("cfgopen","logopen");if(o)m.classList.add(name);
+ for(const [id,c,icon] of [["gear","cfgopen","⚙️"],["logbtn","logopen","📋"]]){const on=o&&c==name;$(id).textContent=on?"✕":icon;$(id).setAttribute("aria-expanded",on)}scrollTo(0,0)};
+$("gear").onclick=()=>openView("cfgopen");$("logbtn").onclick=()=>{clearForm();armed=null;$("lmsg").textContent="";renderLog();openView("logopen")};
+const span=()=>{const f=toMin($("lfrom").value),t=toMin($("lto").value);return f==null||t==null?null:(t-f+1440)%1440};
+$("lfrom").oninput=$("lto").oninput=()=>{const x=span();if(x)$("ldur").value=x};
+$("lcancel").onclick=()=>{clearForm();$("lmsg").textContent="";renderLog()};
+$("lmore").onclick=()=>{shown+=14;renderLog()};
+$("forest").onclick=()=>$("ffile").click();
+$("ffile").onchange=()=>{const f=$("ffile").files[0];if(f)forestRead(f);$("ffile").value=""};
+$("fyes").onclick=forestImport;$("fno").onclick=()=>{pending=null;$("fask").hidden=true;$("fmsg").textContent=""};
+$("lsave").onclick=()=>{const k=$("ldate").value,v=Math.round(+$("ldur").value),x=span();let f=toMin($("lfrom").value),t=toMin($("lto").value);
+ const bad=!k||k>key(new Date())?L("Wähle ein Datum bis heute.","Pick a date up to today."):!(v>0&&v<=600)?L("Gib 1 bis 600 Minuten ein.","Enter 1 to 600 minutes."):x!=null&&v>x?L("Die Minuten sind länger als die Zeitspanne.","The minutes exceed the time range."):"";
+ if(bad){$("lmsg").textContent=bad;return}
+ if(f!=null&&t==null)t=(f+v)%1440;if(t!=null&&f==null)f=(t-v+1440)%1440;
+ if(editing&&editing.k==k){const d=dayCopy(k);d.m[editing.i]=v;d.from[editing.i]=f;d.at[editing.i]=t;put(k,d)}
+ else{if(editing)removeEntry(editing.k,editing.i);const d=dayCopy(k);d.m.push(v);d.from.push(f);d.at.push(t);put(k,d)}
+ clearForm();cheer=null;last=total(cur());render();$("lmsg").textContent=L("Gespeichert.","Saved.")};
+$("race").onclick=e=>{if(!e.target.closest("[data-roll]"))return;riv.roll=(riv.roll||0)+1;setRiv()};
+$("llist").onclick=e=>{const b=e.target.closest("button");if(!b||!ready)return;const id=b.dataset.edit||b.dataset.del,[k,n]=id.split("|"),i=+n;
+ if(b.dataset.edit){const d=dayCopy(k);editing={k,i};armed=null;$("ldate").value=k;$("lfrom").value=hhmm(d.from[i]);$("lto").value=hhmm(d.at[i]);if(d.from[i]==null)$("lto").value="";$("ldur").value=d.m[i];$("lmsg").textContent="";renderLog();scrollTo(0,0)}
+ else if(armed==id){armed=null;removeEntry(k,i);clearForm();cheer=null;last=total(cur());render()}
+ else{armed=id;renderLog()}};
 const setRiv=()=>{try{localStorage.setItem(KEY+"-riv",JSON.stringify(riv))}catch(e){}showRiv();render()};
 for(const id of ["ghost","rival"])$(id).onchange=()=>{riv[id]=$(id).checked;setRiv()};
 document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{riv.level=+b.dataset.l;setRiv()});
@@ -276,4 +390,15 @@ showRiv();translate();start();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ready&&!col)sync()});
 addEventListener("online",()=>{if(ready&&!col)sync()});
 setInterval(render,30000);
+try{$("tlen").value=localStorage.getItem(KEY+"-len")||20}catch(e){$("tlen").value=20}
+$("tlen").oninput=tick;
+$("tstart").onclick=()=>{const len=Math.round(+$("tlen").value);if(!(len>0&&len<=600))return;try{localStorage.setItem(KEY+"-len",len)}catch(e){}sel=null;T={len,begin:Date.now(),acc:0,start:Date.now(),pauseEnd:null};keep();awake();render();tick()};
+$("tpause").onclick=()=>{if(T.pauseEnd){T.pauseEnd=null;T.start=Date.now()}else{T.acc=spent();T.start=null;T.pauseEnd=Date.now()+PAUSE}keep();tick()};
+$("tend").onclick=()=>{const m=Math.floor(spent()/6e4),over=spent()-T.len*6e4;if(m<1)return drop();if(over>18e5){T.acc=spent();T.start=null;T.pauseEnd=null;T.confirm=true;$("tmin").value=Math.min(600,m);keep();awake();render();tick()}else{finish(m);awake();tick()}};
+$("tlog").onclick=()=>{finish(+$("tmin").value);awake();tick()};
+$("tdrop").onclick=drop;
+if(T?.confirm)$("tmin").value=liveMin();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){awake();tick()}});
+document.addEventListener("click",awake);
+setInterval(tick,500);
 </script></body></html>

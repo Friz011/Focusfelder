@@ -84,10 +84,18 @@ h1{font-size:1.1rem;margin:12px 0 6px}h1 small{color:var(--mute)}
 main.vizopen>:not(.viz):not(:first-child),main:not(.vizopen)>.views,main:not(.vizopen)>#grid{display:none!important}
 #sunday{width:100%;margin-top:8px}#sunday[hidden]{display:none}#pdays{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#pdays button{font-size:.8rem;padding:4px}#pdays small{display:block;font-weight:500}#pdays [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .blk{display:grid;grid-template-columns:1fr 1fr 1fr 44px;gap:4px;margin:6px 0}.blk>*{min-width:0;width:100%;padding:0 4px}#pbody>button{width:100%;margin-top:6px}
+#daypanel{display:none}main.dayopen>#daypanel{display:block}main.dayopen>:not(#daypanel):not(:first-child){display:none!important}
+.dh{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-left:44px;font-size:.85rem}
+#dtl{position:relative;margin:14px 0}#dtl div{position:absolute;overflow:hidden;font-size:11px;line-height:13px;border-radius:5px}
+#dtl .h{left:0;right:0;border-top:1px solid var(--cell);border-radius:0;color:var(--mute);height:14px}
+#dtl .bl{left:44px;right:0;padding:0 5px;color:var(--mute);background:repeating-linear-gradient(45deg,var(--cell) 0 6px,transparent 6px 12px)}
+#dtl .me,#dtl .op{width:calc(50% - 25px);padding:0 5px;z-index:1}#dtl .me{left:44px;background:var(--fill);color:var(--on)}#dtl .op{right:0;background:var(--gold);color:#14173a}#dtl .later{opacity:.4}
+#dtl .live{background:linear-gradient(var(--fill),var(--gold));animation:pulse 1.6s infinite}@keyframes pulse{50%{opacity:.65}}@media (prefers-reduced-motion:reduce){#dtl .live{animation:none}}
+#dtl .now{left:36px;right:0;height:2px;background:#ff4d5e;z-index:2;border-radius:0}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
 </head><body><main>
-<div class="seg"><button id="dtype"></button><button id="vizbtn" style="flex:none;padding:0 14px" aria-label="Felder, Stadt, Kolben" data-ena="Blocks, city, flask" aria-expanded="false">🧱</button><button id="logbtn" style="flex:none;padding:0 14px" aria-label="Daten" data-ena="Stats" aria-expanded="false">📊</button><button id="gear" style="flex:none;padding:0 14px" aria-label="Einstellungen" data-ena="Settings" aria-expanded="false">⚙️</button></div>
+<div class="seg"><button id="dtype"></button><button id="daybtn" style="flex:none;padding:0 14px" aria-label="Heute" data-ena="Today" aria-expanded="false">🕒</button><button id="vizbtn" style="flex:none;padding:0 14px" aria-label="Felder, Stadt, Kolben" data-ena="Blocks, city, flask" aria-expanded="false">🧱</button><button id="logbtn" style="flex:none;padding:0 14px" aria-label="Daten" data-ena="Stats" aria-expanded="false">📊</button><button id="gear" style="flex:none;padding:0 14px" aria-label="Einstellungen" data-ena="Settings" aria-expanded="false">⚙️</button></div>
 <div id="daily"><b id="streak"></b></div>
 <div id="timer">
 <p id="tlabel"></p><div class="seg" id="tmode"><button data-tm="timer">Timer</button><button data-tm="sw" data-en="Stopwatch">Stoppuhr</button></div><div id="tclock"></div>
@@ -98,8 +106,8 @@ main.vizopen>:not(.viz):not(:first-child),main:not(.vizopen)>.views,main:not(.vi
 <button id="sunday" data-en="📅 Plan your week" hidden>📅 Woche planen</button>
 <h1 class="viz"><span id="sum">0</span> <small><span data-en="of">von</span> <span id="goal"></span></small></h1>
 <div id="past" class="viz" hidden><b id="pasttxt"></b><button id="back" data-en="Back to today">Zu heute</button></div>
-<div id="pace"><div class="track"><div id="bar"></div><div id="mark"></div></div><p id="pacetxt"></p><div id="race"></div></div>
-<p id="since"></p>
+<div id="pace"><div class="track"><div id="bar"></div><div id="mark"></div></div><p id="since"></p><p id="pacetxt"></p><div id="race"></div></div>
+
 <p id="next" aria-live="polite"></p>
 <div class="seg views viz"><button data-v="felder" data-en="Blocks">Felder</button><button data-v="stadt" data-en="City">Stadt</button><button data-v="kolben" data-en="Flask">Kolben</button></div>
 <p class="viz" id="cheer" role="status"></p>
@@ -108,6 +116,7 @@ main.vizopen>:not(.viz):not(:first-child),main:not(.vizopen)>.views,main:not(.vi
 <details id="hero"><summary><small data-en="Inspiration of the day">Inspiration des Tages</small><b id="hname"></b><span id="hwork"></span></summary><p id="hstory"></p></details>
 <p id="status"></p>
 <p id="buf"></p>
+<div id="daypanel"><h2 data-en="Today">Heute</h2><div class="dh"><b id="dme"></b><b id="dfoe"></b></div><div id="dtl"></div><p id="dnote"></p></div>
 <div id="logpanel"><section><h2 data-en="History">Verlauf</h2><div class="seg"><button data-p="week" data-en="Week">Woche</button><button data-p="month" data-en="Month">Monat</button><button data-p="year" data-en="Year">Jahr</button></div><div class="seg nav"><button id="cprev">‹</button><b id="ctitle"></b><button id="cnext">›</button></div><div id="week"></div><p id="ctotal"></p><p id="best"></p></section>
 <section><p id="wtxt"></p><div class="track"><div id="wbar"></div></div></section>
 <p id="rec"></p>
@@ -189,10 +198,11 @@ function pastSelf(type,mine){const w0=mins(ST()),w1=mins(EN()),now=key(new Date(
  const [lo,hi]={1:[0,.3],2:[.4,.65],3:[.8,.95],4:[1,1]}[riv.level],i0=Math.min(pool.length-1,Math.floor(lo*pool.length)),i1=Math.max(i0+1,Math.ceil(hi*pool.length));
  return{...(riv.level==4?pool.find(x=>x.k==primeDay())||top:pool[i0+seed%(i1-i0)]),w0,w1,prime:riv.level==4}}
 const ST=()=>{const d=today();return d.ws||C().start[entry(cur())?.length?"frei":d.t]},EN=()=>today().we||S.end;
+let FOE=null;
 function race(s,scale){const now=new Date(),nm=now.getHours()*60+now.getMinutes(),rows=[];
  const line=(cls,name,v,info)=>rows.push(`<div class="${cls}"><span><b>${name}</b> · ${v} min</span><u><i style="width:${Math.min(100,v/scale*100)}%"></i></u><small>${info}</small></div>`);
  const date=k=>new Date(k+"T12:00").toLocaleDateString(loc(),{day:"2-digit",month:"2-digit",year:"numeric"});
- if(riv.rival){const d0=today(),type=d0.t,a=mins(ST()),b=mins(EN()),mine=Math.max(0,s-(doneBy(d0,2880,0,2880)-doneBy(d0,2880,a,b))),x=pastSelf(type,mine);if(x){const n=" ("+ST()+"–"+EN()+")",goat=x.k==primeDay();
+ if(riv.rival){const d0=today(),type=d0.t,a=mins(ST()),b=mins(EN()),mine=Math.max(0,s-(doneBy(d0,2880,0,2880)-doneBy(d0,2880,a,b))),x=pastSelf(type,mine);if(!sel)FOE=x;if(x){const n=" ("+ST()+"–"+EN()+")",goat=x.k==primeDay();
    line("foe",nickname(x.v,x.k)+(riv.level==0?L(" · Gegner "," · Opponent ")+x.n:"")+L(" · Alter: "," · Age: ")+ageOn(x.k),doneBy(x.d,nm,x.w0,x.w1),L("vom ","from ")+date(x.k)+L(" · Endstand "," · finished ")+x.v+" min"+n+" · "+(mine>x.v?L("geschlagen ✓","beaten ✓"):L("noch "+(x.v-mine+1)+" min zum Schlagen",(x.v-mine+1)+" min to beat"))+(doneBy(x.d,nm,x.w0,x.w1)?"":L(" · erster Fokus um "," · first focus at ")+hhmm(firstAt(x.d,x.w0,x.w1))+(firstAt(x.d,x.w0,x.w1)>nm?" (in "+(firstAt(x.d,x.w0,x.w1)-nm<60?firstAt(x.d,x.w0,x.w1)-nm+" min":dur(firstAt(x.d,x.w0,x.w1)-nm))+")":"")))
    if(x.list)x.list.forEach((o,i)=>{const done=mine>o.v,now=!done&&i==x.n-1;rows.push(`<div class="foer ${done?"done":now?"now":"lock"}"><span>${done?"✓":now?"⚔️":"🔒"} ${nickname(o.v,o.k)} · ${L("Alter","Age")} ${ageOn(o.k)}</span><small>${done?L("besiegt","defeated")+" · "+date(o.k)+" · "+o.v+" min":now?L("aktuell","current")+" · "+date(o.k):""}</small></div>`)})}
   else rows.push(`<small>${L("Noch keine passenden Tage mit Uhrzeit.","No matching days with times yet.")}</small>`)}
@@ -395,8 +405,8 @@ $("lang").onclick=()=>{lang=L("en","de");try{localStorage.setItem(KEY+"-lang",la
 function theme(c){document.documentElement.dataset.c=c;document.querySelectorAll("button[data-c]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c==c));try{localStorage.setItem(KEY+"-theme",c)}catch(e){}}
 document.querySelectorAll("button[data-c]").forEach(b=>b.onclick=()=>theme(b.dataset.c));
 let saved="";try{saved=localStorage.getItem(KEY+"-theme")||""}catch(e){}theme(saved);
-const openView=name=>{const m=document.querySelector("main"),o=!m.classList.contains(name);m.classList.remove("cfgopen","logopen","vizopen");if(o)m.classList.add(name);
- for(const [id,c,icon] of [["gear","cfgopen","⚙️"],["logbtn","logopen","📊"],["vizbtn","vizopen","🧱"]]){const on=o&&c==name;$(id).textContent=on?"✕":icon;$(id).setAttribute("aria-expanded",on)}scrollTo(0,0)};
+const openView=name=>{const m=document.querySelector("main"),o=!m.classList.contains(name);m.classList.remove("cfgopen","logopen","vizopen","dayopen");if(o)m.classList.add(name);
+ for(const [id,c,icon] of [["gear","cfgopen","⚙️"],["logbtn","logopen","📊"],["vizbtn","vizopen","🧱"],["daybtn","dayopen","🕒"]]){const on=o&&c==name;$(id).textContent=on?"✕":icon;$(id).setAttribute("aria-expanded",on)}scrollTo(0,0)};
 $("gear").onclick=$("sunday").onclick=()=>openView("cfgopen");$("vizbtn").onclick=()=>openView("vizopen");$("logbtn").onclick=()=>{clearForm();armed=null;$("lmsg").textContent="";renderLog();openView("logopen")};
 const span=()=>{const f=toMin($("lfrom").value),t=toMin($("lto").value);return f==null||t==null?null:(t-f+1440)%1440};
 $("lfrom").oninput=$("lto").oninput=()=>{const x=span();if(x)$("ldur").value=x};
@@ -427,6 +437,26 @@ showRiv();translate();for(const [id,c] of [["showq","noq"],["showh","noh"],["sho
 $("week").addEventListener("click",()=>{if(sel&&document.querySelector("main").classList.contains("logopen"))$("logbtn").click()});
 for(const id of ["ds","de"])$(id).onchange=()=>{const a=$("ds").value,b=$("de").value;if(!a||!b||mins(b)<=mins(a))return render();change(d=>{d.ws=a;d.we=b})};
 $("dreset").onclick=()=>change(d=>{delete d.ws;delete d.we});
+function drawDay(){if(!document.querySelector("main").classList.contains("dayopen"))return;
+ const n=new Date(),nm=n.getHours()*60+n.getMinutes(),k=key(n),[a,b]=win(k),x=FOE;
+ const list=d=>{const out=[];let lost=0;(d?.m||[]).forEach((v,i)=>{const t=d.at?.[i];if(t==null){lost+=v;return}const f=d.from?.[i]??Math.max(0,t-v);out.push({f,t:t<f?1440:t,v})});return{out,lost}};
+ const me=list(S.days[k]),op=list(x?.d),live=T?Math.floor(liveMin()):0;
+ if(T&&live>0)me.out.push({f:Math.max(0,nm-live),t:nm,v:live,live:true});
+ const all=[...me.out,...op.out],lo=Math.floor(Math.min(a,nm,...all.map(e=>e.f))/60)*60,hi=Math.ceil(Math.max(b,nm,...all.map(e=>e.t))/60)*60,px=1.1;
+ const box=(cls,f,t,text="")=>`<div class="${cls}" style="top:${(f-lo)*px}px;height:${Math.max(3,(t-f)*px-1)}px">${text}</div>`;
+ let h="";for(let m=lo;m<=hi;m+=60)h+=`<div class="h" style="top:${(m-lo)*px}px">${hhmm(m%1440)}</div>`;
+ for(const [f,t] of entry(k)||[])if(f&&t)h+=box("bl",mins(f),mins(t),L("blockiert","blocked"));
+ if(lo<a)h+=box("bl",lo,a);if(hi>b)h+=box("bl",b,hi);
+ for(const e of me.out)h+=box("me"+(e.live?" live":""),e.f,e.t,e.v+" min");
+ for(const e of op.out){if(e.f<nm&&e.t>nm)h+=box("op",e.f,nm,e.v+" min")+box("op later",nm,e.t);else h+=box("op"+(e.f>=nm?" later":""),e.f,e.t,e.v+" min")}
+ h+=box("now",nm,nm);
+ $("dtl").style.height=(hi-lo)*px+14+"px";$("dtl").innerHTML=h;
+ const sum=l=>l.reduce((q,e)=>q+e.v,0),upto=l=>Math.round(l.reduce((q,e)=>q+e.v*Math.max(0,Math.min(1,(nm-e.f)/Math.max(1,e.t-e.f))),0));
+ $("dme").textContent=L("Du","You")+" · "+(sum(me.out)+me.lost)+" min";
+ $("dfoe").textContent=x?(x.k==primeDay()?"GOAT":nickname(x.v))+" · "+L("Alter","Age")+" "+ageOn(x.k)+" · "+upto(op.out)+" / "+(sum(op.out)+op.lost)+" min":L("Kein Gegner","No opponent");
+ $("dnote").textContent=me.lost||op.lost?L("Ohne Uhrzeit, daher nicht eingezeichnet: du ","No time of day, so not drawn: you ")+me.lost+" min, "+L("Gegner ","opponent ")+op.lost+" min.":""}
+$("daybtn").onclick=()=>{sel=null;render();openView("dayopen");drawDay()};
+setInterval(drawDay,5000);
 start();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ready&&!col)sync()});
 addEventListener("online",()=>{if(ready&&!col)sync()});

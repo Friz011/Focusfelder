@@ -66,6 +66,9 @@ em{position:fixed;top:-12px;width:10px;height:14px;pointer-events:none;animation
 #panel{display:none}main.cfgopen>#panel{display:block}main.cfgopen>:not(#panel):not(:first-child){display:none!important}
 #panel input[type=checkbox]{width:24px;height:24px;flex:none;padding:0}
 #race{margin:10px 0;padding:10px 12px;background:var(--card);border-radius:12px}#race:empty{display:none}#race div{display:grid;grid-template-columns:7.5em 1fr 4.5em;gap:8px;align-items:center;font-size:.85rem;margin:4px 0}#race u{display:block;height:10px;border-radius:5px;background:var(--cell);overflow:hidden;text-decoration:none}#race u i{display:block;height:100%;background:var(--mute)}#race .me u i{background:var(--fill)}#race span:last-child{text-align:right}#race p{margin:6px 0 0;font-size:.85rem;font-weight:700}
+.row.ok .c,.house.ok b{display:grid;place-items:center}.row.ok .c::after,.house.ok b::after{content:"";width:60%;height:60%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath fill='%23fff' d='M2 5l5.5 4L12 1l4.5 8L22 5l-2.5 11h-15zM4.5 17.5h15V20h-15z'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 1px 1px #0006)}.house.ok b{background:var(--gold)}
+:root[data-c="wald"]{--gold:#eeac0c}
+@media (prefers-color-scheme:dark){:root:not([data-c="wald"]):not([data-c="ozean"]):not([data-c="rose"]){--gold:#e9a81c}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
 </head><body><main>

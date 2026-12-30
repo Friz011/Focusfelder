@@ -99,10 +99,14 @@ main.vizopen>h1{margin-top:18vh}
 main.vizopen>h1,main.vizopen>#cheer,main.vizopen>#past{display:none!important}
 #grid .row{grid-template-columns:repeat(var(--per,5),1fr)!important}#grid .row>span{display:none}main.vizopen>#grid{margin-top:20vh}
 #vctl{display:none}main.vizopen>#vctl{display:flex;justify-content:center;margin-top:48px}#vctl button{width:84px;height:84px;border-radius:50%;font-size:1.8rem;background:var(--fill);color:var(--on)}#vctl [hidden]{display:none}
+#trainpanel{display:none}main.trainopen>#trainpanel{display:block}main.trainopen>:not(#trainpanel):not(:first-child){display:none!important}
+.trbig{width:100%;min-height:64px;font-size:1.15rem;margin:12px 0;background:var(--fill);color:var(--on)}.trbig:disabled{background:var(--cell);color:var(--mute)}#trlog[hidden]{display:none}#trhint{text-align:center;color:var(--mute);min-height:1.2em;margin:0}
+.st{display:flex;justify-content:space-between;align-items:center;margin:6px 0;padding:14px;border-radius:12px;background:linear-gradient(to right,var(--cell) var(--p,0%),var(--card) var(--p,0%));border:3px solid transparent;font-weight:700}.st.br{margin:6px 32px;padding:6px 12px;font-weight:500;font-size:.9rem}.st.done{opacity:.5}.st.cur{border-color:var(--gold)}
+main>.seg:first-child{gap:5px}main>.seg:first-child button{padding:0 7px!important;min-width:40px}#dtype{font-size:.8rem}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
 </head><body><main>
-<div class="seg"><button id="dtype"></button><button id="daybtn" style="flex:none;padding:0 14px" aria-label="Heute" data-ena="Today" aria-expanded="false">🕒</button><button id="vizbtn" style="flex:none;padding:0 14px" aria-label="Felder" data-ena="Blocks" aria-expanded="false">🧱</button><button id="logbtn" style="flex:none;padding:0 14px" aria-label="Daten" data-ena="Stats" aria-expanded="false">📊</button><button id="gear" style="flex:none;padding:0 14px" aria-label="Einstellungen" data-ena="Settings" aria-expanded="false">⚙️</button></div>
+<div class="seg"><button id="dtype"></button><button id="daybtn" style="flex:none;padding:0 14px" aria-label="Heute" data-ena="Today" aria-expanded="false">🕒</button><button id="trainbtn" style="flex:none;padding:0 10px" aria-label="Pomodoro" aria-expanded="false">🚆</button><button id="vizbtn" style="flex:none;padding:0 14px" aria-label="Felder" data-ena="Blocks" aria-expanded="false">🧱</button><button id="logbtn" style="flex:none;padding:0 14px" aria-label="Daten" data-ena="Stats" aria-expanded="false">📊</button><button id="gear" style="flex:none;padding:0 14px" aria-label="Einstellungen" data-ena="Settings" aria-expanded="false">⚙️</button></div>
 <div id="daily"><b id="streak"></b></div>
 <div id="timer">
 <p id="tlabel"></p><div class="seg" id="tmode"><button data-tm="timer">Timer</button><button data-tm="sw" data-en="Stopwatch">Stoppuhr</button></div><div id="tclock"></div>
@@ -125,6 +129,7 @@ main.vizopen>h1,main.vizopen>#cheer,main.vizopen>#past{display:none!important}
 <p id="status"></p>
 <p id="buf"></p>
 <div id="daypanel"><h2 data-en="Today">Heute</h2><div id="dslot"></div><div class="seg"><button data-dl="0" data-en="Static">Statisch</button><button data-dl="1">Live</button></div><div class="dh"><b id="dme"></b><b id="dfoe"></b><span id="dneed"></span></div><div id="dtl"></div><p id="dnote"></p></div>
+<div id="trainpanel"><button id="trlog" class="trbig"></button><p id="trhint"></p><div id="track"></div><button id="trgo" class="trbig"></button></div>
 <div id="logpanel"><section><h2 data-en="History">Verlauf</h2><div class="seg"><button data-p="week" data-en="Week">Woche</button><button data-p="month" data-en="Month">Monat</button><button data-p="year" data-en="Year">Jahr</button></div><div class="seg nav"><button id="cprev">‹</button><b id="ctitle"></b><button id="cnext">›</button></div><div id="week"></div><p id="ctotal"></p><p id="best"></p></section>
 <section><p id="wtxt"></p><div class="track"><div id="wbar"></div></div></section>
 <p id="rec"></p>
@@ -145,6 +150,12 @@ main.vizopen>h1,main.vizopen>#cheer,main.vizopen>#past{display:none!important}
 <label><span data-en="Blocks per row">Blöcke pro Reihe</span><input id="bkp" type="number" inputmode="numeric" min="1" max="8" placeholder="Auto" style="width:5em"></label>
 <label><span data-en="Number of rows">Anzahl Reihen</span><input id="bkr" type="number" inputmode="numeric" min="1" max="30" placeholder="Auto" style="width:5em"></label>
 <label><span data-en="Mark where I pass opponents">Überholpunkt markieren</span><input type="checkbox" id="bkx"></label></section>
+<section id="trcfg"><h2 data-en="Pomodoro train">Pomodoro-Zug</h2>
+<label><span data-en="Focus sessions">Fokus-Einheiten</span><input data-tr="n" type="number" min="1" max="16" style="width:5em"></label>
+<label><span data-en="Focus (min)">Fokus (min)</span><input data-tr="f" type="number" min="5" max="120" style="width:5em"></label>
+<label><span data-en="Short break (min)">Kurze Pause (min)</span><input data-tr="s" type="number" min="1" max="60" style="width:5em"></label>
+<label><span data-en="Long break (min)">Lange Pause (min)</span><input data-tr="l" type="number" min="1" max="90" style="width:5em"></label>
+<label><span data-en="Long break after every">Lange Pause nach je</span><input data-tr="e" type="number" min="1" max="16" style="width:5em"></label></section>
 <section><h2 data-en="Competition">Wettkampf</h2>
 <label><span data-en="Show last week">Letzte Woche zeigen</span><input type="checkbox" id="ghost"></label>
 <label><span data-en="Show rival (your past self)">Rivale zeigen (früheres Ich)</span><input type="checkbox" id="rival"></label>
@@ -249,7 +260,8 @@ let T=null,liveShown=0,lock=null;try{T=JSON.parse(localStorage.getItem(TK))}catc
 const keep=()=>{try{T?localStorage.setItem(TK,JSON.stringify(T)):localStorage.removeItem(TK)}catch(e){}};
 const spent=()=>T?T.acc+(T.start?Math.max(0,Date.now()-T.start):0):0,liveMin=()=>Math.min(600,Math.floor(spent()/6e4));
 const clock=ms=>{const x=Math.floor(ms/1000),h=Math.floor(x/3600);return(h?h+":":"")+String(Math.floor(x/60)%60).padStart(2,"0")+":"+String(x%60).padStart(2,"0")};
-async function awake(){try{if(T&&!T.confirm&&!document.hidden){if(!lock||lock.released)lock=await navigator.wakeLock?.request("screen")}else if(lock){const l=lock;lock=null;await l.release()}}catch(e){}}
+let TR=null;
+async function awake(){try{if((T&&!T.confirm||TR)&&!document.hidden){if(!lock||lock.released)lock=await navigator.wakeLock?.request("screen")}else if(lock){const l=lock;lock=null;await l.release()}}catch(e){}}
 function sinceText(){if(T)return"";let t=0,day="";for(const k in S.days){const d=S.days[k];if(!total(k))continue;if(k>day)day=k;const [y,mo,da]=k.split("-").map(Number);
   (d.at||[]).forEach((x,i)=>{if(x!=null&&d.m[i]>0)t=Math.max(t,new Date(y,mo-1,da,0,x+(d.from?.[i]>x?1440:0)).getTime())})}
  if(!day)return L("Noch keine Zeit eingetragen.","No time logged yet.");
@@ -268,7 +280,7 @@ function tick(){const now=Date.now();
  $("tclock").textContent=!T?clock(tm=="sw"?0:(+$("tlen").value||0)*6e4):T.pauseEnd?clock(T.pauseEnd-now+999):sw?clock(e):over?"+"+clock(e-len):clock(len-e+999);
  $("tlabel").textContent=!T?L("Fokus-Timer","Focus timer"):T.confirm?L("Wie viele Minuten hast du fokussiert?","How many minutes did you focus?"):T.pauseEnd?L("Pause","Break"):sw?L("Stoppuhr läuft","Stopwatch running"):over?L("Bonuszeit","Overtime"):L("Fokus läuft","Focusing");
  $("tpause").textContent=T?.pauseEnd?L("Weiter","Resume"):L("Pause (5 min)","Pause (5 min)");
- $("tlog").disabled=$("tstart").disabled=!ready;
+ $("tlog").disabled=$("tstart").disabled=!ready||trFocus();
  $("since").textContent=sinceText();
  if(liveMin()!=liveShown)render()}
 function finish(min){const late=T?.confirm&&T.begin?Math.min(Date.now(),T.begin+Math.round(min)*6e4):Date.now();const m=Math.min(600,Math.round(min));if(m<1||!ready)return;const was=sel,begin=T?.begin;sel=null;T=null;keep();
@@ -422,8 +434,8 @@ document.querySelectorAll("button[data-c]").forEach(b=>b.onclick=()=>theme(b.dat
 let saved="";try{saved=localStorage.getItem(KEY+"-theme")||""}catch(e){}theme(saved);
 const tbox=$("timer"),thome=document.createComment("timer");tbox.before(thome);
 const placeTimer=()=>{if(document.querySelector("main").classList.contains("dayopen"))$("dslot").append(tbox);else thome.after(tbox)};
-const openView=name=>{const m=document.querySelector("main"),o=!m.classList.contains(name);m.classList.remove("cfgopen","logopen","vizopen","dayopen");if(o)m.classList.add(name);
- for(const [id,c,icon] of [["gear","cfgopen","⚙️"],["logbtn","logopen","📊"],["vizbtn","vizopen","🧱"],["daybtn","dayopen","🕒"]]){const on=o&&c==name;$(id).textContent=on?"✕":icon;$(id).setAttribute("aria-expanded",on)}scrollTo(0,0);placeTimer()};
+const openView=name=>{const m=document.querySelector("main"),o=!m.classList.contains(name);m.classList.remove("trainopen","cfgopen","logopen","vizopen","dayopen");if(o)m.classList.add(name);
+ for(const [id,c,icon] of [["gear","cfgopen","⚙️"],["logbtn","logopen","📊"],["vizbtn","vizopen","🧱"],["daybtn","dayopen","🕒"],["trainbtn","trainopen","🚆"]]){const on=o&&c==name;$(id).textContent=on?"✕":icon;$(id).setAttribute("aria-expanded",on)}scrollTo(0,0);placeTimer()};
 $("gear").onclick=$("sunday").onclick=()=>openView("cfgopen");$("vizbtn").onclick=()=>openView("vizopen");$("logbtn").onclick=()=>{clearForm();armed=null;$("lmsg").textContent="";renderLog();openView("logopen")};
 const span=()=>{const f=toMin($("lfrom").value),t=toMin($("lto").value);return f==null||t==null?null:(t-f+1440)%1440};
 $("lfrom").oninput=$("lto").oninput=()=>{const x=span();if(x)$("ldur").value=x};
@@ -481,13 +493,44 @@ $("daypanel").addEventListener("click",()=>setTimeout(drawDay,100));
 for(const [id,f] of [["bkm","m"],["bkp","p"],["bkr","r"]]){$(id).value=BK[f]||"";$(id).onchange=()=>{const e=$(id),v=Math.round(+e.value);BK[f]=v>0?Math.max(+e.min,Math.min(+e.max,v)):f=="m"?20:0;e.value=BK[f]||"";saveBK()}}
 $("bkx").checked=BK.x;$("bkx").onchange=()=>{BK.x=$("bkx").checked;saveBK()};
 function saveBK(){try{localStorage.setItem(KEY+"-blk",JSON.stringify(BK))}catch(e){}last=total(cur());render()}
+const TRK=KEY+"-train";let trc={n:4,f:25,s:5,l:15,e:4},holdT=null;
+try{trc={...trc,...JSON.parse(localStorage.getItem(TRK+"cfg"))};TR=JSON.parse(localStorage.getItem(TRK));if(TR&&TR.i==null)TR=null}catch(e){}
+const trKeep=()=>{try{TR?localStorage.setItem(TRK,JSON.stringify(TR)):localStorage.removeItem(TRK)}catch(e){}};
+function stops(c){const a=[];let at=0;const add=(k,m)=>{a.push({k,m,a:at,b:at+=m*6e4})};for(let i=1;i<=c.n;i++){add("f",c.f);if(i<c.n)add(i%c.e?"s":"l",i%c.e?c.s:c.l)}return a}
+// logs the focus time of the current stop, never past its end
+function trSave(){const x=TR&&stops(TR.c)[TR.i];if(!x||x.k!="f"||!TR.start||!ready)return;const from=TR.start,to=Math.min(Date.now(),from+x.b-x.a),m=Math.floor((to-from)/6e4);if(m<1)return;
+ const was=sel;sel=null;change(d=>{const a=new Date(from),b=new Date(to);d.m.push(m);d.from.push(a.getHours()*60+a.getMinutes());d.at.push(b.getHours()*60+b.getMinutes())});if(was){sel=was;render()}}
+function trFocus(){return!!TR?.start&&stops(TR.c)[TR.i]?.k=="f"}
+function trDraw(){const list=stops(TR?TR.c:trc);
+ // stop is over: log it, then wait for confirmation
+ if(TR?.start&&ready&&Date.now()-TR.start>=list[TR.i].b-list[TR.i].a){trSave();const was=list[TR.i].k;TR.i++;TR.start=null;if(TR.i>=list.length)TR=null;trKeep();navigator.vibrate?.(!TR?[500,200,500,200,800]:was=="f"?[800]:[400,150,400]);awake()}
+ const i=TR?TR.i:-1,t=TR?.start?Date.now()-TR.start:0,wait=!!TR&&!TR.start;
+ const name={f:L("🎯 Fokus","🎯 Focus"),s:L("☕ Kurze Pause","☕ Short break"),l:L("🛋️ Lange Pause","🛋️ Long break")};
+ $("track").innerHTML=list.map((x,n)=>{const done=n<i,cur=n==i;return`<div class="st${x.k=="f"?"":" br"}${done?" done":cur?" cur":""}" style="--p:${cur?Math.min(100,t/(x.b-x.a)*100):0}%"><span>${done?"✓ ":""}${name[x.k]}</span><span>${x.m} min</span></div>`}).join("");
+ const f=wait&&list[i].k=="f";
+ $("trlog").hidden=!wait;$("trlog").textContent=f?L("▶ Fokus starten","▶ Start focus"):L("▶ Pause starten","▶ Start break");
+ $("trlog").disabled=!ready||f&&!!T;
+ $("trhint").textContent=!TR?L("Fokuszeit im Zug wird automatisch geloggt.","Focus time on the train is logged automatically."):f&&T?L("Der andere Timer läuft schon.","The other timer is already running."):wait?L("Wartet auf deine Bestätigung.","Waiting for your confirmation."):"";
+ if(!holdT)$("trgo").textContent=TR?L("Notstopp (3 s halten)","Emergency stop (hold 3 s)"):L("🚆 Zug starten","🚆 Start train");
+ $("trgo").disabled=!TR&&!!T;if(!TR&&T)$("trhint").textContent=L("Der andere Timer läuft schon.","The other timer is already running.");
+ document.querySelectorAll("[data-tr]").forEach(e=>{e.disabled=!!TR;if(document.activeElement!==e)e.value=(TR?TR.c:trc)[e.dataset.tr]})}
+$("trlog").onclick=()=>{if(!TR||TR.start||stops(TR.c)[TR.i].k=="f"&&T)return;TR.start=Date.now();trKeep();awake();trDraw();tick()};
+let stoppedAt=0;
+$("trgo").onclick=()=>{if(TR||T||Date.now()-stoppedAt<1500)return;TR={i:0,start:Date.now(),c:{...trc}};trKeep();awake();trDraw()};
+const let_go=()=>{clearTimeout(holdT);holdT=null};
+$("trgo").onpointerdown=()=>{if(!TR)return;$("trgo").textContent=L("Weiter halten …","Keep holding …");holdT=setTimeout(()=>{holdT=null;trSave();TR=null;stoppedAt=Date.now();trKeep();awake();trDraw();tick()},3000)};
+for(const ev of ["pointerup","pointerleave","pointercancel"])$("trgo").addEventListener(ev,let_go);
+$("trgo").oncontextmenu=e=>e.preventDefault();$("trgo").style.userSelect="none";$("trgo").style.touchAction="none";
+document.querySelectorAll("[data-tr]").forEach(e=>e.onchange=()=>{const v=Math.round(+e.value);if(v>0)trc[e.dataset.tr]=Math.max(+e.min,Math.min(+e.max,v));try{localStorage.setItem(TRK+"cfg",JSON.stringify(trc))}catch(x){}trDraw()});
+$("trainbtn").onclick=()=>{openView("trainopen");trDraw()};
+setInterval(trDraw,1000);trDraw();
 start();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ready&&!col)sync()});
 addEventListener("online",()=>{if(ready&&!col)sync()});
 setInterval(render,30000);
 try{$("tlen").value=localStorage.getItem(KEY+"-len")||20}catch(e){$("tlen").value=20}
 $("tlen").oninput=tick;
-$("tstart").onclick=()=>{const len=tm=="sw"?0:Math.round(+$("tlen").value);if(tm!="sw"){if(!(len>0&&len<=600))return;try{localStorage.setItem(KEY+"-len",len)}catch(e){}}sel=null;T={len,begin:Date.now(),acc:0,start:Date.now(),pauseEnd:null};keep();awake();render();tick()};
+$("tstart").onclick=()=>{if(trFocus())return;const len=tm=="sw"?0:Math.round(+$("tlen").value);if(tm!="sw"){if(!(len>0&&len<=600))return;try{localStorage.setItem(KEY+"-len",len)}catch(e){}}sel=null;T={len,begin:Date.now(),acc:0,start:Date.now(),pauseEnd:null};keep();awake();render();tick()};
 document.querySelectorAll("[data-tm]").forEach(b=>b.onclick=()=>{tm=b.dataset.tm;try{localStorage.setItem(KEY+"-tm",tm)}catch(e){}tick()});
 $("tpause").onclick=()=>{if(T.pauseEnd){T.pauseEnd=null;T.start=Date.now()}else{T.acc=spent();T.start=null;T.pauseEnd=Date.now()+PAUSE}keep();tick()};
 $("tend").onclick=()=>{const m=Math.floor(spent()/6e4),over=spent()-(T.len||150)*6e4;if(m<1)return drop();if(over>18e5){T.acc=spent();T.start=null;T.pauseEnd=null;T.confirm=true;$("tmin").value=Math.min(600,m);keep();awake();render();tick()}else{finish(m);awake();tick()}};

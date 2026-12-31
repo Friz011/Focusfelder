@@ -388,13 +388,30 @@ function sync(){chain=chain.then(async()=>{
  const r=await fetch(SB+"?id=eq.1&select=data",{headers:{apikey:SBKEY},cache:"no-store"});
  if(!r.ok)throw r.status;
  const far=(await r.json())[0]?.data||{days:{}};let push=false;
+ diff();const old=JSON.stringify(S),got=[];
+ for(const k in far.x||{}){const a=S.x[k],b=far.x[k];if(!a||b.u>a.u||b.u==a.u&&b.v!==a.v){S.x[k]=b;try{b.v==null?localStorage.removeItem(k):localStorage.setItem(k,b.v)}catch(e){}got.push(k)}}
+ for(const k in S.x)if(!far.x?.[k]||S.x[k].u>far.x[k].u)push=true;
  for(const k in far.days){const a=S.days[k],b=far.days[k];if(!a||(b.u||0)>(a.u||0))S.days[k]=b}
  for(const k in S.days){const a=S.days[k],b=far.days[k];if(!b||(a.u||0)>(b.u||0))push=true}
  if((far.endU||0)>(S.endU||0)){S.end=far.end;S.cfg=far.cfg||S.cfg;S.endU=far.endU;fill()}else if((S.endU||0)>(far.endU||0))push=true;
  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
  if(push){const w=await fetch(SB,{method:"POST",headers:{apikey:SBKEY,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:1,data:S})});if(!w.ok)throw w.status}
- synced=true;status("Synchronisiert.","Synced.");render();
-}).catch(e=>{synced=false;const c=typeof e=="number";status("Sync fehlgeschlagen"+(c?" (Fehler "+e+")":"")+". Dein Stand ist auf diesem Gerät gespeichert.","Sync failed"+(c?" (error "+e+")":"")+". Your data is saved on this device.")})}
+ synced=true;fresh=true;if(got.length)apply();status("Synchronisiert.","Synced.");if(got.length||old!=JSON.stringify(S))render();
+}).catch(e=>{synced=false;fresh=true;const c=typeof e=="number";status("Sync fehlgeschlagen"+(c?" (Fehler "+e+")":"")+". Dein Stand ist auf diesem Gerät gespeichert.","Sync failed"+(c?" (error "+e+")":"")+". Your data is saved on this device.")})}
+const SK=["-riv","-blk","-hrs","-train","-traincfg","-timer","-tm","-len","-theme","-lang","-showq","-showh","-showt"].map(x=>KEY+x).concat("fokusfelder-dlive");
+let fresh=false,polled=0;
+// stamps local changes so the newest one wins across devices
+function diff(){S.x=S.x||{};let n=false;for(const k of SK){let v;try{v=localStorage.getItem(k)}catch(e){return false}const a=S.x[k];if(a?a.v===v:v==null)continue;S.x[k]={v,u:a?Date.now():1};n=true}
+ if(n)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}return n}
+function apply(){const g=k=>S.x[KEY+k]?.v,j=k=>{try{return JSON.parse(g(k))}catch(e){return null}};
+ T=j("-timer");TR=j("-train");trc={...trc,...j("-traincfg")};riv={...riv,...j("-riv")};BK={...BK,...j("-blk")};
+ tm=g("-tm")||tm;hrs=g("-hrs")=="1";dlive=S.x["fokusfelder-dlive"]?.v=="1";if(g("-len"))$("tlen").value=g("-len");
+ $("hrs").checked=hrs;$("bkx").checked=BK.x;for(const [id,f] of [["bkm","m"],["bkp","p"],["bkr","r"]])$(id).value=BK[f]||"";
+ for(const [id,c] of [["showq","noq"],["showh","noh"],["showt","nob"]]){const on=g("-"+id)!="0";$(id).checked=on;document.querySelector("main").classList.toggle(c,!on)}
+ theme(g("-theme")||"");if(g("-lang")&&g("-lang")!=lang){lang=g("-lang");translate()}
+ showRiv();last=total(cur());awake();tick();trDraw();drawDay()}
+setInterval(()=>{if(col||!ready||document.hidden)return;if(diff()||Date.now()-polled>15000){polled=Date.now();sync()}},1000);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)fresh=false});
 function save(id,data){
  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
  if(!col)sync();
@@ -539,7 +556,7 @@ function trSave(){const x=TR&&stops(TR.c)[TR.i];if(!x||x.k!="f"||!TR.start||!rea
 function trFocus(){return!!TR?.start&&stops(TR.c)[TR.i]?.k=="f"}
 function trDraw(){const list=stops(TR?TR.c:trc);
  // stop is over: log it, then wait for confirmation
- if(TR?.start&&ready&&Date.now()-TR.start>=list[TR.i].b-list[TR.i].a){trSave();const was=list[TR.i].k;TR.i++;TR.start=null;if(TR.i>=list.length)TR=null;trKeep();navigator.vibrate?.(!TR?[500,200,500,200,800]:was=="f"?[800]:[400,150,400]);awake()}
+ if(TR?.start&&ready&&(col||fresh)&&Date.now()-TR.start>=list[TR.i].b-list[TR.i].a){trSave();const was=list[TR.i].k;TR.i++;TR.start=null;if(TR.i>=list.length)TR=null;trKeep();navigator.vibrate?.(!TR?[500,200,500,200,800]:was=="f"?[800]:[400,150,400]);awake()}
  const i=TR?TR.i:-1,t=TR?.start?Date.now()-TR.start:0,wait=!!TR&&!TR.start;
  const name={f:L("Fokus","Focus"),s:L("Kurze Pause","Short break"),l:L("Lange Pause","Long break"),x:L("Längere Pause","Longer break")};
  // arrival at the last stop, assuming every further change is confirmed right away

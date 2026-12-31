@@ -107,7 +107,7 @@ main>.seg:first-child{gap:5px}main>.seg:first-child button{padding:0 7px!importa
 .lane{margin:10px 0}.lane small{display:flex;justify-content:space-between;color:var(--mute)}.lane small b{color:var(--ink)}.lane.beat{opacity:.55}
 .way{position:relative;height:34px;margin:2px 0;padding:0;border-radius:8px;background:var(--card);border-right:8px dashed var(--ink)}.way i{position:absolute;top:2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
 .way i{margin:0;font-style:normal}.lane.me .way{outline:2px solid var(--gold)}
-main>.seg:first-child{flex-wrap:wrap}main>.seg:first-child #dtype{flex-basis:100%}main>.seg:first-child button:not(#dtype){flex:1!important}
+main>.seg:first-child{flex-wrap:wrap}main>.seg:first-child #dtype{flex-basis:100%}main>.seg:first-child button:not(#dtype){flex:1 1 0!important;min-width:0!important;padding:0!important}
 .rank{text-align:center;font-weight:700;margin:6px 0}.rank b{font-size:2.6rem}
 #runpanel .lane{display:flex;align-items:center;gap:6px;margin:0;opacity:1}#runpanel .pos{width:1.8em;text-align:right;color:var(--ink)}
 #runpanel .way{flex:1;height:44px;margin:2px 0;border-radius:0;background:#c2603f;border:0;border-bottom:2px solid #fff;border-right:8px dashed #111;outline:0}
@@ -128,10 +128,16 @@ main>.seg:first-child{flex-wrap:wrap}main>.seg:first-child #dtype{flex-basis:100
 :root[data-c="schwarz"] .c.lock::after{filter:none;opacity:.9}
 #chore,#todo{display:none}main.choreopen>#trainpanel{display:block}main.choreopen>:not(#trainpanel):not(:first-child){display:none!important}main.choreopen #todo{display:block}main.choreopen #chore:not(:empty){display:flex}
 #chore,.td{align-items:center;gap:8px}#chore{margin:8px 0;padding:12px;border:2px solid var(--fill);border-radius:12px;font-weight:700}.td{display:flex;margin:6px 0}#chore span,.td span{flex:1;overflow-wrap:anywhere}#chore button,.td button{flex:none;min-width:44px;min-height:44px}.grip{touch-action:none;cursor:grab;user-select:none}.td.drag{opacity:.6;outline:2px solid var(--fill);border-radius:12px}.tdhead{display:flex;justify-content:space-between;gap:8px;margin-top:12px}.tdhead button{min-height:44px;min-width:44px}.td.ok span{text-decoration:line-through;color:var(--mute)}
+#startpanel{display:none;text-align:center}main.startopen>#startpanel{display:block}main.startopen>:not(#startpanel):not(:first-child){display:none!important}
+main>#tg#tg:not([hidden]){display:block!important;margin:8px 0 8px auto;min-height:40px}
+#goclock{font-size:64px;font-weight:700;font-variant-numeric:tabular-nums;margin:8px 0}#gotip{font-size:20px;font-weight:700}
+#rungs{display:flex;gap:6px;margin:12px 0}#rungs span{flex:1;padding:8px 0;border:2px solid var(--fill);border-radius:8px;opacity:.4}#rungs .on{opacity:1}#rungs .ok{opacity:1;background:var(--fill);color:#fff}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
 </head><body><main>
-<div class="seg"><button id="dtype"></button><button id="daybtn" style="flex:none;padding:0 14px" aria-label="Heute" data-ena="Today" aria-expanded="false">🕒</button><button id="trainbtn" style="flex:none;padding:0 10px" aria-label="Pomodoro" aria-expanded="false">🚆</button><button id="chorebtn" style="flex:none;padding:0 10px" aria-label="To-do" aria-expanded="false">✅</button><button id="runbtn" style="flex:none;padding:0 10px" aria-label="Rennen" data-ena="Race" aria-expanded="false">🏃</button><button id="vizbtn" style="flex:none;padding:0 14px" aria-label="Felder" data-ena="Blocks" aria-expanded="false">🧱</button><button id="logbtn" style="flex:none;padding:0 14px" aria-label="Daten" data-ena="Stats" aria-expanded="false">📊</button><button id="gear" style="flex:none;padding:0 14px" aria-label="Einstellungen" data-ena="Settings" aria-expanded="false">⚙️</button></div>
+<div class="seg"><button id="dtype"></button><button id="startbtn" style="flex:none;padding:0 10px" aria-label="Einfach anfangen" data-ena="Just start" aria-expanded="false">🌱</button><button id="daybtn" style="flex:none;padding:0 14px" aria-label="Heute" data-ena="Today" aria-expanded="false">🕒</button><button id="trainbtn" style="flex:none;padding:0 10px" aria-label="Pomodoro" aria-expanded="false">🚆</button><button id="chorebtn" style="flex:none;padding:0 10px" aria-label="To-do" aria-expanded="false">✅</button><button id="runbtn" style="flex:none;padding:0 10px" aria-label="Rennen" data-ena="Race" aria-expanded="false">🏃</button><button id="vizbtn" style="flex:none;padding:0 14px" aria-label="Felder" data-ena="Blocks" aria-expanded="false">🧱</button><button id="logbtn" style="flex:none;padding:0 14px" aria-label="Daten" data-ena="Stats" aria-expanded="false">📊</button><button id="gear" style="flex:none;padding:0 14px" aria-label="Einstellungen" data-ena="Settings" aria-expanded="false">⚙️</button></div>
+<button id="tg" hidden></button>
+<div id="startpanel"><p id="gocount"></p><p id="gotip"></p><button id="gotipb"></button><p id="goclock"></p><div id="rungs"></div><button id="gobtn" class="trbig"></button><button id="gostop" class="trbig"></button><p id="proof"></p></div>
 <div id="daily"><b id="streak"></b></div>
 <div id="timer">
 <p id="tlabel"></p><div class="seg" id="tmode"><button data-tm="timer">Timer</button><button data-tm="sw" data-en="Stopwatch">Stoppuhr</button></div><div id="tclock"></div>
@@ -169,14 +175,15 @@ main>.seg:first-child{flex-wrap:wrap}main>.seg:first-child #dtype{flex-basis:100
 <p id="lmsg" role="status"></p></section>
 <section><h2 data-en="Sessions">Sitzungen</h2><div id="llist"></div><button id="lmore" data-en="Show more">Mehr anzeigen</button></section></div>
 <div id="panel">
-<section><h2 data-en="Today: start and end">Heute: Start und Ende</h2><div class="line" id="dwin"><label>Start <input id="ds" type="time"></label><label><span data-en="End">Ende</span> <input id="de" type="time"></label><button id="dreset" aria-label="Standard" data-ena="Default">↺</button></div></section>
-<section id="planner"><h2 data-en="My week">Meine Woche</h2><div id="pdays"></div><div id="pbody"></div></section>
-<section><h2 data-en="Blocks">Blöcke</h2>
+<section data-s="start"><label><span data-en="Show comeback proof">Comeback-Beweis zeigen</span><input type="checkbox" id="cbk"></label></section>
+<section data-s="day"><h2 data-en="Today: start and end">Heute: Start und Ende</h2><div class="line" id="dwin"><label>Start <input id="ds" type="time"></label><label><span data-en="End">Ende</span> <input id="de" type="time"></label><button id="dreset" aria-label="Standard" data-ena="Default">↺</button></div></section>
+<section data-s="day" id="planner"><h2 data-en="My week">Meine Woche</h2><div id="pdays"></div><div id="pbody"></div></section>
+<section data-s="blocks main"><h2 data-en="Blocks">Blöcke</h2>
 <label><span data-en="Minutes per block">Minuten pro Block</span><input id="bkm" type="number" inputmode="numeric" min="5" max="120" placeholder="20" style="width:5em"></label>
 <label><span data-en="Blocks per row">Blöcke pro Reihe</span><input id="bkp" type="number" inputmode="numeric" min="1" max="8" placeholder="Auto" style="width:5em"></label>
 <label><span data-en="Number of rows">Anzahl Reihen</span><input id="bkr" type="number" inputmode="numeric" min="1" max="30" placeholder="Auto" style="width:5em"></label>
 <label><span data-en="Mark where I pass opponents">Überholpunkt markieren</span><input type="checkbox" id="bkx"></label></section>
-<section id="trcfg"><h2 data-en="Pomodoro train">Pomodoro-Zug</h2>
+<section data-s="train work" id="trcfg"><h2 data-en="Pomodoro train">Pomodoro-Zug</h2>
 <label><span data-en="Focus sessions">Fokus-Einheiten</span><input data-tr="n" type="number" min="1" max="16" style="width:5em"></label>
 <label><span data-en="Focus (min)">Fokus (min)</span><input data-tr="f" type="number" min="5" max="120" style="width:5em"></label>
 <label><span data-en="Short break (min)">Kurze Pause (min)</span><input data-tr="s" type="number" min="1" max="60" style="width:5em"></label>
@@ -186,12 +193,12 @@ main>.seg:first-child{flex-wrap:wrap}main>.seg:first-child #dtype{flex-basis:100
 <label><span data-en="Longer break after every">Längere Pause nach je</span><input data-tr="xe" type="number" min="1" max="16" style="width:5em"></label>
 <label><span data-en="Show focus time next to arrival">Fokuszeit neben Ankunft zeigen</span><input id="trsum" type="checkbox"></label>
 <label><span data-en="Count down the current station">Restzeit in der Station herunterzählen</span><input id="trcd" type="checkbox"></label></section>
-<section><h2 data-en="Competition">Wettkampf</h2>
+<section data-s="race main"><h2 data-en="Competition">Wettkampf</h2>
 <label><span data-en="Show last week">Letzte Woche zeigen</span><input type="checkbox" id="ghost"></label>
 <label><span data-en="Show rival (your past self)">Rivale zeigen (früheres Ich)</span><input type="checkbox" id="rival"></label>
 <div class="seg"><button data-l="0">Auto</button><button data-l="1" data-en="Easy">Leicht</button><button data-l="2" data-en="Medium">Mittel</button><button data-l="3" data-en="Hard">Schwer</button><button data-l="4">Thanos</button></div><button id="roll" data-en="🎲 Another opponent">🎲 Anderer Gegner</button><p data-en="Auto: one opponent per category. Beat their daily total to unlock the next one.">Auto: ein Gegner je Kategorie. Schlag seinen Tageswert, um den nächsten freizuschalten.</p></section>
-<section><label><span data-en="Show quote">Zitat zeigen</span><input type="checkbox" id="showq"></label><label><span data-en="Show inspiration of the day">Inspiration des Tages zeigen</span><input type="checkbox" id="showh"></label><label><span data-en="Show time left today">Restzeit heute zeigen</span><input type="checkbox" id="showt"></label></section>
-<section><label><span data-en="Work tab: delete tasks as soon as they are done">Work-Tab: Aufgaben beim Abhaken sofort löschen</span><input type="checkbox" id="tddel"></label></section>
+<section data-s="main"><label><span data-en="Show quote">Zitat zeigen</span><input type="checkbox" id="showq"></label><label><span data-en="Show inspiration of the day">Inspiration des Tages zeigen</span><input type="checkbox" id="showh"></label><label><span data-en="Show time left today">Restzeit heute zeigen</span><input type="checkbox" id="showt"></label></section>
+<section data-s="work"><label><span data-en="Work tab: delete tasks as soon as they are done">Work-Tab: Aufgaben beim Abhaken sofort löschen</span><input type="checkbox" id="tddel"></label></section>
 <section><label><span data-en="Show times in hours">Zeiten in Stunden zeigen</span><input type="checkbox" id="hrs"></label></section>
 <section><h2 data-en="Language">Sprache</h2><div class="seg"><button id="lang"></button></div></section>
 <section class="cfg"><h2 data-en="Settings">Einstellungen</h2><p data-en="Levels on a day off (min)">Stufen freier Tag (min)</p><div class="line"><input type="number" inputmode="numeric" data-g="frei-0" aria-label="Stufe 1 freier Tag" data-ena="Level 1, day off"><input type="number" inputmode="numeric" data-g="frei-1" aria-label="Stufe 2 freier Tag" data-ena="Level 2, day off"><input type="number" inputmode="numeric" data-g="frei-2" aria-label="Stufe 3 freier Tag" data-ena="Level 3, day off"></div><label><span data-en="Day start, day off">Tagesbeginn freier Tag</span> <input id="s-frei" type="time"></label><p data-en="Levels on a workday (min)">Stufen Arbeitstag (min)</p><div class="line"><input type="number" inputmode="numeric" data-g="arbeit-0" aria-label="Stufe 1 Arbeitstag" data-ena="Level 1, workday"><input type="number" inputmode="numeric" data-g="arbeit-1" aria-label="Stufe 2 Arbeitstag" data-ena="Level 2, workday"><input type="number" inputmode="numeric" data-g="arbeit-2" aria-label="Stufe 3 Arbeitstag" data-ena="Level 3, workday"></div><label><span data-en="Day start, workday">Tagesbeginn Arbeitstag</span> <input id="s-arbeit" type="time"></label><label><span data-en="Weekly goal (min)">Wochenziel (min)</span> <input id="wgoal" type="number" inputmode="numeric"></label><label><span data-en="Day ends">Tagesende</span> <input id="end" type="time" value="22:00"></label></section>
@@ -310,7 +317,7 @@ const keep=()=>{try{T?localStorage.setItem(TK,JSON.stringify(T)):localStorage.re
 const spent=()=>T?T.acc+(T.start?Math.max(0,Date.now()-T.start):0):0,liveMin=()=>Math.min(600,Math.floor(spent()/6e4));
 const clock=ms=>{const x=Math.floor(ms/1000),h=Math.floor(x/3600);return(h?h+":":"")+String(Math.floor(x/60)%60).padStart(2,"0")+":"+String(x%60).padStart(2,"0")};
 let TR=null;
-async function awake(){try{if((T&&!T.confirm||TR)&&!document.hidden){if(!lock||lock.released)lock=await navigator.wakeLock?.request("screen")}else if(lock){const l=lock;lock=null;await l.release()}}catch(e){}}
+async function awake(){try{if((T&&!T.confirm||TR||GO)&&!document.hidden){if(!lock||lock.released)lock=await navigator.wakeLock?.request("screen")}else if(lock){const l=lock;lock=null;await l.release()}}catch(e){}}
 function sinceText(){if(T)return"";let t=0,day="";for(const k in S.days){const d=S.days[k];if(!total(k))continue;if(k>day)day=k;const [y,mo,da]=k.split("-").map(Number);
   (d.at||[]).forEach((x,i)=>{if(x!=null&&d.m[i]>0)t=Math.max(t,new Date(y,mo-1,da,0,x+(d.from?.[i]>x?1440:0)).getTime())})}
  if(!day)return L("Noch keine Zeit eingetragen.","No time logged yet.");
@@ -405,7 +412,7 @@ function render(){
  }
  const who5=HEROES[dayNo()%HEROES.length];
  $("hname").textContent=who5[0]+" "+who5[1];$("hwork").textContent=L(who5[2],who5[3]);$("hstory").textContent=L(who5[4],who5[5]);
- const n2=streak();$("streak").textContent=L("Serie: ","Streak: ")+n2+L(n2==1?" Tag":" Tage",n2==1?" day":" days");
+ const n2=streak();$("streak").textContent=L("Serie: ","Streak: ")+n2+L(n2==1?" Tag":" Tage",n2==1?" day":" days")+L(" · Gestartet: "," · Started: ")+Object.keys(S.days).filter(k=>total(k)).length;
  heat();plan();$("sunday").hidden=new Date().getDay()!=0;
  const step=per*bm,upto=Math.min(goal,(Math.floor(gs/step)+1)*step);
  $("goal").textContent=hrs&&upto>=60?short(upto)+" h":upto+" min";$("bar").style.width=Math.min(100,gs/upto*100)+"%";$("sum").textContent=short(gs);
@@ -439,7 +446,7 @@ function sync(){chain=chain.then(async()=>{
  if(push){const w=await fetch(SB,{method:"POST",headers:{apikey:SBKEY,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:1,data:S})});if(!w.ok)throw w.status}
  synced=true;fresh=true;if(got.length)apply();status("Synchronisiert.","Synced.");if(got.length||old!=JSON.stringify(S))render();
 }).catch(e=>{synced=false;fresh=true;const c=typeof e=="number";status("Sync fehlgeschlagen"+(c?" (Fehler "+e+")":"")+". Dein Stand ist auf diesem Gerät gespeichert.","Sync failed"+(c?" (error "+e+")":"")+". Your data is saved on this device.")})}
-const SK=["-riv","-blk","-hrs","-train","-traincfg","-timer","-tm","-len","-theme","-lang","-showq","-showh","-showt","-todo","-tddel"].map(x=>KEY+x).concat("fokusfelder-dlive");
+const SK=["-riv","-blk","-hrs","-train","-traincfg","-timer","-tm","-len","-theme","-lang","-showq","-showh","-showt","-todo","-tddel","-traincfgw","-cbk"].map(x=>KEY+x).concat("fokusfelder-dlive");
 let fresh=false,polled=0;
 // stamps local changes so the newest one wins across devices
 function diff(){S.x=S.x||{};let n=false;for(const k of SK){let v;try{v=localStorage.getItem(k)}catch(e){return false}const a=S.x[k];if(a?a.v===v:v==null)continue;S.x[k]={v,u:a?Date.now():1};n=true}
@@ -450,7 +457,7 @@ function apply(){const g=k=>S.x[KEY+k]?.v,j=k=>{try{return JSON.parse(g(k))}catc
  $("hrs").checked=hrs;$("bkx").checked=BK.x;for(const [id,f] of [["bkm","m"],["bkp","p"],["bkr","r"]])$(id).value=BK[f]||"";
  for(const [id,c] of [["showq","noq"],["showh","noh"],["showt","nob"]]){const on=g("-"+id)!="0";$(id).checked=on;document.querySelector("main").classList.toggle(c,!on)}
  theme(g("-theme")||"");if(g("-lang")&&g("-lang")!=lang){lang=g("-lang");translate()}
- todoLoad();showRiv();last=total(cur());awake();tick();trDraw();drawDay()}
+ trwLoad();todoLoad();showRiv();last=total(cur());awake();tick();trDraw();drawDay()}
 setInterval(()=>{if(col||!ready||document.hidden)return;if(diff()||Date.now()-polled>15000){polled=Date.now();sync()}},1000);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)fresh=false});
 function save(id,data){
@@ -528,9 +535,9 @@ document.querySelectorAll("button[data-c]").forEach(b=>b.onclick=()=>theme(b.dat
 let saved="";try{saved=localStorage.getItem(KEY+"-theme")||""}catch(e){}theme(saved);
 const tbox=$("timer"),thome=document.createComment("timer");tbox.before(thome);
 const placeTimer=()=>{if(document.querySelector("main").classList.contains("dayopen"))$("dslot").append(tbox);else thome.after(tbox)};
-const openView=name=>{const m=document.querySelector("main"),o=!m.classList.contains(name);m.classList.remove("choreopen","runopen","trainopen","cfgopen","logopen","vizopen","dayopen");if(o)m.classList.add(name);
- for(const [id,c,icon] of [["gear","cfgopen","⚙️"],["logbtn","logopen","📊"],["vizbtn","vizopen","🧱"],["daybtn","dayopen","🕒"],["trainbtn","trainopen","🚆"],["runbtn","runopen","🏃"],["chorebtn","choreopen","✅"]]){const on=o&&c==name;$(id).textContent=on?"✕":icon;$(id).setAttribute("aria-expanded",on)}scrollTo(0,0);placeTimer()};
-$("gear").onclick=$("sunday").onclick=()=>openView("cfgopen");$("vizbtn").onclick=()=>openView("vizopen");$("logbtn").onclick=()=>{clearForm();armed=null;$("lmsg").textContent="";renderLog();openView("logopen")};
+const openView=name=>{const m=document.querySelector("main"),o=!m.classList.contains(name);m.classList.remove("choreopen","runopen","trainopen","startopen","cfgopen","logopen","vizopen","dayopen");if(o)m.classList.add(name);
+ for(const [id,c,icon] of [["gear","cfgopen","⚙️"],["logbtn","logopen","📊"],["vizbtn","vizopen","🧱"],["daybtn","dayopen","🕒"],["trainbtn","trainopen","🚆"],["runbtn","runopen","🏃"],["chorebtn","choreopen","✅"],["startbtn","startopen","🌱"]]){const on=o&&c==name;$(id).textContent=on?"✕":icon;$(id).setAttribute("aria-expanded",on)}scrollTo(0,0);placeTimer();gear()};
+$("gear").onclick=()=>document.querySelector("main").classList.contains("cfgopen")?openView("cfgopen"):openSet("");$("sunday").onclick=()=>openSet("day");$("vizbtn").onclick=()=>openView("vizopen");$("logbtn").onclick=()=>{clearForm();armed=null;$("lmsg").textContent="";renderLog();openView("logopen")};
 const span=()=>{const f=toMin($("lfrom").value),t=toMin($("lto").value);return f==null||t==null?null:(t-f+1440)%1440};
 $("lfrom").oninput=$("lto").oninput=()=>{const x=span();if(x)$("ldur").value=x};
 $("lcancel").onclick=()=>{clearForm();$("lmsg").textContent="";renderLog()};
@@ -587,49 +594,81 @@ $("daypanel").addEventListener("click",()=>setTimeout(drawDay,100));
 for(const [id,f] of [["bkm","m"],["bkp","p"],["bkr","r"]]){$(id).value=BK[f]||"";$(id).onchange=()=>{const e=$(id),v=Math.round(+e.value);BK[f]=v>0?Math.max(+e.min,Math.min(+e.max,v)):f=="m"?20:0;e.value=BK[f]||"";saveBK()}}
 $("bkx").checked=BK.x;$("bkx").onchange=()=>{BK.x=$("bkx").checked;saveBK()};
 function saveBK(){try{localStorage.setItem(KEY+"-blk",JSON.stringify(BK))}catch(e){}last=total(cur());render()}
-const TRK=KEY+"-train";let trc={n:4,f:25,s:5,l:15,e:4,x:30,xe:8},holdT=null;
+const TRK=KEY+"-train";let trw,scope="",GO=null;
+const trwLoad=()=>{try{trw={...trc,...JSON.parse(localStorage.getItem(TRK+"cfgw"))}}catch(e){trw={...trc}}},trwKeep=()=>{try{if(!localStorage.getItem(TRK+"cfgw"))localStorage.setItem(TRK+"cfgw",JSON.stringify(trw))}catch(e){}};
+let trc={n:4,f:25,s:5,l:15,e:4,x:30,xe:8},holdT=null;
 try{trc={...trc,...JSON.parse(localStorage.getItem(TRK+"cfg"))};TR=JSON.parse(localStorage.getItem(TRK));if(TR&&TR.i==null)TR=null}catch(e){}
+trwLoad();
 const trKeep=()=>{try{TR?localStorage.setItem(TRK,JSON.stringify(TR)):localStorage.removeItem(TRK)}catch(e){}};
 function stops(c){const a=[];let at=0;const add=(k,m)=>{a.push({k,m,a:at,b:at+=m*6e4})};for(let i=1;i<=c.n;i++){add("f",c.f);if(i<c.n){const k=c.xe&&i%c.xe==0?"x":i%c.e?"s":"l";add(k,c[k])}}return a}
 // logs the focus time of the current stop, never past its end
 function trSave(){if(TR?.h)return;const x=TR&&stops(TR.c)[TR.i];if(!x||x.k!="f"||!TR.start||!ready)return;const from=TR.start,to=Math.min(Date.now(),from+x.b-x.a),m=Math.floor((to-from)/6e4);if(m<1)return;
  const was=sel;sel=null;change(d=>{const a=new Date(from),b=new Date(to);d.m.push(m);d.from.push(a.getHours()*60+a.getMinutes());d.at.push(b.getHours()*60+b.getMinutes())});if(was){sel=was;render()}}
 function trFocus(){return!!TR?.start&&stops(TR.c)[TR.i]?.k=="f"}
-function trDraw(){let list=stops(TR?TR.c:trc);
+function trDraw(){const M=document.querySelector("main").classList,house=M.contains("choreopen")||M.contains("cfgopen")&&scope=="work",own=house?trw:trc;
+ let list=stops(TR?TR.c:own);
  trainBell(TR?.start?TR.start+list[TR.i].b-list[TR.i].a:null);
  // stop is over: log it, then wait for confirmation
  if(TR?.start&&ready&&(col||fresh)&&Date.now()-TR.start>=list[TR.i].b-list[TR.i].a){trSave();const was=list[TR.i].k;TR.i++;TR.start=null;if(TR.i>=list.length)TR=null;trKeep();navigator.vibrate?.(!TR?[500,200,500,200,800]:was=="f"?[800]:[400,150,400]);awake()}
  if(!!TR?.h!==tdOn)todoDraw();
- const real=TR,house=document.querySelector("main").classList.contains("choreopen"),other=!!TR&&!!TR.h!=house;if(other){TR=null;list=stops(trc)}
+ const real=TR,other=!!TR&&!!TR.h!=house;if(other){TR=null;list=stops(own)}
  const i=TR?TR.i:-1,t=TR?.start?Date.now()-TR.start:0,wait=!!TR&&!TR.start;
  const name={f:house?"Work":L("Fokus","Focus"),s:L("Kurze Pause","Short break"),l:L("Lange Pause","Long break"),x:L("Längere Pause","Longer break")};
  // arrival at the last stop, assuming every further change is confirmed right away
  const left=list.at(-1).b-(TR?list[i].a+Math.min(t,list[i].b-list[i].a):0);
- $("trarr").textContent=L("Ankunft ","Arrival ")+new Date(Date.now()+left).toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"})+(trc.sum===false?"":" · "+(house?"Work ":L("Fokus ","Focus "))+fmt((TR?TR.c:trc).n*(TR?TR.c:trc).f));
- $("trsum").checked=trc.sum!==false;$("trcd").checked=trc.cd!==false;
+ $("trarr").textContent=L("Ankunft ","Arrival ")+new Date(Date.now()+left).toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"})+(own.sum===false?"":" · "+(house?"Work ":L("Fokus ","Focus "))+fmt((TR?TR.c:own).n*(TR?TR.c:own).f));
+ $("trsum").checked=own.sum!==false;$("trcd").checked=own.cd!==false;
  // difference to the arrival planned when the train started
  const late=TR?.plan?Math.round((Date.now()+left-TR.plan)/6e4):null;
  $("trdelay").textContent=late==null?"":late>0?L("🐢 Verspätung +"+late+" min","🐢 Delayed +"+late+" min"):late<0?L("⚡ "+-late+" min früher","⚡ "+-late+" min early"):L("✅ Pünktlich","✅ On time");
- const rows=list.map((x,n)=>{const done=n<i,cur=n==i;return`<div class="st k-${x.k}${x.k=="f"?"":" br"}${done?" done":cur?" cur":""}" style="--p:${done?100:cur?Math.min(100,t/(x.b-x.a)*100):0}%"><span>${done?"✓ ":""}${name[x.k]}</span><span style="font-variant-numeric:tabular-nums">${cur&&TR.start&&trc.cd!==false?clock(Math.max(0,x.b-x.a-t)+999):x.m+" min"}</span></div>`});const cut=Math.max(i,0)+1;$("track").innerHTML=rows.slice(0,cut).join("");$("track2").innerHTML=rows.slice(cut).join("");
+ const rows=list.map((x,n)=>{const done=n<i,cur=n==i;return`<div class="st k-${x.k}${x.k=="f"?"":" br"}${done?" done":cur?" cur":""}" style="--p:${done?100:cur?Math.min(100,t/(x.b-x.a)*100):0}%"><span>${done?"✓ ":""}${name[x.k]}</span><span style="font-variant-numeric:tabular-nums">${cur&&TR.start&&own.cd!==false?clock(Math.max(0,x.b-x.a-t)+999):x.m+" min"}</span></div>`});const cut=Math.max(i,0)+1;$("track").innerHTML=rows.slice(0,cut).join("");$("track2").innerHTML=rows.slice(cut).join("");
  $("trskip").hidden=!TR||list[i].k=="f";
  const f=wait&&list[i].k=="f";
  $("trlog").hidden=!wait;$("trlog").textContent=f?(house?L("▶ Work starten","▶ Start work"):L("▶ Fokus starten","▶ Start focus")):L("▶ Pause starten","▶ Start break");
  $("trlog").disabled=!ready||f&&!!T;
  $("trhint").textContent=!TR?L("Fokuszeit im Zug wird automatisch geloggt.","Focus time on the train is logged automatically."):f&&T?L("Der andere Timer läuft schon.","The other timer is already running."):wait?L("Wartet auf deine Bestätigung.","Waiting for your confirmation."):"";
- if(!holdT)$("trgo").textContent=TR?L("Notstopp (3 s halten)","Emergency stop (hold 3 s)"):house?L("✅ Zug starten","✅ Start train"):L("🚆 Zug starten","🚆 Start train");
+ if(!holdT)$("trgo").textContent=TR?L("Notstopp (3 s halten)","Emergency stop (hold 3 s)"):house?L("Zug starten","Start train"):L("🚆 Zug starten","🚆 Start train");
  $("trgo").disabled=other||!TR&&!!T;if(house&&!other&&(!TR||!$("trhint").textContent))$("trhint").textContent=L("Hier wird nichts geloggt.","Nothing on this tab is logged.");if(other)$("trhint").textContent=L("Der Zug im anderen Tab läuft schon.","The train on the other tab is running.");if(!TR&&T)$("trhint").textContent=L("Der andere Timer läuft schon.","The other timer is already running.");
- document.querySelectorAll("[data-tr]").forEach(e=>{e.disabled=!!TR;if(document.activeElement!==e)e.value=(TR?TR.c:trc)[e.dataset.tr]});TR=real}
+ document.querySelectorAll("[data-tr]").forEach(e=>{e.disabled=!!TR;if(document.activeElement!==e)e.value=(TR?TR.c:own)[e.dataset.tr]});TR=real}
 $("trskip").onclick=()=>{if(!TR||stops(TR.c)[TR.i].k=="f")return;TR.i++;TR.start=T?null:Date.now();trKeep();awake();trDraw();tick()};
-$("trsum").onchange=()=>{trc.sum=$("trsum").checked;try{localStorage.setItem(TRK+"cfg",JSON.stringify(trc))}catch(x){}trDraw()};
-$("trcd").onchange=()=>{trc.cd=$("trcd").checked;try{localStorage.setItem(TRK+"cfg",JSON.stringify(trc))}catch(x){}trDraw()};
+const trEdit=fn=>{const w=scope=="work";trwKeep();fn(w?trw:trc);try{localStorage.setItem(TRK+"cfg"+(w?"w":""),JSON.stringify(w?trw:trc))}catch(x){}trDraw()};
+$("trsum").onchange=()=>trEdit(c=>c.sum=$("trsum").checked);
+$("trcd").onchange=()=>trEdit(c=>c.cd=$("trcd").checked);
 $("trlog").onclick=()=>{if(!TR||TR.start||stops(TR.c)[TR.i].k=="f"&&T)return;TR.start=Date.now();trKeep();awake();trDraw();tick()};
 let stoppedAt=0;
-$("trgo").onclick=()=>{if(TR||T||Date.now()-stoppedAt<1500)return;TR={h:document.querySelector("main").classList.contains("choreopen")?1:0,i:0,start:Date.now(),c:{...trc},plan:Date.now()+stops(trc).at(-1).b};trKeep();awake();trDraw()};
+$("trgo").onclick=()=>{if(TR||T||GO||Date.now()-stoppedAt<1500)return;const h=document.querySelector("main").classList.contains("choreopen")?1:0,c={...(h?trw:trc)};TR={h,i:0,start:Date.now(),c,plan:Date.now()+stops(c).at(-1).b};trKeep();awake();trDraw()};
 const let_go=()=>{clearTimeout(holdT);holdT=null};
 $("trgo").onpointerdown=()=>{if(!TR||$("trgo").disabled)return;$("trgo").textContent=L("Weiter halten …","Keep holding …");holdT=setTimeout(()=>{holdT=null;trSave();TR=null;stoppedAt=Date.now();trKeep();awake();trDraw();tick()},3000)};
 for(const ev of ["pointerup","pointerleave","pointercancel"])$("trgo").addEventListener(ev,let_go);
 $("trgo").oncontextmenu=e=>e.preventDefault();$("trgo").style.userSelect="none";$("trgo").style.touchAction="none";
-document.querySelectorAll("[data-tr]").forEach(e=>e.onchange=()=>{const v=Math.round(+e.value);if(v>0)trc[e.dataset.tr]=Math.max(+e.min,Math.min(+e.max,v));try{localStorage.setItem(TRK+"cfg",JSON.stringify(trc))}catch(x){}trDraw()});
+document.querySelectorAll("[data-tr]").forEach(e=>e.onchange=()=>{const v=Math.round(+e.value);if(v>0)trEdit(c=>c[e.dataset.tr]=Math.max(+e.min,Math.min(+e.max,v)))});
+const VIEWS={choreopen:"work",trainopen:"train",vizopen:"blocks",runopen:"race",dayopen:"day",startopen:"start",logopen:null,cfgopen:null};
+function gear(){const v=Object.keys(VIEWS).find(c=>document.querySelector("main").classList.contains(c)),s=v?VIEWS[v]:"main";$("tg").hidden=!s;$("tg").dataset.s=s||"";$("tg").textContent=L("⚙ Einstellungen","⚙ Settings")}
+function openSet(s){scope=s;document.querySelectorAll("#panel>section").forEach(e=>e.hidden=s?!(e.dataset.s||"").split(" ").includes(s):!!e.dataset.s);const m=document.querySelector("main");if(m.classList.contains("cfgopen"))openView("cfgopen");openView("cfgopen");trDraw()}
+$("tg").onclick=()=>openSet($("tg").dataset.s);
+// just start: 2 -> 5 -> 10 -> 20 minutes
+const RUNGS=[2,5,10,20],GK=KEY+"-go",TIPS=[["Lies 1 Seite","Read 1 page"],["Mach 1–5 Anki-Karten","Do 1–5 Anki cards"],["Öffne die Datei und schreib 1 Satz","Open the file and write 1 sentence"],["Lös nur den ersten Teil einer Aufgabe","Do just the first part of one exercise"],["Schreib auf, was der nächste Schritt ist","Write down the next step"]];
+let G={day:"",r:0,t:null},tip=0,cbPick=0;try{G={...G,...JSON.parse(localStorage.getItem(GK))}}catch(e){}GO=G.t;
+const goKeep=()=>{GO=G.t;try{localStorage.setItem(GK,JSON.stringify(G))}catch(e){}};
+function chime(){unlock();if(!AC||!sndOn)return;[523,659,784,1047,1319].forEach((f,i)=>{const t=AC.currentTime+.05+i*.11,o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+(i==4?1.4:.6));o.connect(g).connect(AC.destination);o.start(t);o.stop(t+1.5)})}
+function goLog(m){const from=G.t,a=new Date(from),b=new Date(from+m*6e4),was=sel;sel=null;change(d=>{d.m.push(m);d.from.push(a.getHours()*60+a.getMinutes());d.at.push(b.getHours()*60+b.getMinutes())});if(was){sel=was;render()}}
+function proof(){const n=new Date(),nm=n.getHours()*60+n.getMinutes(),list=[];for(const k in S.days){const d=S.days[k];if(k>=key(n)||total(k)<20)continue;const st=d.m.map((v,i)=>d.from?.[i]??(d.at?.[i]==null?null:d.at[i]-v));if(st.includes(null))continue;const first=Math.min(...st);if(first>=nm)list.push([k,first,total(k)])}
+ if(!list.length)return"";const [k,f,m]=list[cbPick%list.length],day=new Date(k+"T12:00").toLocaleDateString(loc(),{day:"numeric",month:"long",year:"numeric"});return L(`Am ${day} hast du erst um ${hhmm(f)} angefangen und trotzdem ${dur(m)} geschafft.`,`On ${day} you started at ${hhmm(f)} and still got ${dur(m)} done.`)}
+function drawStart(){if(!document.querySelector("main").classList.contains("startopen"))return;if(!G.t&&G.day!=cur()){G.r=0}
+ const run=!!G.t,r=Math.min(G.r,RUNGS.length-1),busy=!run&&!!(T||TR),left=run?Math.max(0,G.t+RUNGS[r]*6e4-Date.now()):RUNGS[r]*6e4;
+ $("gocount").textContent=L("Gestartete Tage: ","Days started: ")+Object.keys(S.days).filter(k=>total(k)).length;
+ $("gotip").textContent=L(...TIPS[tip%TIPS.length]);$("gotipb").textContent=L("Anderer Vorschlag","Another idea");$("goclock").textContent=clock(left+999);
+ $("rungs").innerHTML=RUNGS.map((m,i)=>`<span class="${i<G.r?"ok":i==r?"on":""}">${m} min</span>`).join("");
+ $("gobtn").hidden=run;$("gobtn").disabled=!ready||busy;$("gobtn").textContent=busy?L("Ein anderer Timer läuft","Another timer is running"):G.r?L(`Noch ${RUNGS[r]} Minuten`,`${RUNGS[r]} more minutes`):L("Nur 2 Minuten","Just 2 minutes");
+ $("gostop").hidden=!run;$("gostop").textContent=L("Aufhören","Stop");
+ let on=true;try{on=localStorage.getItem(KEY+"-cbk")!="0"}catch(e){}$("cbk").checked=on;$("proof").textContent=on?proof():""}
+$("startbtn").onclick=()=>{openView("startopen");cbPick=Math.floor(Math.random()*1e4);drawStart()};
+$("gotipb").onclick=()=>{tip++;drawStart()};
+$("gobtn").onclick=()=>{if(!ready||T||TR||G.t)return;unlock();if(G.day!=cur())G.r=0;G.day=cur();G.t=Date.now();goKeep();awake();drawStart()};
+$("gostop").onclick=()=>{if(!G.t||!ready)return;const m=Math.min(RUNGS[Math.min(G.r,3)],Math.floor((Date.now()-G.t)/6e4));if(m>0)goLog(m);G.t=null;goKeep();awake();drawStart()};
+$("cbk").onchange=()=>{try{localStorage.setItem(KEY+"-cbk",$("cbk").checked?"1":"0")}catch(e){}};
+setInterval(()=>{if(G.t&&ready&&(col||fresh)){const m=RUNGS[Math.min(G.r,3)];if(Date.now()-G.t>=m*6e4){goLog(m);G.t=null;G.r++;goKeep();chime();navigator.vibrate?.([200,100,200]);awake()}}drawStart()},500);
+gear();
 $("chorebtn").onclick=()=>{openView("choreopen");todoDraw();trDraw()};
 let TD={l:[],d:[]},tdOn=false,drag=null;
 function todoLoad(){try{TD={l:[],d:[],...JSON.parse(localStorage.getItem(KEY+"-todo"))}}catch(e){}todoDraw()}
@@ -673,7 +712,7 @@ addEventListener("online",()=>{if(ready&&!col)sync()});
 setInterval(render,30000);
 try{$("tlen").value=localStorage.getItem(KEY+"-len")||20}catch(e){$("tlen").value=20}
 $("tlen").oninput=tick;
-$("tstart").onclick=()=>{if(trFocus())return;const len=tm=="sw"?0:Math.round(+$("tlen").value);if(tm!="sw"){if(!(len>0&&len<=600))return;try{localStorage.setItem(KEY+"-len",len)}catch(e){}}sel=null;T={len,begin:Date.now(),acc:0,start:Date.now(),pauseEnd:null};keep();awake();render();tick()};
+$("tstart").onclick=()=>{if(trFocus()||GO)return;const len=tm=="sw"?0:Math.round(+$("tlen").value);if(tm!="sw"){if(!(len>0&&len<=600))return;try{localStorage.setItem(KEY+"-len",len)}catch(e){}}sel=null;T={len,begin:Date.now(),acc:0,start:Date.now(),pauseEnd:null};keep();awake();render();tick()};
 document.querySelectorAll("[data-tm]").forEach(b=>b.onclick=()=>{tm=b.dataset.tm;try{localStorage.setItem(KEY+"-tm",tm)}catch(e){}tick()});
 $("tpause").onclick=()=>{if(T.pauseEnd){T.pauseEnd=null;T.start=Date.now()}else{T.acc=spent();T.start=null;T.pauseEnd=Date.now()+PAUSE}keep();tick()};
 $("tend").onclick=()=>{const m=Math.floor(spent()/6e4),over=spent()-(T.len||150)*6e4;if(m<1)return drop();if(over>18e5){T.acc=spent();T.start=null;T.pauseEnd=null;T.confirm=true;$("tmin").value=Math.min(600,m);keep();awake();render();tick()}else{finish(m);awake();tick()}};

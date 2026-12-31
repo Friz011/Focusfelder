@@ -103,10 +103,25 @@ main.vizopen>h1,main.vizopen>#cheer,main.vizopen>#past{display:none!important}
 .trbig{width:100%;min-height:64px;font-size:1.15rem;margin:12px 0;background:var(--fill);color:var(--on)}.trbig:disabled{background:var(--cell);color:var(--mute)}#trlog[hidden],#trskip[hidden]{display:none}#trskip{min-height:44px;margin:0;background:var(--cell);color:var(--ink)}#trarr{text-align:center;font-weight:700;margin:10px 0}#trdelay{text-align:center;margin:-6px 0 10px}#trdelay:empty{display:none}#trhint{text-align:center;color:var(--mute);min-height:1.2em;margin:0}
 .st{display:flex;justify-content:space-between;align-items:center;margin:6px 0;padding:14px;border-radius:12px;background:linear-gradient(to right,var(--cell) var(--p,0%),var(--card) var(--p,0%));border:3px solid transparent;font-weight:700}.st.br{margin:6px 32px;padding:6px 12px;font-weight:500;font-size:.9rem}.st.done{opacity:.6}.st.k-f{--k:#f0a515}.st.k-s{--k:#16a34a}.st.k-l{--k:#2563eb}.st.k-x{--k:#c026d3}.st[class*=k-]{background:linear-gradient(to right,color-mix(in srgb,var(--k) 75%,var(--card)) var(--p,0%),color-mix(in srgb,var(--k) 25%,var(--card)) var(--p,0%))}.st.cur{border-color:var(--gold)}
 main>.seg:first-child{gap:5px}main>.seg:first-child button{padding:0 7px!important;min-width:40px}#dtype{font-size:.8rem}
+#runpanel{display:none}main.runopen>#runpanel{display:block}main.runopen>:not(#runpanel):not(:first-child){display:none!important}
+.lane{margin:10px 0}.lane small{display:flex;justify-content:space-between;color:var(--mute)}.lane small b{color:var(--ink)}.lane.beat{opacity:.55}
+.way{position:relative;height:34px;margin:2px 0;padding:0;border-radius:8px;background:var(--card);border-right:8px dashed var(--ink)}.way i{position:absolute;top:2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
+.way i{margin:0;font-style:normal}.lane.me .way{outline:2px solid var(--gold)}
+main>.seg:first-child{flex-wrap:wrap}main>.seg:first-child #dtype{flex-basis:100%}main>.seg:first-child button:not(#dtype){flex:1!important}
+.rank{text-align:center;font-weight:700;margin:6px 0}.rank b{font-size:2.6rem}
+#runpanel .lane{display:flex;align-items:center;gap:6px;margin:0;opacity:1}#runpanel .pos{width:1.8em;text-align:right;color:var(--ink)}
+#runpanel .way{flex:1;height:44px;margin:2px 0;border-radius:0;background:#c2603f;border:0;border-bottom:2px solid #fff;border-right:8px dashed #111;outline:0}
+#runpanel .lane.me .way{background:#d9774f;box-shadow:inset 0 0 0 2px var(--gold)}
+#runpanel .way i{position:absolute;top:2px;width:34px;height:40px;border-radius:0;background:none;z-index:1}#runpanel .way small{position:absolute;right:6px;top:13px;color:#fff;font-weight:700;font-size:.75rem}
+#runpanel .emo{display:block;position:relative;width:34px;height:40px}#runpanel .emo>span{display:block;font-size:30px;line-height:40px;transform:scaleX(-1)}
+#runpanel .emo u{position:absolute;left:12px;top:17px;width:10px;height:10px;border-radius:3px;border:1px solid #0006}
+#runpanel .emo.go{animation:bob .35s infinite alternate ease-in-out}@keyframes bob{to{transform:translateY(-4px)}}
+#runpanel .way{background:#fff;border-bottom:0;border-radius:8px;height:46px;margin:3px 0}#runpanel .lane.me .way{background:#fff}
+#runpanel .way i{top:3px}#runpanel .emo>span{text-align:center}#runpanel .way small{color:#222;top:15px}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
 </head><body><main>
-<div class="seg"><button id="dtype"></button><button id="daybtn" style="flex:none;padding:0 14px" aria-label="Heute" data-ena="Today" aria-expanded="false">🕒</button><button id="trainbtn" style="flex:none;padding:0 10px" aria-label="Pomodoro" aria-expanded="false">🚆</button><button id="vizbtn" style="flex:none;padding:0 14px" aria-label="Felder" data-ena="Blocks" aria-expanded="false">🧱</button><button id="logbtn" style="flex:none;padding:0 14px" aria-label="Daten" data-ena="Stats" aria-expanded="false">📊</button><button id="gear" style="flex:none;padding:0 14px" aria-label="Einstellungen" data-ena="Settings" aria-expanded="false">⚙️</button></div>
+<div class="seg"><button id="dtype"></button><button id="daybtn" style="flex:none;padding:0 14px" aria-label="Heute" data-ena="Today" aria-expanded="false">🕒</button><button id="trainbtn" style="flex:none;padding:0 10px" aria-label="Pomodoro" aria-expanded="false">🚆</button><button id="runbtn" style="flex:none;padding:0 10px" aria-label="Rennen" data-ena="Race" aria-expanded="false">🏃</button><button id="vizbtn" style="flex:none;padding:0 14px" aria-label="Felder" data-ena="Blocks" aria-expanded="false">🧱</button><button id="logbtn" style="flex:none;padding:0 14px" aria-label="Daten" data-ena="Stats" aria-expanded="false">📊</button><button id="gear" style="flex:none;padding:0 14px" aria-label="Einstellungen" data-ena="Settings" aria-expanded="false">⚙️</button></div>
 <div id="daily"><b id="streak"></b></div>
 <div id="timer">
 <p id="tlabel"></p><div class="seg" id="tmode"><button data-tm="timer">Timer</button><button data-tm="sw" data-en="Stopwatch">Stoppuhr</button></div><div id="tclock"></div>
@@ -130,6 +145,7 @@ main>.seg:first-child{gap:5px}main>.seg:first-child button{padding:0 7px!importa
 <p id="buf"></p>
 <div id="daypanel"><h2 data-en="Today">Heute</h2><div id="dslot"></div><div class="seg"><button data-dl="0" data-en="Static">Statisch</button><button data-dl="1">Live</button></div><div class="dh"><b id="dme"></b><b id="dfoe"></b><span id="dneed"></span></div><div id="dtl"></div><p id="dnote"></p></div>
 <div id="trainpanel"><button id="trlog" class="trbig"></button><button id="trskip" class="trbig" hidden>⏭ <span data-en="Skip break">Pause überspringen</span></button><p id="trhint"></p><p id="trarr"></p><p id="trdelay"></p><div id="track"></div><button id="trgo" class="trbig"></button></div>
+<div id="runpanel"></div>
 <div id="logpanel"><section><h2 data-en="History">Verlauf</h2><div class="seg"><button data-p="week" data-en="Week">Woche</button><button data-p="month" data-en="Month">Monat</button><button data-p="year" data-en="Year">Jahr</button></div><div class="seg nav"><button id="cprev">‹</button><b id="ctitle"></b><button id="cnext">›</button></div><div id="week"></div><p id="ctotal"></p><p id="best"></p></section>
 <section><p id="wtxt"></p><div class="track"><div id="wbar"></div></div></section>
 <p id="rec"></p>
@@ -235,6 +251,22 @@ function race(s,scale){const now=new Date(),nm=now.getHours()*60+now.getMinutes(
   else rows.push(`<small>${L("Noch keine passenden Tage mit Uhrzeit.","No matching days with times yet.")}</small>`)}
  if(riv.ghost){const w=new Date();w.setHours(12);w.setDate(w.getDate()-7);const k=key(w),d=S.days[k];if(d&&total(k))line("week",L("Du vor 1 Woche","You last week"),doneBy(d,nm,0,2880),date(k))}
  return rows.join("")}
+// anonymous live race: only positions are shown, names appear when the day window closes
+// same emoji runner for everyone; a coloured bib tells the shirts apart
+const BIBS=["#ef4444","#22c55e","#3b82f6","#f97316","#a855f7","#06b6d4","#ec4899","#f8fafc"];
+const runnerHtml=(shirt,go)=>`<span class="emo${go?" go":""}"><span>🏃</span></span>`;
+function drawRun(){if(!document.querySelector("main").classList.contains("runopen"))return;const el=$("runpanel"),was=sel;sel=null;const type=today().t,a=mins(ST()),b=mins(EN());sel=was;
+ const lv=riv.level;riv.level=0;const x=pastSelf(type,0);riv.level=lv;
+ if(!x){el.innerHTML=`<p>${L("Noch keine passenden Tage mit Uhrzeit.","No matching days with times yet.")}</p>`;return}
+ const k=primeDay(),list=[...(x.list||[x])];if(k&&S.days[k]&&!list.some(o=>o.k==k))list.push({k,d:S.days[k],v:doneBy(S.days[k],2880,a,b)});
+ const now=new Date(),nm=now.getHours()*60+now.getMinutes(),over=nm>=b,end=Math.max(1,...list.map(o=>doneBy(o.d,2880,a,b)));
+ let seed=dayNo()*9301+49297;const mix=arr=>{for(let i=arr.length-1;i>0;i--){seed=(seed*16807)%2147483647;const j=seed%(i+1);[arr[i],arr[j]]=[arr[j],arr[i]]}return arr};
+ const looks=mix([...BIBS]),runners=list.map((o,i)=>({v:doneBy(o.d,nm,a,b),name:nickname(o.v,o.k),look:looks[i%looks.length]}));
+ runners.push({v:sel?0:FOEMINE,me:true,look:"#f5b301"});
+ // a tie counts against you, so everyone starts with you in last place
+ [...runners].sort((p,q)=>q.v-p.v||(p.me?1:q.me?-1:0)).forEach((r,i)=>r.pos=i+1);
+ const me=runners.at(-1),go=!over&&nm>=a;
+ el.innerHTML=`<div class="rank"><b>${me.pos}.</b> ${L("Platz","place")}</div>`+mix(runners).map(r=>`<div class="lane${r.me?" me":""}"><b class="pos">${r.pos}.</b><div class="way"><i style="left:calc((100% - 34px) * ${Math.min(1,r.v/end)})">${runnerHtml(r.look,go&&r.v>0)}</i>${r.me?`<small>${L("Du","You")}</small>`:over?`<small>${r.name}</small>`:""}</div></div>`).join("")}
 const ageOn=k=>(Math.floor((Date.parse(k)-Date.parse("1997-07-20"))/3155695200)/10).toLocaleString(loc(),{minimumFractionDigits:1});
 const nickname=(v,k)=>k&&k==primeDay()?"Thanos":[[60,"The Sleepwalker"],[100,"The Awakened"],[160,"The Steady"],[240,"The Driven"],[360,"The Unstoppable"],[500,"The Relentless"],[Infinity,"The Titan"]].find(([max])=>v<max)[1];
 const COL={"The Sleepwalker":"#94a3b8","The Awakened":"#38bdf8","The Steady":"#22c55e","The Driven":"#14b8a6","The Unstoppable":"#f97316","The Relentless":"#ef4444","The Titan":"#8b5cf6","Thanos":"#d946ef"};
@@ -342,7 +374,7 @@ function render(){
  if(!sel&&riv.rival&&FOE){const prev=FOE.list&&FOE.n>1?FOE.list[FOE.n-2].v:0;$("bar").style.width=Math.max(0,Math.min(100,(FOEMINE-prev)/Math.max(1,FOE.v-prev)*100))+"%"}
  const hh=Math.floor(gs/60),mm=gs%60,part=(n,de,dp,en)=>n+" "+L(n==1?de:dp,n==1?en:en+"s"),time=[hh?part(hh,"Stunde","Stunden","hour"):"",mm||!hh?part(mm,"Minute","Minuten","minute"):""].filter(Boolean).join(L(" und "," and "));
  $("spoken").textContent=sel?L("An diesem Tag: "+time+" fokussiert.","That day you focused "+time+"."):L("Du hast heute "+time+" fokussiert.","You’ve focused "+time+" today.");
- if(BK.x&&!sel&&riv.rival&&FOE){const off=Math.max(0,gs-FOEMINE);for(const o of FOE.list?FOE.list.slice(0,FOE.n):[FOE])$("grid").querySelector(`[data-j="${Math.floor((o.v+off)/bm)}"]`)?.setAttribute("data-sw",($("grid").querySelector(`[data-j="${Math.floor((o.v+off)/bm)}"]`).dataset.sw||"")+"⚔️\n")}$("cheer").textContent=cheer?L(...cheer):"";
+ if(BK.x&&!sel&&riv.rival&&FOE){const off=Math.max(0,gs-FOEMINE);for(const o of FOE.list?FOE.list.slice(0,FOE.n):[FOE])$("grid").querySelector(`[data-j="${Math.floor((o.v+off)/bm)}"]`)?.setAttribute("data-sw",($("grid").querySelector(`[data-j="${Math.floor((o.v+off)/bm)}"]`).dataset.sw||"")+"⚔️\n")}$("cheer").textContent=cheer?L(...cheer):"";drawRun();
  let best=0;chart();
  for(const k in S.days)best=Math.max(best,total(k));
  $("best").textContent=best?L("Bester Tag bisher: ","Best day so far: ")+best+" min.":L("Dein erster Eintrag setzt den Bestwert.","Your first entry sets the record.");
@@ -439,8 +471,8 @@ document.querySelectorAll("button[data-c]").forEach(b=>b.onclick=()=>theme(b.dat
 let saved="";try{saved=localStorage.getItem(KEY+"-theme")||""}catch(e){}theme(saved);
 const tbox=$("timer"),thome=document.createComment("timer");tbox.before(thome);
 const placeTimer=()=>{if(document.querySelector("main").classList.contains("dayopen"))$("dslot").append(tbox);else thome.after(tbox)};
-const openView=name=>{const m=document.querySelector("main"),o=!m.classList.contains(name);m.classList.remove("trainopen","cfgopen","logopen","vizopen","dayopen");if(o)m.classList.add(name);
- for(const [id,c,icon] of [["gear","cfgopen","⚙️"],["logbtn","logopen","📊"],["vizbtn","vizopen","🧱"],["daybtn","dayopen","🕒"],["trainbtn","trainopen","🚆"]]){const on=o&&c==name;$(id).textContent=on?"✕":icon;$(id).setAttribute("aria-expanded",on)}scrollTo(0,0);placeTimer()};
+const openView=name=>{const m=document.querySelector("main"),o=!m.classList.contains(name);m.classList.remove("runopen","trainopen","cfgopen","logopen","vizopen","dayopen");if(o)m.classList.add(name);
+ for(const [id,c,icon] of [["gear","cfgopen","⚙️"],["logbtn","logopen","📊"],["vizbtn","vizopen","🧱"],["daybtn","dayopen","🕒"],["trainbtn","trainopen","🚆"],["runbtn","runopen","🏃"]]){const on=o&&c==name;$(id).textContent=on?"✕":icon;$(id).setAttribute("aria-expanded",on)}scrollTo(0,0);placeTimer()};
 $("gear").onclick=$("sunday").onclick=()=>openView("cfgopen");$("vizbtn").onclick=()=>openView("vizopen");$("logbtn").onclick=()=>{clearForm();armed=null;$("lmsg").textContent="";renderLog();openView("logopen")};
 const span=()=>{const f=toMin($("lfrom").value),t=toMin($("lto").value);return f==null||t==null?null:(t-f+1440)%1440};
 $("lfrom").oninput=$("lto").oninput=()=>{const x=span();if(x)$("ldur").value=x};
@@ -538,6 +570,7 @@ $("trgo").onpointerdown=()=>{if(!TR)return;$("trgo").textContent=L("Weiter halte
 for(const ev of ["pointerup","pointerleave","pointercancel"])$("trgo").addEventListener(ev,let_go);
 $("trgo").oncontextmenu=e=>e.preventDefault();$("trgo").style.userSelect="none";$("trgo").style.touchAction="none";
 document.querySelectorAll("[data-tr]").forEach(e=>e.onchange=()=>{const v=Math.round(+e.value);if(v>0)trc[e.dataset.tr]=Math.max(+e.min,Math.min(+e.max,v));try{localStorage.setItem(TRK+"cfg",JSON.stringify(trc))}catch(x){}trDraw()});
+$("runbtn").onclick=()=>{openView("runopen");render()};
 $("trainbtn").onclick=()=>{openView("trainopen");trDraw()};
 setInterval(trDraw,1000);trDraw();
 start();

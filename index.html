@@ -127,7 +127,7 @@ main>.seg:first-child{flex-wrap:wrap}main>.seg:first-child #dtype{flex-basis:100
 :root[data-c="schwarz"] #runpanel .way small{color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
 :root[data-c="schwarz"] .c.lock::after{filter:none;opacity:.9}
 #chore,#todo{display:none}main.choreopen>#trainpanel{display:block}main.choreopen>:not(#trainpanel):not(:first-child){display:none!important}main.choreopen #todo{display:block}main.choreopen #chore:not(:empty){display:flex}
-#chore,.td{align-items:center;gap:8px}#chore{margin:8px 0;padding:12px;border:2px solid var(--fill);border-radius:12px;font-weight:700}.td{display:flex;margin:6px 0}#chore span,.td span{flex:1;overflow-wrap:anywhere}#chore button,.td button{flex:none;min-width:44px;min-height:44px}.td.ok span{text-decoration:line-through;color:var(--mute)}
+#chore,.td{align-items:center;gap:8px}#chore{margin:8px 0;padding:12px;border:2px solid var(--fill);border-radius:12px;font-weight:700}.td{display:flex;margin:6px 0}#chore span,.td span{flex:1;overflow-wrap:anywhere}#chore button,.td button{flex:none;min-width:44px;min-height:44px}.grip{touch-action:none;cursor:grab;user-select:none}.td.drag{opacity:.6;outline:2px solid var(--fill);border-radius:12px}.tdhead{display:flex;justify-content:space-between;gap:8px;margin-top:12px}.tdhead button{min-height:44px;min-width:44px}.td.ok span{text-decoration:line-through;color:var(--mute)}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
 </head><body><main>
@@ -191,6 +191,7 @@ main>.seg:first-child{flex-wrap:wrap}main>.seg:first-child #dtype{flex-basis:100
 <label><span data-en="Show rival (your past self)">Rivale zeigen (früheres Ich)</span><input type="checkbox" id="rival"></label>
 <div class="seg"><button data-l="0">Auto</button><button data-l="1" data-en="Easy">Leicht</button><button data-l="2" data-en="Medium">Mittel</button><button data-l="3" data-en="Hard">Schwer</button><button data-l="4">Thanos</button></div><button id="roll" data-en="🎲 Another opponent">🎲 Anderer Gegner</button><p data-en="Auto: one opponent per category. Beat their daily total to unlock the next one.">Auto: ein Gegner je Kategorie. Schlag seinen Tageswert, um den nächsten freizuschalten.</p></section>
 <section><label><span data-en="Show quote">Zitat zeigen</span><input type="checkbox" id="showq"></label><label><span data-en="Show inspiration of the day">Inspiration des Tages zeigen</span><input type="checkbox" id="showh"></label><label><span data-en="Show time left today">Restzeit heute zeigen</span><input type="checkbox" id="showt"></label></section>
+<section><label><span data-en="Work tab: delete tasks as soon as they are done">Work-Tab: Aufgaben beim Abhaken sofort löschen</span><input type="checkbox" id="tddel"></label></section>
 <section><label><span data-en="Show times in hours">Zeiten in Stunden zeigen</span><input type="checkbox" id="hrs"></label></section>
 <section><h2 data-en="Language">Sprache</h2><div class="seg"><button id="lang"></button></div></section>
 <section class="cfg"><h2 data-en="Settings">Einstellungen</h2><p data-en="Levels on a day off (min)">Stufen freier Tag (min)</p><div class="line"><input type="number" inputmode="numeric" data-g="frei-0" aria-label="Stufe 1 freier Tag" data-ena="Level 1, day off"><input type="number" inputmode="numeric" data-g="frei-1" aria-label="Stufe 2 freier Tag" data-ena="Level 2, day off"><input type="number" inputmode="numeric" data-g="frei-2" aria-label="Stufe 3 freier Tag" data-ena="Level 3, day off"></div><label><span data-en="Day start, day off">Tagesbeginn freier Tag</span> <input id="s-frei" type="time"></label><p data-en="Levels on a workday (min)">Stufen Arbeitstag (min)</p><div class="line"><input type="number" inputmode="numeric" data-g="arbeit-0" aria-label="Stufe 1 Arbeitstag" data-ena="Level 1, workday"><input type="number" inputmode="numeric" data-g="arbeit-1" aria-label="Stufe 2 Arbeitstag" data-ena="Level 2, workday"><input type="number" inputmode="numeric" data-g="arbeit-2" aria-label="Stufe 3 Arbeitstag" data-ena="Level 3, workday"></div><label><span data-en="Day start, workday">Tagesbeginn Arbeitstag</span> <input id="s-arbeit" type="time"></label><label><span data-en="Weekly goal (min)">Wochenziel (min)</span> <input id="wgoal" type="number" inputmode="numeric"></label><label><span data-en="Day ends">Tagesende</span> <input id="end" type="time" value="22:00"></label></section>
@@ -438,7 +439,7 @@ function sync(){chain=chain.then(async()=>{
  if(push){const w=await fetch(SB,{method:"POST",headers:{apikey:SBKEY,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:1,data:S})});if(!w.ok)throw w.status}
  synced=true;fresh=true;if(got.length)apply();status("Synchronisiert.","Synced.");if(got.length||old!=JSON.stringify(S))render();
 }).catch(e=>{synced=false;fresh=true;const c=typeof e=="number";status("Sync fehlgeschlagen"+(c?" (Fehler "+e+")":"")+". Dein Stand ist auf diesem Gerät gespeichert.","Sync failed"+(c?" (error "+e+")":"")+". Your data is saved on this device.")})}
-const SK=["-riv","-blk","-hrs","-train","-traincfg","-timer","-tm","-len","-theme","-lang","-showq","-showh","-showt","-todo"].map(x=>KEY+x).concat("fokusfelder-dlive");
+const SK=["-riv","-blk","-hrs","-train","-traincfg","-timer","-tm","-len","-theme","-lang","-showq","-showh","-showt","-todo","-tddel"].map(x=>KEY+x).concat("fokusfelder-dlive");
 let fresh=false,polled=0;
 // stamps local changes so the newest one wins across devices
 function diff(){S.x=S.x||{};let n=false;for(const k of SK){let v;try{v=localStorage.getItem(k)}catch(e){return false}const a=S.x[k];if(a?a.v===v:v==null)continue;S.x[k]={v,u:a?Date.now():1};n=true}
@@ -598,6 +599,7 @@ function trDraw(){let list=stops(TR?TR.c:trc);
  trainBell(TR?.start?TR.start+list[TR.i].b-list[TR.i].a:null);
  // stop is over: log it, then wait for confirmation
  if(TR?.start&&ready&&(col||fresh)&&Date.now()-TR.start>=list[TR.i].b-list[TR.i].a){trSave();const was=list[TR.i].k;TR.i++;TR.start=null;if(TR.i>=list.length)TR=null;trKeep();navigator.vibrate?.(!TR?[500,200,500,200,800]:was=="f"?[800]:[400,150,400]);awake()}
+ if(!!TR?.h!==tdOn)todoDraw();
  const real=TR,house=document.querySelector("main").classList.contains("choreopen"),other=!!TR&&!!TR.h!=house;if(other){TR=null;list=stops(trc)}
  const i=TR?TR.i:-1,t=TR?.start?Date.now()-TR.start:0,wait=!!TR&&!TR.start;
  const name={f:house?"Work":L("Fokus","Focus"),s:L("Kurze Pause","Short break"),l:L("Lange Pause","Long break"),x:L("Längere Pause","Longer break")};
@@ -629,21 +631,38 @@ for(const ev of ["pointerup","pointerleave","pointercancel"])$("trgo").addEventL
 $("trgo").oncontextmenu=e=>e.preventDefault();$("trgo").style.userSelect="none";$("trgo").style.touchAction="none";
 document.querySelectorAll("[data-tr]").forEach(e=>e.onchange=()=>{const v=Math.round(+e.value);if(v>0)trc[e.dataset.tr]=Math.max(+e.min,Math.min(+e.max,v));try{localStorage.setItem(TRK+"cfg",JSON.stringify(trc))}catch(x){}trDraw()});
 $("chorebtn").onclick=()=>{openView("choreopen");todoDraw();trDraw()};
-let TD={l:[],d:[]};
+let TD={l:[],d:[]},tdOn=false,drag=null;
 function todoLoad(){try{TD={l:[],d:[],...JSON.parse(localStorage.getItem(KEY+"-todo"))}}catch(e){}todoDraw()}
-function todoDraw(){const esc=t=>t.replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";"),btn=(a,n,t,l)=>`<button data-a="${a}" data-n="${n}" aria-label="${l}">${t}</button>`,done=TD.d.filter(x=>x.day==key(new Date())),x=TD.l[0],del=L("Löschen","Delete");
+function todoDraw(){if(drag)return;tdOn=!!TR?.h;const esc=t=>t.replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";"),btn=(a,n,t,l)=>`<button data-a="${a}" data-n="${n}" aria-label="${l}">${t}</button>`,done=TD.d.filter(x=>x.day==key(new Date())),x=tdOn?TD.l[0]:null,from=tdOn?1:0,del=L("Löschen","Delete"),ok=L("Erledigt","Done");
+ let fold=false;try{fold=localStorage.getItem(KEY+"-tdfold")=="1";$("tddel").checked=localStorage.getItem(KEY+"-tddel")=="1"}catch(e){}
  $("tdnew").placeholder=L("Neue Aufgabe","New task");$("tdadd").setAttribute("aria-label",L("Hinzufügen","Add"));
- $("chore").innerHTML=x?`<span>${esc(x.t)}</span>${btn("ok",0,"✓",L("Erledigt","Done"))}${btn("del",0,"✕",del)}`:"";
- $("tdlist").innerHTML=(TD.l.length>1?`<h2>${L("Als Nächstes","Up next")}</h2>`:"")+TD.l.slice(1).map((y,j)=>`<div class="td"><span>${esc(y.t)}</span>${btn("up",j+1,"↑",L("Nach oben","Move up"))}${j+2<TD.l.length?btn("down",j+1,"↓",L("Nach unten","Move down")):""}${btn("del",j+1,"✕",del)}</div>`).join("")+(done.length?`<h2>${L("Erledigt","Finished")}</h2>`+done.map((y,j)=>`<div class="td ok"><span>${esc(y.t)}</span>${btn("undo",j,"↩",L("Zurückholen","Undo"))}</div>`).join(""):"")}
-function todoAct(a,n){if(!ready)return;const l=TD.l,done=TD.d.filter(x=>x.day==key(new Date()));
+ $("chore").innerHTML=x?`<span>${esc(x.t)}</span>${btn("ok",0,"✓",ok)}${btn("del",0,"✕",del)}`:"";
+ const open=TD.l.slice(from),grip=L("Ziehen zum Sortieren (oder Pfeiltasten)","Drag to reorder (or arrow keys)");
+ $("tdlist").innerHTML=(open.length?`<h2>${tdOn?L("Als Nächstes","Up next"):L("Aufgaben","Tasks")}</h2>`:"")+`<div id="tdopen">${open.map((y,j)=>`<div class="td" data-n="${j+from}"><button class="grip" aria-label="${grip}">≡</button><span>${esc(y.t)}</span>${btn("ok",j+from,"✓",ok)}${btn("del",j+from,"✕",del)}</div>`).join("")}</div>`+(done.length?`<div class="tdhead"><button data-a="fold" aria-expanded="${!fold}">${L("Erledigt","Finished")} (${done.length}) ${fold?"▸":"▾"}</button>${btn("clear",0,"🗑",L("Alle fertigen löschen","Delete all finished"))}</div>`+(fold?"":done.map((y,j)=>`<div class="td ok"><span>${esc(y.t)}</span>${btn("undo",j,"↩",L("Zurückholen","Undo"))}</div>`).join("")):"")}
+function todoAct(a,n){if(!ready)return;const l=TD.l;let done=TD.d.filter(x=>x.day==key(new Date()));
+ if(a=="fold"){try{localStorage.setItem(KEY+"-tdfold",localStorage.getItem(KEY+"-tdfold")=="1"?"0":"1")}catch(e){}return todoDraw()}
  if(a=="add"){const t=$("tdnew").value.trim();if(!t)return;l.push({t});$("tdnew").value=""}
- else if(a=="ok")done.push({...l.shift(),day:key(new Date())});
+ else if(a=="ok"){const [y]=l.splice(n,1);if(!$("tddel").checked)done.push({...y,day:key(new Date())})}
+ else if(a=="clear")done=[];
  else if(a=="undo")l.push({t:done.splice(n,1)[0].t});
  else if(a=="del")l.splice(n,1);
- else{const m=a=="up"?n-1:n+1;[l[n],l[m]]=[l[m],l[n]]}
- TD.d=done;try{localStorage.setItem(KEY+"-todo",JSON.stringify(TD))}catch(e){}todoDraw()}
+ TD.d=done;todoSave()}
+function todoSave(){try{localStorage.setItem(KEY+"-todo",JSON.stringify(TD))}catch(e){}todoDraw()}
 $("tdadd").onclick=()=>todoAct("add");$("tdnew").onkeydown=e=>{if(e.key=="Enter")todoAct("add")};
-for(const id of ["chore","tdlist"])$(id).onclick=e=>{const b=e.target.closest("button");if(b)todoAct(b.dataset.a,+b.dataset.n)};
+for(const id of ["chore","tdlist"])$(id).onclick=e=>{const b=e.target.closest("button");if(!b?.dataset.a)return;
+ if(b.dataset.a=="clear"&&!b.dataset.sure){b.dataset.sure=1;b.textContent=L("Alle löschen?","Delete all?");setTimeout(()=>{if(b.isConnected)todoDraw()},3000);return}
+ todoAct(b.dataset.a,+b.dataset.n)};
+// reorder by dragging the handle (mouse and touch)
+$("tdlist").addEventListener("pointerdown",e=>{const g=e.target.closest(".grip");if(!g||!ready||drag)return;e.preventDefault();drag=g.parentNode;drag.classList.add("drag")});
+addEventListener("pointermove",e=>{if(!drag)return;const box=drag.parentNode,rows=[...box.children];let i=rows.indexOf(drag);
+ // move the neighbours, not the held row, so the touch is never lost
+ while(i>0&&e.clientY<mid(rows[i-1])){box.insertBefore(rows[i-1],drag.nextSibling);rows.splice(i-1,2,drag,rows[i-1]);i--}
+ while(i<rows.length-1&&e.clientY>mid(rows[i+1])){box.insertBefore(rows[i+1],drag);rows.splice(i,2,rows[i+1],drag);i++}});
+const mid=el=>{const r=el.getBoundingClientRect();return r.top+r.height/2};
+function drop_task(){if(!drag)return;const order=[...drag.parentNode.children].map(r=>TD.l[+r.dataset.n]),from=TD.l.length-order.length;drag=null;TD.l.splice(from,order.length,...order);todoSave()}
+addEventListener("pointerup",drop_task);addEventListener("pointercancel",drop_task);
+$("tdlist").addEventListener("keydown",e=>{const g=e.target.closest(".grip"),d={ArrowUp:-1,ArrowDown:1}[e.key];if(!g||!d||!ready)return;e.preventDefault();const n=+g.parentNode.dataset.n,m=n+d;if(m<(tdOn?1:0)||m>=TD.l.length)return;[TD.l[n],TD.l[m]]=[TD.l[m],TD.l[n]];todoSave();document.querySelector(`#tdopen [data-n="${m}"] .grip`)?.focus()});
+$("tddel").onchange=()=>{try{localStorage.setItem(KEY+"-tddel",$("tddel").checked?"1":"0")}catch(e){}};
 todoLoad();
 $("runbtn").onclick=()=>{openView("runopen");render()};
 $("trainbtn").onclick=()=>{openView("trainopen");trDraw()};

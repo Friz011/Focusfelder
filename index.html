@@ -115,9 +115,8 @@ main>.seg:first-child{flex-wrap:wrap}main>.seg:first-child #dtype{flex-basis:100
 #runpanel .way i{position:absolute;top:2px;width:34px;height:40px;border-radius:0;background:none;z-index:1}#runpanel .way small{position:absolute;right:6px;top:13px;color:#fff;font-weight:700;font-size:.75rem}
 #runpanel .emo{display:block;position:relative;width:34px;height:40px}#runpanel .emo>span{display:block;font-size:30px;line-height:40px;transform:scaleX(-1)}
 #runpanel .emo u{position:absolute;left:12px;top:17px;width:10px;height:10px;border-radius:3px;border:1px solid #0006}
-#runpanel .emo.go{animation:bob .35s infinite alternate ease-in-out}@keyframes bob{to{transform:translateY(-4px)}}
 #runpanel .way{background:#fff;border-bottom:0;border-radius:8px;height:46px;margin:3px 0}#runpanel .lane.me .way{background:#fff}
-#runpanel .way i{top:3px}#runpanel .emo>span{text-align:center}#runpanel .way small{color:#222;top:15px}
+#runpanel .way i{top:3px}#runpanel .emo>span{text-align:center}#runpanel .way small{color:#222;top:15px;text-shadow:0 0 3px #fff,0 0 3px #fff}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
 </head><body><main>
@@ -253,8 +252,8 @@ function race(s,scale){const now=new Date(),nm=now.getHours()*60+now.getMinutes(
  return rows.join("")}
 // anonymous live race: only positions are shown, names appear when the day window closes
 // same emoji runner for everyone; a coloured bib tells the shirts apart
-const BIBS=["#ef4444","#22c55e","#3b82f6","#f97316","#a855f7","#06b6d4","#ec4899","#f8fafc"];
-const runnerHtml=(shirt,go)=>`<span class="emo${go?" go":""}"><span>🏃</span></span>`;
+const BIBS=["#ef4444","#22c55e","#3b82f6","#f97316","#a855f7","#06b6d4","#ec4899","#eab308"];
+const runnerHtml=()=>`<span class="emo"><span>🏃</span></span>`;
 function drawRun(){if(!document.querySelector("main").classList.contains("runopen"))return;const el=$("runpanel"),was=sel;sel=null;const type=today().t,a=mins(ST()),b=mins(EN());sel=was;
  const lv=riv.level;riv.level=0;const x=pastSelf(type,0);riv.level=lv;
  if(!x){el.innerHTML=`<p>${L("Noch keine passenden Tage mit Uhrzeit.","No matching days with times yet.")}</p>`;return}
@@ -262,11 +261,11 @@ function drawRun(){if(!document.querySelector("main").classList.contains("runope
  const now=new Date(),nm=now.getHours()*60+now.getMinutes(),over=nm>=b,end=Math.max(1,...list.map(o=>doneBy(o.d,2880,a,b)));
  let seed=dayNo()*9301+49297;const mix=arr=>{for(let i=arr.length-1;i>0;i--){seed=(seed*16807)%2147483647;const j=seed%(i+1);[arr[i],arr[j]]=[arr[j],arr[i]]}return arr};
  const looks=mix([...BIBS]),runners=list.map((o,i)=>({v:doneBy(o.d,nm,a,b),name:nickname(o.v,o.k),look:looks[i%looks.length]}));
- runners.push({v:sel?0:FOEMINE,me:true,look:"#f5b301"});
+ runners.push({v:sel?0:FOEMINE,me:true,look:looks[list.length%looks.length]});
  // a tie counts against you, so everyone starts with you in last place
  [...runners].sort((p,q)=>q.v-p.v||(p.me?1:q.me?-1:0)).forEach((r,i)=>r.pos=i+1);
- const me=runners.at(-1),go=!over&&nm>=a;
- el.innerHTML=`<div class="rank"><b>${me.pos}.</b> ${L("Platz","place")}</div>`+mix(runners).map(r=>`<div class="lane${r.me?" me":""}"><b class="pos">${r.pos}.</b><div class="way"><i style="left:calc((100% - 34px) * ${Math.min(1,r.v/end)})">${runnerHtml(r.look,go&&r.v>0)}</i>${r.me?`<small>${L("Du","You")}</small>`:over?`<small>${r.name}</small>`:""}</div></div>`).join("")}
+ const me=runners.at(-1),at=v=>Math.min(1,v/end);
+ el.innerHTML=`<div class="rank"><b>${me.pos}.</b> ${L("Platz","place")}</div>`+mix(runners).map(r=>`<div class="lane${r.me?" me":""}"><b class="pos">${r.pos}.</b><div class="way"${r.v>0?` style="background:linear-gradient(90deg,${r.look}99 calc((100% - 34px) * ${at(r.v)} + 17px),#fff 0)"`:""}><i style="left:calc((100% - 34px) * ${at(r.v)})">${runnerHtml()}</i>${r.me?`<small>${L("Du","You")}</small>`:over?`<small>${r.name}</small>`:""}</div></div>`).join("")}
 const ageOn=k=>(Math.floor((Date.parse(k)-Date.parse("1997-07-20"))/3155695200)/10).toLocaleString(loc(),{minimumFractionDigits:1});
 const nickname=(v,k)=>k&&k==primeDay()?"Thanos":[[60,"The Sleepwalker"],[100,"The Awakened"],[160,"The Steady"],[240,"The Driven"],[360,"The Unstoppable"],[500,"The Relentless"],[Infinity,"The Titan"]].find(([max])=>v<max)[1];
 const COL={"The Sleepwalker":"#94a3b8","The Awakened":"#38bdf8","The Steady":"#22c55e","The Driven":"#14b8a6","The Unstoppable":"#f97316","The Relentless":"#ef4444","The Titan":"#8b5cf6","Thanos":"#d946ef"};

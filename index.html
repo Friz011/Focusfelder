@@ -366,8 +366,8 @@ function tick(){const now=Date.now();timerBell(T&&T.len&&T.start&&!T.confirm?T.s
  $("tlog").disabled=$("tstart").disabled=!ready||trFocus();
  $("since").textContent=sinceText();
  if(liveMin()!=liveShown)render()}
-function finish(min){const late=T?.confirm&&T.begin?Math.min(Date.now(),T.begin+Math.round(min)*6e4):Date.now();const m=Math.min(600,Math.round(min));if(m<1||!ready)return;const was=sel,begin=T?.begin;sel=null;T=null;keep();
- change(d=>{const n=new Date(late);d.m.push(m);d.at.push(n.getHours()*60+n.getMinutes());const b=begin?new Date(begin):null;d.from.push(b?b.getHours()*60+b.getMinutes():null)});if(was){sel=was;render()}}
+function finish(min){const late=T?.confirm&&T.begin?Math.min(Date.now(),T.begin+Math.round(min)*6e4):Date.now();const m=Math.min(600,Math.round(min));if(m<1||!ready)return;const begin=T?.begin;T=null;keep();
+ logSpan(begin||null,late,m)}
 const drop=()=>{T=null;keep();awake();render();tick()};
 let editing=null,shown=14,armed=null;
 const hhmm=m=>m==null?"":String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"),toMin=v=>v?mins(v):null;
@@ -550,7 +550,10 @@ $("lsave").onclick=()=>{const k=$("ldate").value,v=Math.round(+$("ldur").value),
  if(bad){$("lmsg").textContent=bad;return}
  if(f!=null&&t==null)t=(f+v)%1440;if(t!=null&&f==null)f=(t-v+1440)%1440;
  if(editing&&editing.k==k){const d=dayCopy(k);d.m[editing.i]=v;d.from[editing.i]=f;d.at[editing.i]=t;put(k,d)}
- else{if(editing)removeEntry(editing.k,editing.i);const d=dayCopy(k);d.m.push(v);d.from.push(f);d.at.push(t);put(k,d)}
+ else{if(editing)removeEntry(editing.k,editing.i);const add=(day,m,f,t)=>{const d=dayCopy(day);d.m.push(m);d.from.push(f);d.at.push(t);put(day,d)};
+  if(f!=null&&t>0&&t<f){const shift=n=>{const d=new Date(k+"T12:00");d.setDate(d.getDate()+n);return key(d)},first=shift(1)<=key(new Date())?k:shift(-1),a=Math.round(v*(1440-f)/(t+1440-f));
+   if(a>0)add(first,a,f,0);if(v>a){const d=new Date(first+"T12:00");d.setDate(d.getDate()+1);add(key(d),v-a,0,t)}}
+  else add(k,v,f,t)}
  clearForm();cheer=null;last=total(cur());render();$("lmsg").textContent=L("Gespeichert.","Saved.")};
 $("roll").onclick=()=>{riv.roll=(riv.roll||0)+1;setRiv()};
 $("llist").onclick=e=>{const b=e.target.closest("button");if(!b||!ready)return;const id=b.dataset.edit||b.dataset.del,[k,n]=id.split("|"),i=+n;
@@ -602,8 +605,12 @@ trwLoad();
 const trKeep=()=>{try{TR?localStorage.setItem(TRK,JSON.stringify(TR)):localStorage.removeItem(TRK)}catch(e){}};
 function stops(c){const a=[];let at=0;const add=(k,m)=>{a.push({k,m,a:at,b:at+=m*6e4})};for(let i=1;i<=c.n;i++){add("f",c.f);if(i<c.n){const k=c.xe&&i%c.xe==0?"x":i%c.e?"s":"l";add(k,c[k])}}return a}
 // logs the focus time of the current stop, never past its end
+function logSpan(from,to,m){const cm=t=>{const d=new Date(t);return d.getHours()*60+d.getMinutes()},mid=new Date(to).setHours(0,0,0,0);
+ const add=(k,v,f,t)=>{const push=d=>{d.m.push(v);d.from.push(f);d.at.push(t)};if(k==key(new Date())){const was=sel;sel=null;change(push);if(was){sel=was;render()}}else{const d=dayCopy(k);push(d);put(k,d);render()}};
+ if(from!=null&&from<mid&&to>mid){const a=Math.round(m*(mid-from)/(to-from));if(a>0)add(key(new Date(from)),a,cm(from),0);m-=a;from=mid}
+ if(m>0)add(key(new Date(from??to)),m,from==null?null:cm(from),cm(to))}
 function trSave(){if(TR?.h)return;const x=TR&&stops(TR.c)[TR.i];if(!x||x.k!="f"||!TR.start||!ready)return;const from=TR.start,to=Math.min(Date.now(),from+x.b-x.a),m=Math.floor((to-from)/6e4);if(m<1)return;
- const was=sel;sel=null;change(d=>{const a=new Date(from),b=new Date(to);d.m.push(m);d.from.push(a.getHours()*60+a.getMinutes());d.at.push(b.getHours()*60+b.getMinutes())});if(was){sel=was;render()}}
+ logSpan(from,to,m)}
 function trFocus(){return!!TR?.start&&stops(TR.c)[TR.i]?.k=="f"}
 function trDraw(){const M=document.querySelector("main").classList,house=M.contains("choreopen")||M.contains("cfgopen")&&scope=="work",own=house?trw:trc;
  let list=stops(TR?TR.c:own);
@@ -651,7 +658,7 @@ const RUNGS=[2,5,10,20],GK=KEY+"-go",TIPS=[["Lies 1 Seite","Read 1 page"],["Mach
 let G={day:"",r:0,t:null},tip=0,cbPick=0;try{G={...G,...JSON.parse(localStorage.getItem(GK))}}catch(e){}GO=G.t;
 const goKeep=()=>{GO=G.t;try{localStorage.setItem(GK,JSON.stringify(G))}catch(e){}};
 function chime(){unlock();if(!AC||!sndOn)return;[523,659,784,1047,1319].forEach((f,i)=>{const t=AC.currentTime+.05+i*.11,o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+(i==4?1.4:.6));o.connect(g).connect(AC.destination);o.start(t);o.stop(t+1.5)})}
-function goLog(m){const from=G.t,a=new Date(from),b=new Date(from+m*6e4),was=sel;sel=null;change(d=>{d.m.push(m);d.from.push(a.getHours()*60+a.getMinutes());d.at.push(b.getHours()*60+b.getMinutes())});if(was){sel=was;render()}}
+function goLog(m){logSpan(G.t,G.t+m*6e4,m)}
 function proof(){const n=new Date(),nm=n.getHours()*60+n.getMinutes(),list=[];for(const k in S.days){const d=S.days[k];if(k>=key(n)||total(k)<20)continue;const st=d.m.map((v,i)=>d.from?.[i]??(d.at?.[i]==null?null:d.at[i]-v));if(st.includes(null))continue;const first=Math.min(...st);if(first>=nm)list.push([k,first,total(k)])}
  if(!list.length)return"";const [k,f,m]=list[cbPick%list.length],day=new Date(k+"T12:00").toLocaleDateString(loc(),{day:"numeric",month:"long",year:"numeric"});return L(`Am ${day} hast du erst um ${hhmm(f)} angefangen und trotzdem ${dur(m)} geschafft.`,`On ${day} you started at ${hhmm(f)} and still got ${dur(m)} done.`)}
 function drawStart(){if(!document.querySelector("main").classList.contains("startopen"))return;if(!G.t&&G.day!=cur()){G.r=0}

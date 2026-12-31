@@ -117,6 +117,15 @@ main>.seg:first-child{flex-wrap:wrap}main>.seg:first-child #dtype{flex-basis:100
 #runpanel .emo u{position:absolute;left:12px;top:17px;width:10px;height:10px;border-radius:3px;border:1px solid #0006}
 #runpanel .way{background:#fff;border-bottom:0;border-radius:8px;height:46px;margin:3px 0}#runpanel .lane.me .way{background:#fff}
 #runpanel .way i{top:3px}#runpanel .emo>span{text-align:center}#runpanel .way small{color:#222;top:15px;text-shadow:0 0 3px #fff,0 0 3px #fff}
+:root[data-c="schwarz"]{color-scheme:dark;--bg:#000;--card:#171717;--ink:#fff;--mute:#c4c4c4;--cell:#333;--fill:#6ea8ff;--gold:#ffc247;--on:#000;--done:#22c55e;--tick:#000;--lane:#171717}
+:root[data-c="schwarz"] #week{background:var(--card)}
+:root[data-c="schwarz"] #week button,:root[data-c="schwarz"] #week.y div{color:#c4c4c4}
+:root[data-c="schwarz"] #week button[aria-pressed="true"]{color:#fff}
+:root[data-c="schwarz"] #runpanel .way{border-right-color:#fff}
+:root[data-c="schwarz"] #runpanel .lane.me .way{background:var(--lane);box-shadow:inset 0 0 0 2px var(--gold)}
+:root[data-c="schwarz"] #runpanel .way{background:var(--lane)}
+:root[data-c="schwarz"] #runpanel .way small{color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
+:root[data-c="schwarz"] .c.lock::after{filter:none;opacity:.9}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
 </head><body><main>
@@ -184,7 +193,8 @@ main>.seg:first-child{flex-wrap:wrap}main>.seg:first-child #dtype{flex-basis:100
 <section><h2 data-en="Language">Sprache</h2><div class="seg"><button id="lang"></button></div></section>
 <section class="cfg"><h2 data-en="Settings">Einstellungen</h2><p data-en="Levels on a day off (min)">Stufen freier Tag (min)</p><div class="line"><input type="number" inputmode="numeric" data-g="frei-0" aria-label="Stufe 1 freier Tag" data-ena="Level 1, day off"><input type="number" inputmode="numeric" data-g="frei-1" aria-label="Stufe 2 freier Tag" data-ena="Level 2, day off"><input type="number" inputmode="numeric" data-g="frei-2" aria-label="Stufe 3 freier Tag" data-ena="Level 3, day off"></div><label><span data-en="Day start, day off">Tagesbeginn freier Tag</span> <input id="s-frei" type="time"></label><p data-en="Levels on a workday (min)">Stufen Arbeitstag (min)</p><div class="line"><input type="number" inputmode="numeric" data-g="arbeit-0" aria-label="Stufe 1 Arbeitstag" data-ena="Level 1, workday"><input type="number" inputmode="numeric" data-g="arbeit-1" aria-label="Stufe 2 Arbeitstag" data-ena="Level 2, workday"><input type="number" inputmode="numeric" data-g="arbeit-2" aria-label="Stufe 3 Arbeitstag" data-ena="Level 3, workday"></div><label><span data-en="Day start, workday">Tagesbeginn Arbeitstag</span> <input id="s-arbeit" type="time"></label><label><span data-en="Weekly goal (min)">Wochenziel (min)</span> <input id="wgoal" type="number" inputmode="numeric"></label><label><span data-en="Day ends">Tagesende</span> <input id="end" type="time" value="22:00"></label></section>
 <section><h2 data-en="Alarm sound">Alarmton</h2><label><span data-en="Play when a timer ends">Abspielen, wenn ein Timer endet</span><input type="checkbox" id="sndon" style="width:24px;height:24px;flex:none;padding:0"></label><div class="seg" style="margin-top:8px"><button data-snd="0" data-en="Alarm">Wecker</button><button data-snd="1" data-en="Bell">Glocke</button><button data-snd="2" data-en="Fanfare">Fanfare</button></div><p data-en="Tap a sound to hear it. Turn up your media volume.">Tippe einen Ton an, um ihn zu hören. Stell die Medienlautstärke laut.</p></section>
-<section><h2 data-en="Colours">Farben</h2><div class="seg"><button data-c="" data-en="Default">Standard</button><button data-c="wald" data-en="Forest">Wald</button><button data-c="ozean" data-en="Ocean">Ozean</button><button data-c="rose">Rosé</button></div></section>
+<section><h2 data-en="Focus sounds">Fokus-Klänge</h2><div class="seg"><button data-amb="" data-en="Off">Aus</button><button data-amb="rain" data-en="Rain">Regen</button><button data-amb="forest" data-en="Forest">Wald</button><button data-amb="beach" data-en="Beach">Strand</button><button data-amb="stream" data-en="Stream">Bach</button></div><p data-en="Plays only while you focus.">Läuft nur, während du fokussierst.</p></section>
+<section><h2 data-en="Colours">Farben</h2><div class="seg"><button data-c="" data-en="Default">Standard</button><button data-c="wald" data-en="Forest">Wald</button><button data-c="ozean" data-en="Ocean">Ozean</button><button data-c="rose">Rosé</button><button data-c="schwarz" data-en="Black">Schwarz</button></div></section>
 <section><h2 data-en="Backup">Sicherung</h2><div class="line"><button id="exp" data-en="Save backup">Sicherung speichern</button><button id="imp" data-en="Load">Laden</button><input id="file" type="file" accept=".json" hidden></div><div class="line"><button id="forest" data-en="Import Forest CSV">Forest-CSV importieren</button><input id="ffile" type="file" accept=".csv,text/csv" hidden></div><p id="fmsg" role="status"></p><div class="line" id="fask" hidden><button id="fyes" data-en="Import">Importieren</button><button id="fno" data-en="Cancel">Abbrechen</button></div></section>
 </div>
 </main>
@@ -266,7 +276,7 @@ function drawRun(){if(!document.querySelector("main").classList.contains("runope
  // a tie counts against you, so everyone starts with you in last place
  [...runners].sort((p,q)=>q.v-p.v||(p.me?1:q.me?-1:0)).forEach((r,i)=>r.pos=i+1);
  const me=runners.at(-1),at=v=>Math.min(1,v/end);
- el.innerHTML=`<div class="rank"><b>${me.pos}.</b> ${L("Platz","place")}</div>`+mix(runners).map(r=>`<div class="lane${r.me?" me":""}"><b class="pos">${r.pos}.</b><div class="way"${r.v>0?` style="background:linear-gradient(90deg,${r.look}99 calc((100% - 34px) * ${at(r.v)} + 17px),#fff 0)"`:""}><i style="left:calc((100% - 34px) * ${at(r.v)})">${runnerHtml()}</i>${r.me?`<small>${L("Du","You")}</small>`:over?`<small>${r.name}</small>`:""}</div></div>`).join("")}
+ el.innerHTML=`<div class="rank"><b>${me.pos}.</b> ${L("Platz","place")}</div>`+mix(runners).map(r=>`<div class="lane${r.me?" me":""}"><b class="pos">${r.pos}.</b><div class="way"${r.v>0?` style="background:linear-gradient(90deg,${r.look}99 calc((100% - 34px) * ${at(r.v)} + 17px),var(--lane,#fff) 0)"`:""}><i style="left:calc((100% - 34px) * ${at(r.v)})">${runnerHtml()}</i>${r.me?`<small>${L("Du","You")}</small>`:over?`<small>${r.name}</small>`:""}</div></div>`).join("")}
 const ageOn=k=>(Math.floor((Date.parse(k)-Date.parse("1997-07-20"))/3155695200)/10).toLocaleString(loc(),{minimumFractionDigits:1});
 const nickname=(v,k)=>k&&k==primeDay()?"Thanos":[[60,"The Sleepwalker"],[100,"The Awakened"],[160,"The Steady"],[240,"The Driven"],[360,"The Unstoppable"],[500,"The Relentless"],[Infinity,"The Titan"]].find(([max])=>v<max)[1];
 const COL={"The Sleepwalker":"#94a3b8","The Awakened":"#38bdf8","The Steady":"#22c55e","The Driven":"#14b8a6","The Unstoppable":"#f97316","The Relentless":"#ef4444","The Titan":"#8b5cf6","Thanos":"#d946ef"};
@@ -315,6 +325,19 @@ function ring(){unlock();if(!AC)return;const [type,notes,len,n]=SOUNDS[snd]||SOU
 // rings once on this device, even if another device already moved the timer on
 function bell(){let due=null,rung=null;const check=()=>{if(due&&Date.now()>=due){if(sndOn&&rung!=due&&Date.now()-due<6e4){rung=due;ring()}due=null}};return end=>{check();due=end;check()}}
 const timerBell=bell(),trainBell=bell();
+let amb="",live=null,preview=0;try{amb=localStorage.getItem(KEY+"-amb")||""}catch(e){}
+// [filter, frequency, volume, swell speed in Hz, swell depth]
+const AMB={rain:["highpass",900,.22,0,0],forest:["lowpass",450,.25,.13,.1],beach:["lowpass",700,.45,.11,.4],stream:["bandpass",1100,.4,5,.12]};
+function ambStart(k){const [type,freq,vol,rate,depth]=AMB[k],buf=AC.createBuffer(1,AC.sampleRate*4,AC.sampleRate),a=buf.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;
+ const src=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain(),nodes=[src];src.buffer=buf;src.loop=true;f.type=type;f.frequency.value=freq;g.gain.value=vol;src.connect(f).connect(g).connect(AC.destination);
+ if(rate){const o=AC.createOscillator(),d=AC.createGain();o.frequency.value=rate;d.gain.value=depth;o.connect(d).connect(g.gain);o.start();nodes.push(o)}src.start();return{k,nodes,g}}
+function chirp(){const base=2200+Math.random()*1800;for(let i=0;i<3;i++){const t=AC.currentTime+i*.14,o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(base,t);o.frequency.exponentialRampToValueAtTime(base*1.35,t+.09);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.02);g.gain.linearRampToValueAtTime(0,t+.1);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.11)}}
+function ambient(){const focus=T&&T.start&&!T.confirm&&!T.pauseEnd||trFocus(),want=AC&&(focus||Date.now()<preview)?amb:"";
+ if(live&&live.k!=want){live.nodes.forEach(n=>n.stop());live.g.disconnect();live=null}
+ if(want&&AMB[want]){if(AC.state!="running")AC.resume();if(!live)live=ambStart(want);if(want=="forest"&&Math.random()<.18)chirp()}}
+const showAmb=()=>document.querySelectorAll("[data-amb]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.amb==amb));
+document.querySelectorAll("[data-amb]").forEach(b=>b.onclick=()=>{amb=b.dataset.amb;preview=Date.now()+4000;try{localStorage.setItem(KEY+"-amb",amb)}catch(e){}unlock();showAmb();ambient()});
+showAmb();
 const showSnd=()=>{$("sndon").checked=sndOn;document.querySelectorAll("[data-snd]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.snd==snd))};
 $("sndon").onchange=()=>{sndOn=$("sndon").checked;try{localStorage.setItem(KEY+"-snd",sndOn?"1":"0")}catch(e){}};
 document.querySelectorAll("[data-snd]").forEach(b=>b.onclick=()=>{snd=+b.dataset.snd;try{localStorage.setItem(KEY+"-sndt",snd)}catch(e){}showSnd();ring()});
@@ -385,7 +408,7 @@ function render(){
  $("goal").textContent=hrs&&upto>=60?short(upto)+" h":upto+" min";$("bar").style.width=Math.min(100,gs/upto*100)+"%";$("sum").textContent=short(gs);
  $("race").innerHTML=sel?"":race(gs,upto);
  $("grid").innerHTML=html;last=gs;
- if(!sel&&riv.rival&&FOE){const prev=FOE.list&&FOE.n>1?FOE.list[FOE.n-2].v:0;$("bar").style.width=Math.max(0,Math.min(100,(FOEMINE-prev)/Math.max(1,FOE.v-prev)*100))+"%"}
+ if(!sel&&riv.rival&&FOE){$("bar").style.width=Math.min(100,FOEMINE/Math.max(1,FOE.v)*100)+"%"}
  const hh=Math.floor(gs/60),mm=gs%60,part=(n,de,dp,en)=>n+" "+L(n==1?de:dp,n==1?en:en+"s"),time=[hh?part(hh,"Stunde","Stunden","hour"):"",mm||!hh?part(mm,"Minute","Minuten","minute"):""].filter(Boolean).join(L(" und "," and "));
  $("spoken").textContent=sel?L("An diesem Tag: "+time+" fokussiert.","That day you focused "+time+"."):L("Du hast heute "+time+" fokussiert.","You’ve focused "+time+" today.");
  if(BK.x&&!sel&&riv.rival&&FOE){const off=Math.max(0,gs-FOEMINE);for(const o of FOE.list?FOE.list.slice(0,FOE.n):[FOE])$("grid").querySelector(`[data-j="${Math.floor((o.v+off)/bm)}"]`)?.setAttribute("data-sw",($("grid").querySelector(`[data-j="${Math.floor((o.v+off)/bm)}"]`).dataset.sw||"")+"⚔️\n")}$("cheer").textContent=cheer?L(...cheer):"";drawRun();
@@ -622,5 +645,5 @@ $("vend").onclick=()=>{if(!T?.confirm)$("tend").click();tick();if(T?.confirm)$("
 if(T?.confirm)$("tmin").value=liveMin();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){awake();tick()}});
 document.addEventListener("click",awake);
-setInterval(tick,500);
+setInterval(tick,500);setInterval(ambient,500);
 </script></body></html>

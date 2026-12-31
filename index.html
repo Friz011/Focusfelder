@@ -100,8 +100,8 @@ main.vizopen>h1,main.vizopen>#cheer,main.vizopen>#past{display:none!important}
 #grid .row{grid-template-columns:repeat(var(--per,5),1fr)!important}#grid .row>span{display:none}main.vizopen>#grid{margin-top:20vh}
 #vctl{display:none}main.vizopen>#vctl{display:flex;justify-content:center;margin-top:48px}#vctl button{width:84px;height:84px;border-radius:50%;font-size:1.8rem;background:var(--fill);color:var(--on)}#vctl [hidden]{display:none}
 #trainpanel{display:none}main.trainopen>#trainpanel{display:block}main.trainopen>:not(#trainpanel):not(:first-child){display:none!important}
-.trbig{width:100%;min-height:64px;font-size:1.15rem;margin:12px 0;background:var(--fill);color:var(--on)}.trbig:disabled{background:var(--cell);color:var(--mute)}#trlog[hidden],#trskip[hidden]{display:none}#trskip{min-height:44px;margin:0;background:var(--cell);color:var(--ink)}#trarr{text-align:center;font-weight:700;margin:10px 0}#trhint{text-align:center;color:var(--mute);min-height:1.2em;margin:0}
-.st{display:flex;justify-content:space-between;align-items:center;margin:6px 0;padding:14px;border-radius:12px;background:linear-gradient(to right,var(--cell) var(--p,0%),var(--card) var(--p,0%));border:3px solid transparent;font-weight:700}.st.br{margin:6px 32px;padding:6px 12px;font-weight:500;font-size:.9rem}.st.done{opacity:.6}.st.k-f{--k:#f0a515}.st.k-s{--k:#16a34a}.st.k-l{--k:#2563eb}.st.k-x{--k:#c026d3}.st[class*=k-]{background:linear-gradient(to right,color-mix(in srgb,var(--k) 65%,var(--card)) var(--p,0%),color-mix(in srgb,var(--k) 10%,var(--card)) var(--p,0%));border-left:8px solid var(--k)}.st.cur{border-color:var(--gold)}
+.trbig{width:100%;min-height:64px;font-size:1.15rem;margin:12px 0;background:var(--fill);color:var(--on)}.trbig:disabled{background:var(--cell);color:var(--mute)}#trlog[hidden],#trskip[hidden]{display:none}#trskip{min-height:44px;margin:0;background:var(--cell);color:var(--ink)}#trarr{text-align:center;font-weight:700;margin:10px 0}#trdelay{text-align:center;margin:-6px 0 10px}#trdelay:empty{display:none}#trhint{text-align:center;color:var(--mute);min-height:1.2em;margin:0}
+.st{display:flex;justify-content:space-between;align-items:center;margin:6px 0;padding:14px;border-radius:12px;background:linear-gradient(to right,var(--cell) var(--p,0%),var(--card) var(--p,0%));border:3px solid transparent;font-weight:700}.st.br{margin:6px 32px;padding:6px 12px;font-weight:500;font-size:.9rem}.st.done{opacity:.6}.st.k-f{--k:#f0a515}.st.k-s{--k:#16a34a}.st.k-l{--k:#2563eb}.st.k-x{--k:#c026d3}.st[class*=k-]{background:linear-gradient(to right,color-mix(in srgb,var(--k) 75%,var(--card)) var(--p,0%),color-mix(in srgb,var(--k) 25%,var(--card)) var(--p,0%))}.st.cur{border-color:var(--gold)}
 main>.seg:first-child{gap:5px}main>.seg:first-child button{padding:0 7px!important;min-width:40px}#dtype{font-size:.8rem}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
@@ -129,7 +129,7 @@ main>.seg:first-child{gap:5px}main>.seg:first-child button{padding:0 7px!importa
 <p id="status"></p>
 <p id="buf"></p>
 <div id="daypanel"><h2 data-en="Today">Heute</h2><div id="dslot"></div><div class="seg"><button data-dl="0" data-en="Static">Statisch</button><button data-dl="1">Live</button></div><div class="dh"><b id="dme"></b><b id="dfoe"></b><span id="dneed"></span></div><div id="dtl"></div><p id="dnote"></p></div>
-<div id="trainpanel"><button id="trlog" class="trbig"></button><button id="trskip" class="trbig" hidden>⏭ <span data-en="Skip break">Pause überspringen</span></button><p id="trhint"></p><p id="trarr"></p><div id="track"></div><button id="trgo" class="trbig"></button></div>
+<div id="trainpanel"><button id="trlog" class="trbig"></button><button id="trskip" class="trbig" hidden>⏭ <span data-en="Skip break">Pause überspringen</span></button><p id="trhint"></p><p id="trarr"></p><p id="trdelay"></p><div id="track"></div><button id="trgo" class="trbig"></button></div>
 <div id="logpanel"><section><h2 data-en="History">Verlauf</h2><div class="seg"><button data-p="week" data-en="Week">Woche</button><button data-p="month" data-en="Month">Monat</button><button data-p="year" data-en="Year">Jahr</button></div><div class="seg nav"><button id="cprev">‹</button><b id="ctitle"></b><button id="cnext">›</button></div><div id="week"></div><p id="ctotal"></p><p id="best"></p></section>
 <section><p id="wtxt"></p><div class="track"><div id="wbar"></div></div></section>
 <p id="rec"></p>
@@ -514,6 +514,9 @@ function trDraw(){const list=stops(TR?TR.c:trc);
  const left=list.at(-1).b-(TR?list[i].a+Math.min(t,list[i].b-list[i].a):0);
  $("trarr").textContent=L("Ankunft ","Arrival ")+new Date(Date.now()+left).toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"})+(trc.sum===false?"":" · "+L("Fokus ","Focus ")+fmt((TR?TR.c:trc).n*(TR?TR.c:trc).f));
  $("trsum").checked=trc.sum!==false;
+ // difference to the arrival planned when the train started
+ const late=TR?.plan?Math.round((Date.now()+left-TR.plan)/6e4):null;
+ $("trdelay").textContent=late==null?"":late>0?L("🐢 Verspätung +"+late+" min","🐢 Delayed +"+late+" min"):late<0?L("⚡ "+-late+" min früher","⚡ "+-late+" min early"):L("✅ Pünktlich","✅ On time");
  $("track").innerHTML=list.map((x,n)=>{const done=n<i,cur=n==i;return`<div class="st k-${x.k}${x.k=="f"?"":" br"}${done?" done":cur?" cur":""}" style="--p:${done?100:cur?Math.min(100,t/(x.b-x.a)*100):0}%"><span>${done?"✓ ":""}${name[x.k]}</span><span>${x.m} min</span></div>`}).join("");
  $("trskip").hidden=!TR||list[i].k=="f";
  const f=wait&&list[i].k=="f";
@@ -527,7 +530,7 @@ $("trskip").onclick=()=>{if(!TR||stops(TR.c)[TR.i].k=="f")return;TR.i++;TR.start
 $("trsum").onchange=()=>{trc.sum=$("trsum").checked;try{localStorage.setItem(TRK+"cfg",JSON.stringify(trc))}catch(x){}trDraw()};
 $("trlog").onclick=()=>{if(!TR||TR.start||stops(TR.c)[TR.i].k=="f"&&T)return;TR.start=Date.now();trKeep();awake();trDraw();tick()};
 let stoppedAt=0;
-$("trgo").onclick=()=>{if(TR||T||Date.now()-stoppedAt<1500)return;TR={i:0,start:Date.now(),c:{...trc}};trKeep();awake();trDraw()};
+$("trgo").onclick=()=>{if(TR||T||Date.now()-stoppedAt<1500)return;TR={i:0,start:Date.now(),c:{...trc},plan:Date.now()+stops(trc).at(-1).b};trKeep();awake();trDraw()};
 const let_go=()=>{clearTimeout(holdT);holdT=null};
 $("trgo").onpointerdown=()=>{if(!TR)return;$("trgo").textContent=L("Weiter halten …","Keep holding …");holdT=setTimeout(()=>{holdT=null;trSave();TR=null;stoppedAt=Date.now();trKeep();awake();trDraw();tick()},3000)};
 for(const ev of ["pointerup","pointerleave","pointercancel"])$("trgo").addEventListener(ev,let_go);

@@ -158,7 +158,8 @@ main>.seg:first-child{gap:5px}main>.seg:first-child button{padding:0 7px!importa
 <label><span data-en="Long break after every">Lange Pause nach je</span><input data-tr="e" type="number" min="1" max="16" style="width:5em"></label>
 <label><span data-en="Longer break (min)">Längere Pause (min)</span><input data-tr="x" type="number" min="1" max="180" style="width:5em"></label>
 <label><span data-en="Longer break after every">Längere Pause nach je</span><input data-tr="xe" type="number" min="1" max="16" style="width:5em"></label>
-<label><span data-en="Show focus time next to arrival">Fokuszeit neben Ankunft zeigen</span><input id="trsum" type="checkbox"></label></section>
+<label><span data-en="Show focus time next to arrival">Fokuszeit neben Ankunft zeigen</span><input id="trsum" type="checkbox"></label>
+<label><span data-en="Count down the current station">Restzeit in der Station herunterzählen</span><input id="trcd" type="checkbox"></label></section>
 <section><h2 data-en="Competition">Wettkampf</h2>
 <label><span data-en="Show last week">Letzte Woche zeigen</span><input type="checkbox" id="ghost"></label>
 <label><span data-en="Show rival (your past self)">Rivale zeigen (früheres Ich)</span><input type="checkbox" id="rival"></label>
@@ -509,15 +510,15 @@ function trDraw(){const list=stops(TR?TR.c:trc);
  // stop is over: log it, then wait for confirmation
  if(TR?.start&&ready&&Date.now()-TR.start>=list[TR.i].b-list[TR.i].a){trSave();const was=list[TR.i].k;TR.i++;TR.start=null;if(TR.i>=list.length)TR=null;trKeep();navigator.vibrate?.(!TR?[500,200,500,200,800]:was=="f"?[800]:[400,150,400]);awake()}
  const i=TR?TR.i:-1,t=TR?.start?Date.now()-TR.start:0,wait=!!TR&&!TR.start;
- const name={f:L("🎯 Fokus","🎯 Focus"),s:L("☕ Kurze Pause","☕ Short break"),l:L("🛋️ Lange Pause","🛋️ Long break"),x:L("🌴 Längere Pause","🌴 Longer break")};
+ const name={f:L("Fokus","Focus"),s:L("Kurze Pause","Short break"),l:L("Lange Pause","Long break"),x:L("Längere Pause","Longer break")};
  // arrival at the last stop, assuming every further change is confirmed right away
  const left=list.at(-1).b-(TR?list[i].a+Math.min(t,list[i].b-list[i].a):0);
  $("trarr").textContent=L("Ankunft ","Arrival ")+new Date(Date.now()+left).toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"})+(trc.sum===false?"":" · "+L("Fokus ","Focus ")+fmt((TR?TR.c:trc).n*(TR?TR.c:trc).f));
- $("trsum").checked=trc.sum!==false;
+ $("trsum").checked=trc.sum!==false;$("trcd").checked=trc.cd!==false;
  // difference to the arrival planned when the train started
  const late=TR?.plan?Math.round((Date.now()+left-TR.plan)/6e4):null;
  $("trdelay").textContent=late==null?"":late>0?L("🐢 Verspätung +"+late+" min","🐢 Delayed +"+late+" min"):late<0?L("⚡ "+-late+" min früher","⚡ "+-late+" min early"):L("✅ Pünktlich","✅ On time");
- $("track").innerHTML=list.map((x,n)=>{const done=n<i,cur=n==i;return`<div class="st k-${x.k}${x.k=="f"?"":" br"}${done?" done":cur?" cur":""}" style="--p:${done?100:cur?Math.min(100,t/(x.b-x.a)*100):0}%"><span>${done?"✓ ":""}${name[x.k]}</span><span>${x.m} min</span></div>`}).join("");
+ $("track").innerHTML=list.map((x,n)=>{const done=n<i,cur=n==i;return`<div class="st k-${x.k}${x.k=="f"?"":" br"}${done?" done":cur?" cur":""}" style="--p:${done?100:cur?Math.min(100,t/(x.b-x.a)*100):0}%"><span>${done?"✓ ":""}${name[x.k]}</span><span style="font-variant-numeric:tabular-nums">${cur&&TR.start&&trc.cd!==false?clock(Math.max(0,x.b-x.a-t)+999):x.m+" min"}</span></div>`}).join("");
  $("trskip").hidden=!TR||list[i].k=="f";
  const f=wait&&list[i].k=="f";
  $("trlog").hidden=!wait;$("trlog").textContent=f?L("▶ Fokus starten","▶ Start focus"):L("▶ Pause starten","▶ Start break");
@@ -528,6 +529,7 @@ function trDraw(){const list=stops(TR?TR.c:trc);
  document.querySelectorAll("[data-tr]").forEach(e=>{e.disabled=!!TR;if(document.activeElement!==e)e.value=(TR?TR.c:trc)[e.dataset.tr]})}
 $("trskip").onclick=()=>{if(!TR||stops(TR.c)[TR.i].k=="f")return;TR.i++;TR.start=T?null:Date.now();trKeep();awake();trDraw();tick()};
 $("trsum").onchange=()=>{trc.sum=$("trsum").checked;try{localStorage.setItem(TRK+"cfg",JSON.stringify(trc))}catch(x){}trDraw()};
+$("trcd").onchange=()=>{trc.cd=$("trcd").checked;try{localStorage.setItem(TRK+"cfg",JSON.stringify(trc))}catch(x){}trDraw()};
 $("trlog").onclick=()=>{if(!TR||TR.start||stops(TR.c)[TR.i].k=="f"&&T)return;TR.start=Date.now();trKeep();awake();trDraw();tick()};
 let stoppedAt=0;
 $("trgo").onclick=()=>{if(TR||T||Date.now()-stoppedAt<1500)return;TR={i:0,start:Date.now(),c:{...trc},plan:Date.now()+stops(trc).at(-1).b};trKeep();awake();trDraw()};

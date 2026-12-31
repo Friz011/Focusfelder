@@ -183,6 +183,7 @@ main>.seg:first-child{flex-wrap:wrap}main>.seg:first-child #dtype{flex-basis:100
 <section><label><span data-en="Show times in hours">Zeiten in Stunden zeigen</span><input type="checkbox" id="hrs"></label></section>
 <section><h2 data-en="Language">Sprache</h2><div class="seg"><button id="lang"></button></div></section>
 <section class="cfg"><h2 data-en="Settings">Einstellungen</h2><p data-en="Levels on a day off (min)">Stufen freier Tag (min)</p><div class="line"><input type="number" inputmode="numeric" data-g="frei-0" aria-label="Stufe 1 freier Tag" data-ena="Level 1, day off"><input type="number" inputmode="numeric" data-g="frei-1" aria-label="Stufe 2 freier Tag" data-ena="Level 2, day off"><input type="number" inputmode="numeric" data-g="frei-2" aria-label="Stufe 3 freier Tag" data-ena="Level 3, day off"></div><label><span data-en="Day start, day off">Tagesbeginn freier Tag</span> <input id="s-frei" type="time"></label><p data-en="Levels on a workday (min)">Stufen Arbeitstag (min)</p><div class="line"><input type="number" inputmode="numeric" data-g="arbeit-0" aria-label="Stufe 1 Arbeitstag" data-ena="Level 1, workday"><input type="number" inputmode="numeric" data-g="arbeit-1" aria-label="Stufe 2 Arbeitstag" data-ena="Level 2, workday"><input type="number" inputmode="numeric" data-g="arbeit-2" aria-label="Stufe 3 Arbeitstag" data-ena="Level 3, workday"></div><label><span data-en="Day start, workday">Tagesbeginn Arbeitstag</span> <input id="s-arbeit" type="time"></label><label><span data-en="Weekly goal (min)">Wochenziel (min)</span> <input id="wgoal" type="number" inputmode="numeric"></label><label><span data-en="Day ends">Tagesende</span> <input id="end" type="time" value="22:00"></label></section>
+<section><h2 data-en="Alarm sound">Alarmton</h2><label><span data-en="Play when a timer ends">Abspielen, wenn ein Timer endet</span><input type="checkbox" id="sndon" style="width:24px;height:24px;flex:none;padding:0"></label><div class="seg" style="margin-top:8px"><button data-snd="0" data-en="Alarm">Wecker</button><button data-snd="1" data-en="Bell">Glocke</button><button data-snd="2" data-en="Fanfare">Fanfare</button></div><p data-en="Tap a sound to hear it. Turn up your media volume.">Tippe einen Ton an, um ihn zu hören. Stell die Medienlautstärke laut.</p></section>
 <section><h2 data-en="Colours">Farben</h2><div class="seg"><button data-c="" data-en="Default">Standard</button><button data-c="wald" data-en="Forest">Wald</button><button data-c="ozean" data-en="Ocean">Ozean</button><button data-c="rose">Rosé</button></div></section>
 <section><h2 data-en="Backup">Sicherung</h2><div class="line"><button id="exp" data-en="Save backup">Sicherung speichern</button><button id="imp" data-en="Load">Laden</button><input id="file" type="file" accept=".json" hidden></div><div class="line"><button id="forest" data-en="Import Forest CSV">Forest-CSV importieren</button><input id="ffile" type="file" accept=".csv,text/csv" hidden></div><p id="fmsg" role="status"></p><div class="line" id="fask" hidden><button id="fyes" data-en="Import">Importieren</button><button id="fno" data-en="Cancel">Abbrechen</button></div></section>
 </div>
@@ -304,7 +305,21 @@ function sinceText(){if(T)return"";let t=0,day="";for(const k in S.days){const d
  if(!t||day>key(new Date(t))){const n=Math.round((new Date(key(new Date())+"T12:00")-new Date(day+"T12:00"))/864e5);return n>0?ago(days(n)):L("Letzter Eintrag heute.","Last entry today.")}
  const m=Math.max(0,Math.floor((Date.now()-t)/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60);
  return ago(d?days(d)+" "+h+" h "+m%60+" min":h?h+" h "+m%60+" min":m+" min")}
-function tick(){const now=Date.now();
+let AC=null,sndOn=true,snd=0;try{sndOn=localStorage.getItem(KEY+"-snd")!="0";snd=+localStorage.getItem(KEY+"-sndt")||0}catch(e){}
+function unlock(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state!="running")AC.resume()}catch(e){}}
+addEventListener("pointerdown",unlock,true);addEventListener("keydown",unlock,true);
+// [wave, notes, seconds per note, repeats]
+const SOUNDS=[["square",[1760,0,1760,0,1760,0,0],.14,5],["triangle",[1319,1047],.6,4],["sawtooth",[523,659,784,1047,1047,0],.18,4]];
+function ring(){unlock();if(!AC)return;const [type,notes,len,n]=SOUNDS[snd]||SOUNDS[0];let t=AC.currentTime+.05;
+ for(let r=0;r<n;r++)for(const f of notes){if(f){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.9,t);g.gain.setValueAtTime(.9,t+len*.7);g.gain.linearRampToValueAtTime(0,t+len);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+len)}t+=len}}
+// rings once on this device, even if another device already moved the timer on
+function bell(){let due=null,rung=null;const check=()=>{if(due&&Date.now()>=due){if(sndOn&&rung!=due&&Date.now()-due<6e4){rung=due;ring()}due=null}};return end=>{check();due=end;check()}}
+const timerBell=bell(),trainBell=bell();
+const showSnd=()=>{$("sndon").checked=sndOn;document.querySelectorAll("[data-snd]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.snd==snd))};
+$("sndon").onchange=()=>{sndOn=$("sndon").checked;try{localStorage.setItem(KEY+"-snd",sndOn?"1":"0")}catch(e){}};
+document.querySelectorAll("[data-snd]").forEach(b=>b.onclick=()=>{snd=+b.dataset.snd;try{localStorage.setItem(KEY+"-sndt",snd)}catch(e){}showSnd();ring()});
+showSnd();
+function tick(){const now=Date.now();timerBell(T&&T.len&&T.start&&!T.confirm?T.start+T.len*6e4-T.acc:null);
  if(T&&T.pauseEnd&&now>=T.pauseEnd){T.start=T.pauseEnd;T.pauseEnd=null;keep();navigator.vibrate?.([200,100,200])}
  const e=spent(),len=T?T.len*6e4:0,sw=T&&!T.len,over=T&&!sw&&e>=len;
  if(over&&!T.buzzed){T.buzzed=true;keep();navigator.vibrate?.([500,200,500,200,800])}
@@ -555,6 +570,7 @@ function trSave(){const x=TR&&stops(TR.c)[TR.i];if(!x||x.k!="f"||!TR.start||!rea
  const was=sel;sel=null;change(d=>{const a=new Date(from),b=new Date(to);d.m.push(m);d.from.push(a.getHours()*60+a.getMinutes());d.at.push(b.getHours()*60+b.getMinutes())});if(was){sel=was;render()}}
 function trFocus(){return!!TR?.start&&stops(TR.c)[TR.i]?.k=="f"}
 function trDraw(){const list=stops(TR?TR.c:trc);
+ trainBell(TR?.start?TR.start+list[TR.i].b-list[TR.i].a:null);
  // stop is over: log it, then wait for confirmation
  if(TR?.start&&ready&&(col||fresh)&&Date.now()-TR.start>=list[TR.i].b-list[TR.i].a){trSave();const was=list[TR.i].k;TR.i++;TR.start=null;if(TR.i>=list.length)TR=null;trKeep();navigator.vibrate?.(!TR?[500,200,500,200,800]:was=="f"?[800]:[400,150,400]);awake()}
  const i=TR?TR.i:-1,t=TR?.start?Date.now()-TR.start:0,wait=!!TR&&!TR.start;

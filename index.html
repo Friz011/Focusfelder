@@ -213,7 +213,8 @@ main>#tg#tg:not([hidden]){display:block!important;margin:8px 0 8px auto;min-heig
 <section data-s="work"><label><span data-en="Work tab: delete tasks as soon as they are done">Work-Tab: Aufgaben beim Abhaken sofort löschen</span><input type="checkbox" id="tddel"></label></section>
 <section><label><span data-en="Show times in hours">Zeiten in Stunden zeigen</span><input type="checkbox" id="hrs"></label></section>
 <section><h2 data-en="Language">Sprache</h2><div class="seg"><button id="lang"></button></div></section>
-<section class="cfg"><h2 data-en="Settings">Einstellungen</h2><p data-en="Levels on a day off (min)">Stufen freier Tag (min)</p><div class="line"><input type="number" inputmode="numeric" data-g="frei-0" aria-label="Stufe 1 freier Tag" data-ena="Level 1, day off"><input type="number" inputmode="numeric" data-g="frei-1" aria-label="Stufe 2 freier Tag" data-ena="Level 2, day off"><input type="number" inputmode="numeric" data-g="frei-2" aria-label="Stufe 3 freier Tag" data-ena="Level 3, day off"></div><label><span data-en="Day start, day off">Tagesbeginn freier Tag</span> <input id="s-frei" type="time"></label><p data-en="Levels on a workday (min)">Stufen Arbeitstag (min)</p><div class="line"><input type="number" inputmode="numeric" data-g="arbeit-0" aria-label="Stufe 1 Arbeitstag" data-ena="Level 1, workday"><input type="number" inputmode="numeric" data-g="arbeit-1" aria-label="Stufe 2 Arbeitstag" data-ena="Level 2, workday"><input type="number" inputmode="numeric" data-g="arbeit-2" aria-label="Stufe 3 Arbeitstag" data-ena="Level 3, workday"></div><label><span data-en="Day start, workday">Tagesbeginn Arbeitstag</span> <input id="s-arbeit" type="time"></label><label><span data-en="Weekly goal (min)">Wochenziel (min)</span> <input id="wgoal" type="number" inputmode="numeric"></label><label><span data-en="Day ends">Tagesende</span> <input id="end" type="time" value="22:00"></label></section>
+<section class="cfg"><h2 data-en="Settings">Einstellungen</h2><label><span data-en="Daily minimum (min)">Tagesminimum (min)</span> <input id="dmin" type="number" inputmode="numeric" min="1" max="1440"></label><label><span data-en="Just-start levels (min, comma-separated)">Anfangs-Stufen (min, mit Komma getrennt)</span> <input id="rungcfg" type="text" inputmode="decimal"></label><p data-en="Each number is the total reached. Add or remove numbers to change how many levels there are.">Jede Zahl ist die erreichte Gesamtzeit. Mehr oder weniger Zahlen ergeben mehr oder weniger Stufen.</p><p data-en="Levels on a day off (min)">Stufen freier Tag (min)</p><div class="line"><input type="number" inputmode="numeric" data-g="frei-0" aria-label="Stufe 1 freier Tag" data-ena="Level 1, day off"><input type="number" inputmode="numeric" data-g="frei-1" aria-label="Stufe 2 freier Tag" data-ena="Level 2, day off"><input type="number" inputmode="numeric" data-g="frei-2" aria-label="Stufe 3 freier Tag" data-ena="Level 3, day off"></div><label><span data-en="Day start, day off">Tagesbeginn freier Tag</span> <input id="s-frei" type="time"></label><p data-en="Levels on a workday (min)">Stufen Arbeitstag (min)</p><div class="line"><input type="number" inputmode="numeric" data-g="arbeit-0" aria-label="Stufe 1 Arbeitstag" data-ena="Level 1, workday"><input type="number" inputmode="numeric" data-g="arbeit-1" aria-label="Stufe 2 Arbeitstag" data-ena="Level 2, workday"><input type="number" inputmode="numeric" data-g="arbeit-2" aria-label="Stufe 3 Arbeitstag" data-ena="Level 3, workday"></div><label><span data-en="Day start, workday">Tagesbeginn Arbeitstag</span> <input id="s-arbeit" type="time"></label><label><span data-en="Weekly goal (min)">Wochenziel (min)</span> <input id="wgoal" type="number" inputmode="numeric"></label><label><span data-en="Day ends">Tagesende</span> <input id="end" type="time" value="22:00"></label></section>
+<section><h2 data-en="While the app is open">Solange die App offen ist</h2><label><span data-en="Keep the screen on">Bildschirm anlassen</span><input type="checkbox" id="keepon"></label><label><span data-en="Alarm every 5 min when no session or break is running">Alarm alle 5 Min., wenn weder Sitzung noch Pause läuft</span><input type="checkbox" id="remind"></label></section>
 <section><h2 data-en="Alarm sound">Alarmton</h2><label><span data-en="Play when a timer ends">Abspielen, wenn ein Timer endet</span><input type="checkbox" id="sndon" style="width:24px;height:24px;flex:none;padding:0"></label><div class="seg" style="margin-top:8px"><button data-snd="0" data-en="Alarm">Wecker</button><button data-snd="1" data-en="Bell">Glocke</button><button data-snd="2" data-en="Fanfare">Fanfare</button></div><p data-en="Tap a sound to hear it. Turn up your media volume.">Tippe einen Ton an, um ihn zu hören. Stell die Medienlautstärke laut.</p></section>
 <section><h2 data-en="Focus sounds">Fokus-Klänge</h2><div class="seg"><button data-amb="" data-en="Off">Aus</button><button data-amb="rain" data-en="Rain">Regen</button><button data-amb="forest" data-en="Forest">Wald</button><button data-amb="beach" data-en="Beach">Strand</button><button data-amb="stream" data-en="Stream">Bach</button></div><p data-en="Plays only while you focus.">Läuft nur, während du fokussierst.</p></section>
 <section><h2 data-en="Colours">Farben</h2><div class="seg"><button data-c="" data-en="Default">Standard</button><button data-c="wald" data-en="Forest">Wald</button><button data-c="ozean" data-en="Ocean">Ozean</button><button data-c="rose">Rosé</button><button data-c="schwarz" data-en="Black">Schwarz</button></div></section>
@@ -227,7 +228,7 @@ const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+Stri
 const total=k=>(S.days[k]?.m||[]).reduce((a,b)=>a+b,0);
 let sel=null;
 const DEF={goals:{frei:[300,450,600],arbeit:[60,90,120]},week:1500,start:{frei:"08:00",arbeit:"17:00"}};
-const C=()=>S.cfg||DEF,cur=()=>sel||key(new Date()),mins=t=>{const [h,m]=t.split(":").map(Number);return h*60+m};
+const C=()=>S.cfg||DEF,dayMin=()=>C().min||40,rungs=()=>C().rungs||[2,5,10,15,20],cur=()=>sel||key(new Date()),mins=t=>{const [h,m]=t.split(":").map(Number);return h*60+m};
 const HOL="2027-01-03",wday=k=>new Date(k+"T12:00").getDay();
 const entry=k=>C().plan?.[k]?.b??(k<=HOL?undefined:C().tpl?.[wday(k)]);
 const autoType=k=>{const e=entry(k);return e?(e.some(x=>x[2]=="work")?"arbeit":"frei"):(k<=HOL||wday(k)%6==0)?"frei":"arbeit"};
@@ -269,7 +270,7 @@ function pastSelf(type,mine){const w0=mins(ST()),w1=mins(EN()),now=key(new Date(
  let pool=[];for(const k in S.days){if(k>=now)continue;const v=doneBy(S.days[k],2880,w0,w1);if(v>0)pool.push({k,v,d:S.days[k]})}
  if(!pool.length)return null;pool.sort((x,y)=>x.v-y.v||x.k.localeCompare(y.k));const top=pool[pool.length-1],seed=dayNo()*7919+(riv.roll||0)*131;
  if(riv.level==0)return roster(pool,mine,w0,w1,seed);
- const solid=pool.filter(x=>x.v>=40);if(solid.length>=10&&riv.level<4)pool=solid;
+ const solid=pool.filter(x=>x.v>=dayMin());if(solid.length>=10&&riv.level<4)pool=solid;
  const [lo,hi]={1:[0,.3],2:[.4,.65],3:[.8,.95],4:[1,1]}[riv.level],i0=Math.min(pool.length-1,Math.floor(lo*pool.length)),i1=Math.max(i0+1,Math.ceil(hi*pool.length));
  return{...(riv.level==4?pool.find(x=>x.k==primeDay())||top:pool[i0+seed%(i1-i0)]),w0,w1,prime:riv.level==4}}
 const ST=()=>{const d=today();return d.ws||C().start[entry(cur())?.length?"frei":d.t]},EN=()=>today().we||S.end;
@@ -308,7 +309,7 @@ let period="week",off=0,cheer=null,hm=new Date(new Date().getFullYear(),new Date
 const dayNo=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
 function streak(){const d=new Date();d.setHours(12);if(!total(key(d)))d.setDate(d.getDate()-1);let n=0;while(total(key(d))){n++;d.setDate(d.getDate()-1)}return n}
 function month(y,m,nums){let h="";for(let i=(new Date(y,m,1).getDay()+6)%7;i>0;i--)h+='<i class="pad"></i>';
- for(let n=1;n<=new Date(y,m+1,0).getDate();n++){const d=new Date(y,m,n,12),k=key(d),v=total(k),max=C().goals[S.days[k]?.t||"frei"][2];h+=`<i class="${!v?"":v>=max?"l3":v>=40?"l2":"l1"}" title="${n}.${m+1}.: ${fmt(v)}">${nums?n:""}</i>`}return h}
+ for(let n=1;n<=new Date(y,m+1,0).getDate();n++){const d=new Date(y,m,n,12),k=key(d),v=total(k),max=C().goals[S.days[k]?.t||"frei"][2];h+=`<i class="${!v?"":v>=max?"l3":v>=dayMin()?"l2":"l1"}" title="${n}.${m+1}.: ${fmt(v)}">${nums?n:""}</i>`}return h}
 function chart(){const now=new Date();now.setHours(12,0,0,0);const tk=key(now),day=(d,o)=>d.toLocaleDateString(loc(),o);let items=[],title;
  const one=(d,label)=>({v:total(key(d)),k:key(d),label,future:key(d)>tk});
  if(period=="week"){const m=new Date(now);m.setDate(m.getDate()-(m.getDay()+6)%7+off*7);for(let i=0;i<7;i++){const d=new Date(m);d.setDate(m.getDate()+i);items.push(one(d,day(d,{weekday:"short"})))}const e=new Date(m);e.setDate(m.getDate()+6);title=day(m,{day:"numeric",month:"short"})+" – "+day(e,{day:"numeric",month:"short"})}
@@ -329,7 +330,8 @@ const keep=()=>{try{T?localStorage.setItem(TK,JSON.stringify(T)):localStorage.re
 const spent=()=>T?T.acc+(T.start?Math.max(0,Date.now()-T.start):0):0,liveMin=()=>Math.min(600,Math.floor(spent()/6e4));
 const clock=ms=>{const x=Math.floor(ms/1000),h=Math.floor(x/3600);return(h?h+":":"")+String(Math.floor(x/60)%60).padStart(2,"0")+":"+String(x%60).padStart(2,"0")};
 let TR=null;
-async function awake(){try{if((T&&!T.confirm||TR||GO)&&!document.hidden){if(!lock||lock.released)lock=await navigator.wakeLock?.request("screen")}else if(lock){const l=lock;lock=null;await l.release()}}catch(e){}}
+function pref(k){try{return localStorage.getItem(KEY+k)!="0"}catch(e){return true}}
+async function awake(){try{if((pref("-keepon")||T&&!T.confirm||TR||GO)&&!document.hidden){if(!lock||lock.released)lock=await navigator.wakeLock?.request("screen")}else if(lock){const l=lock;lock=null;await l.release()}}catch(e){}}
 function sinceText(){return[sinceBase(),projSince()].filter(x=>x).join("\n")}
 function sinceBase(){if(T)return"";let t=0,day="";for(const k in S.days){const d=S.days[k];if(!total(k))continue;if(k>day)day=k;const [y,mo,da]=k.split("-").map(Number);
   (d.at||[]).forEach((x,i)=>{if(x!=null&&d.m[i]>0)t=Math.max(t,new Date(y,mo-1,da,0,x+(d.from?.[i]>x?1440:0)).getTime())})}
@@ -407,7 +409,7 @@ function render(){
  $("sum").textContent=short(s);$("goal").textContent=fmt(goal);
  $("dtype").textContent=(d.t=="arbeit"?L("💼 Arbeitstag","💼 Workday"):L("🌿 Freier Tag","🌿 Day off"))+(d.o?"":" · Auto");$("dtype").disabled=!ready;
  const n=g.find(x=>x>s);
- $("next").textContent=s<40?L("Tagesminimum: noch "+(40-s)+" min.","Daily minimum: "+(40-s)+" min to go."):"";
+ $("next").textContent=s<dayMin()?L("Tagesminimum: noch "+(dayMin()-s)+" min.","Daily minimum: "+(dayMin()-s)+" min to go."):"";
  const [h,mi]=EN().split(":").map(Number),e=new Date();e.setHours(h,mi,0,0);
  const own=C().plan?.[cur()]?.m,left=free(cur(),nm),rest=own!=null?Math.min(left,Math.max(0,own-s)):left;
  for(const [id,v] of [["ds",ST()],["de",EN()]]){const i=$(id);if(document.activeElement!==i)i.value=v;i.disabled=!ready}$("dreset").disabled=!ready;
@@ -459,7 +461,7 @@ function sync(){chain=chain.then(async()=>{
  if(push){const w=await fetch(SB,{method:"POST",headers:{apikey:SBKEY,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:1,data:S})});if(!w.ok)throw w.status}
  synced=true;fresh=true;if(got.length)apply();status("Synchronisiert.","Synced.");if(got.length||old!=JSON.stringify(S))render();
 }).catch(e=>{synced=false;fresh=true;const c=typeof e=="number";status("Sync fehlgeschlagen"+(c?" (Fehler "+e+")":"")+". Dein Stand ist auf diesem Gerät gespeichert.","Sync failed"+(c?" (error "+e+")":"")+". Your data is saved on this device.")})}
-const SK=["-riv","-blk","-hrs","-train","-traincfg","-timer","-tm","-len","-theme","-lang","-showq","-showh","-showt","-todo","-tddel","-traincfgw","-cbk","-proj","-traincfgp","-lastp","-go","-tdfold","-pview","-amb","-snd","-sndt"].map(x=>KEY+x).concat("fokusfelder-dlive");
+const SK=["-riv","-blk","-hrs","-train","-traincfg","-timer","-tm","-len","-theme","-lang","-showq","-showh","-showt","-todo","-tddel","-traincfgw","-cbk","-proj","-traincfgp","-lastp","-go","-tdfold","-pview","-amb","-snd","-sndt","-keepon","-remind"].map(x=>KEY+x).concat("fokusfelder-dlive");
 let fresh=false,polled=0;
 // stamps local changes so the newest one wins across devices
 function diff(){S.x=S.x||{};let n=false;for(const k of SK){let v;try{v=localStorage.getItem(k)}catch(e){return false}const a=S.x[k];if(a?a.v===v:v==null)continue;S.x[k]={v,u:a?Date.now():1};n=true}
@@ -471,7 +473,7 @@ function apply(){const g=k=>S.x[KEY+k]?.v,j=k=>{try{return JSON.parse(g(k))}catc
  for(const [id,c] of [["showq","noq"],["showh","noh"],["showt","nob"]]){const on=g("-"+id)!="0";$(id).checked=on;document.querySelector("main").classList.toggle(c,!on)}
  theme(g("-theme")||"");if(g("-lang")&&g("-lang")!=lang){lang=g("-lang");translate()}
  sndOn=g("-snd")!="0";snd=+g("-sndt")||0;amb=g("-amb")||"";showSnd();showAmb();ambient();
- G={day:"",r:0,t:null,...j("-go")};pView=g("-pview")||"";
+ idleDraw();G={day:"",r:0,t:null,...j("-go")};pView=g("-pview")||"";
  trwLoad();pLoad();todoLoad();drawStart();showRiv();last=total(cur());awake();tick();trDraw();drawDay()}
 setInterval(()=>{if(col||!ready||document.hidden)return;if(diff()||Date.now()-polled>15000){polled=Date.now();sync()}},1000);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)fresh=false});
@@ -515,10 +517,10 @@ function party(){navigator.vibrate?.([80,60,80,60,200]);if(matchMedia("(prefers-
  for(let i=0;i<40;i++){const e=document.createElement("em");e.style.cssText=`left:${Math.random()*100}vw;background:${["#ffc247","#7d8bff","#ff6b8a"][i%3]};animation-delay:${Math.random()*.4}s`;document.body.append(e);setTimeout(()=>e.remove(),2200)}}
 $("week").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;sel=b.dataset.k==key(new Date())?null:b.dataset.k;cheer=null;last=total(cur());render();if(sel)scrollTo({top:0,behavior:"smooth"})};
 $("back").onclick=()=>{sel=null;cheer=null;last=total(cur());render()};
-function fill(){const c=C();document.querySelectorAll("[data-g]").forEach(i=>{const [t,n]=i.dataset.g.split("-");i.value=c.goals[t][n]});$("wgoal").value=c.week;for(const t in c.start)$("s-"+t).value=c.start[t];$("end").value=S.end}
-function settings(){const c={...C(),goals:{},week:+$("wgoal").value,start:{}};
+function fill(){const c=C();document.querySelectorAll("[data-g]").forEach(i=>{const [t,n]=i.dataset.g.split("-");i.value=c.goals[t][n]});$("wgoal").value=c.week;$("dmin").value=dayMin();$("rungcfg").value=rungs().join(", ");for(const t in c.start)$("s-"+t).value=c.start[t];$("end").value=S.end}
+function settings(){const c={...C(),goals:{},week:+$("wgoal").value,start:{},min:Math.round(+$("dmin").value),rungs:[...new Set(($("rungcfg").value.match(/\d+/g)||[]).map(Number))].sort((a,b)=>a-b)};
  for(const t of ["frei","arbeit"]){c.goals[t]=[0,1,2].map(n=>Math.round(+document.querySelector(`[data-g="${t}-${n}"]`).value)).sort((a,b)=>a-b);c.start[t]=$("s-"+t).value}
- if(!$("end").value||!c.start.frei||!c.start.arbeit||!(c.week>0)||![...c.goals.frei,...c.goals.arbeit].every(v=>v>0&&v<=1440))return fill();
+ if(!$("end").value||!c.start.frei||!c.start.arbeit||!(c.week>0)||!(c.min>0&&c.min<=1440)||!c.rungs.length||!c.rungs.every(v=>v>0&&v<=600)||![...c.goals.frei,...c.goals.arbeit].every(v=>v>0&&v<=1440))return fill();
  S.cfg=c;S.end=$("end").value;S.endU=Date.now();save("settings",{end:S.end,cfg:c});fill();render()}
 const shift=n=>{$("heatinfo").textContent="";hm=new Date(hm.getFullYear()+(yearly?n:0),hm.getMonth()+(yearly?0:n),1);heat()};
 $("heat").onclick=e=>{const c=e.target.closest("i[title]");if(c)$("heatinfo").textContent=c.title};
@@ -672,7 +674,7 @@ function gear(){const v=Object.keys(VIEWS).find(c=>document.querySelector("main"
 function openSet(s){scope=s;document.querySelectorAll("#panel>section").forEach(e=>e.hidden=s?!(e.dataset.s||"").split(" ").includes(s):!!e.dataset.s);const m=document.querySelector("main");if(m.classList.contains("cfgopen"))openView("cfgopen");openView("cfgopen");trDraw()}
 $("tg").onclick=()=>openSet($("tg").dataset.s);
 // just start: 2 -> 5 -> 10 -> 20 minutes
-const RUNGS=[2,5,10,15,20],stepMin=r=>{r=Math.min(r,RUNGS.length-1);return RUNGS[r]-(RUNGS[r-1]||0)},GK=KEY+"-go",TIPS=[["Lies 1 Seite","Read 1 page"],["Mach 1–5 Anki-Karten","Do 1–5 Anki cards"],["Öffne die Datei und schreib 1 Satz","Open the file and write 1 sentence"],["Lös nur den ersten Teil einer Aufgabe","Do just the first part of one exercise"],["Schreib auf, was der nächste Schritt ist","Write down the next step"]];
+const stepMin=r=>{const R=rungs();r=Math.min(r,R.length-1);return R[r]-(R[r-1]||0)},GK=KEY+"-go",TIPS=[["Lies 1 Seite","Read 1 page"],["Mach 1–5 Anki-Karten","Do 1–5 Anki cards"],["Öffne die Datei und schreib 1 Satz","Open the file and write 1 sentence"],["Lös nur den ersten Teil einer Aufgabe","Do just the first part of one exercise"],["Schreib auf, was der nächste Schritt ist","Write down the next step"]];
 let G={day:"",r:0,t:null},tip=0,cbPick=0;try{G={...G,...JSON.parse(localStorage.getItem(GK))}}catch(e){}GO=G.t;
 const goKeep=()=>{GO=G.t||PR.run;try{localStorage.setItem(GK,JSON.stringify(G))}catch(e){}};
 function chime(){unlock();if(!AC||!sndOn)return;[523,659,784,1047,1319].forEach((f,i)=>{const t=AC.currentTime+.05+i*.11,o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+(i==4?1.4:.6));o.connect(g).connect(AC.destination);o.start(t);o.stop(t+1.5)})}
@@ -680,11 +682,11 @@ function goLog(m){logSpan(G.t,G.t+m*6e4,m)}
 function proof(){const n=new Date(),nm=n.getHours()*60+n.getMinutes(),list=[];for(const k in S.days){const d=S.days[k];if(k>=key(n)||total(k)<20)continue;const st=d.m.map((v,i)=>d.from?.[i]??(d.at?.[i]==null?null:d.at[i]-v));if(st.includes(null))continue;const first=Math.min(...st);if(first>=nm)list.push([k,first,total(k)])}
  if(!list.length)return"";const [k,f,m]=list[cbPick%list.length],day=new Date(k+"T12:00").toLocaleDateString(loc(),{day:"numeric",month:"long",year:"numeric"});return L(`Am ${day} hast du erst um ${hhmm(f)} angefangen und trotzdem ${dur(m)} geschafft.`,`On ${day} you started at ${hhmm(f)} and still got ${dur(m)} done.`)}
 function drawStart(){if(!document.querySelector("main").classList.contains("startopen"))return;if(!G.t&&G.day!=cur()){G.r=0}
- const run=!!G.t,r=Math.min(G.r,RUNGS.length-1),busy=!run&&!!(T||TR||PR.run),left=run?Math.max(0,G.t+stepMin(r)*6e4-Date.now()):stepMin(r)*6e4;
+ const run=!!G.t,r=Math.min(G.r,rungs().length-1),busy=!run&&!!(T||TR||PR.run),left=run?Math.max(0,G.t+stepMin(r)*6e4-Date.now()):stepMin(r)*6e4;
  $("gocount").textContent=$("streak").textContent.split(" · ")[0]+" · "+L("Gestartete Tage: ","Days started: ")+Object.keys(S.days).filter(k=>total(k)).length;
  $("gotip").textContent=L(...TIPS[tip%TIPS.length]);$("gotipb").textContent=L("Anderer Vorschlag","Another idea");$("goclock").textContent=clock(left+999);
- $("rungs").innerHTML=RUNGS.slice(0,r+1).map((m,i)=>`<span class="${i<G.r?"ok":i==r?"on":""}">${m} min</span>`).join("");
- $("gobtn").hidden=run;$("gobtn").disabled=!ready||busy;$("gobtn").textContent=busy?L("Ein anderer Timer läuft","Another timer is running"):G.r>=RUNGS.length?L("Noch 5 Minuten","5 more minutes"):G.r?L(`Noch ${stepMin(r)} Minuten → ${RUNGS[r]}`,`${stepMin(r)} more minutes → ${RUNGS[r]}`):L("Nur 2 Minuten","Just 2 minutes");
+ $("rungs").innerHTML=rungs().slice(0,r+1).map((m,i)=>`<span class="${i<G.r?"ok":i==r?"on":""}">${m} min</span>`).join("");
+ $("gobtn").hidden=run;$("gobtn").disabled=!ready||busy;$("gobtn").textContent=busy?L("Ein anderer Timer läuft","Another timer is running"):G.r>=rungs().length?L(`Noch ${stepMin(r)} Minuten`,`${stepMin(r)} more minutes`):G.r?L(`Noch ${stepMin(r)} Minuten → ${rungs()[r]}`,`${stepMin(r)} more minutes → ${rungs()[r]}`):L(`Nur ${stepMin(0)} Minuten`,`Just ${stepMin(0)} minutes`);
  $("gostop").hidden=!run;$("gostop").textContent=L("Aufhören","Stop");
  let on=true;try{on=localStorage.getItem(KEY+"-cbk")!="0"}catch(e){}$("cbk").checked=on;$("proof").textContent=on?proof():""}
 $("startbtn").onclick=()=>{openView("startopen");cbPick=Math.floor(Math.random()*1e4);drawStart()};
@@ -740,6 +742,13 @@ $("pexp").onclick=()=>{const q=t=>'"'+String(t).replace(/^[=+@-]/,"'$&").replace
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.join("\n")],{type:"text/csv"}));a.download="projekte-"+key(new Date())+".csv";a.click()};
 setInterval(()=>{const c=$("pclock");if(c&&PR.run)c.textContent=clock(Date.now()-PR.run.t)},500);
 pLoad();
+// screen stays on; reminder while nothing is running
+let idleFrom=Date.now();
+function idleDraw(){$("keepon").checked=pref("-keepon");$("remind").checked=pref("-remind")}
+for(const id of["keepon","remind"])$(id).onchange=()=>{try{localStorage.setItem(KEY+"-"+id,$(id).checked?"1":"0")}catch(e){}idleFrom=Date.now();awake()};
+addEventListener("pointerdown",()=>{unlock();awake()});
+setInterval(()=>{if(!pref("-remind")||document.hidden||T||TR||G.t||PR?.run){idleFrom=Date.now();return}if(Date.now()-idleFrom>=3e5){idleFrom=Date.now();ring();navigator.vibrate?.([400,200,400])}},1000);
+idleDraw();awake();
 $("chorebtn").onclick=()=>{openView("choreopen");todoDraw();trDraw()};
 let TD={l:[],d:[]},tdOn=false,drag=null;
 function todoLoad(){try{TD={l:[],d:[],...JSON.parse(localStorage.getItem(KEY+"-todo"))}}catch(e){}todoDraw()}

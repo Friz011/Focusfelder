@@ -459,7 +459,7 @@ function sync(){chain=chain.then(async()=>{
  if(push){const w=await fetch(SB,{method:"POST",headers:{apikey:SBKEY,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:1,data:S})});if(!w.ok)throw w.status}
  synced=true;fresh=true;if(got.length)apply();status("Synchronisiert.","Synced.");if(got.length||old!=JSON.stringify(S))render();
 }).catch(e=>{synced=false;fresh=true;const c=typeof e=="number";status("Sync fehlgeschlagen"+(c?" (Fehler "+e+")":"")+". Dein Stand ist auf diesem Gerät gespeichert.","Sync failed"+(c?" (error "+e+")":"")+". Your data is saved on this device.")})}
-const SK=["-riv","-blk","-hrs","-train","-traincfg","-timer","-tm","-len","-theme","-lang","-showq","-showh","-showt","-todo","-tddel","-traincfgw","-cbk","-proj","-traincfgp","-lastp"].map(x=>KEY+x).concat("fokusfelder-dlive");
+const SK=["-riv","-blk","-hrs","-train","-traincfg","-timer","-tm","-len","-theme","-lang","-showq","-showh","-showt","-todo","-tddel","-traincfgw","-cbk","-proj","-traincfgp","-lastp","-go","-tdfold","-pview","-amb","-snd","-sndt"].map(x=>KEY+x).concat("fokusfelder-dlive");
 let fresh=false,polled=0;
 // stamps local changes so the newest one wins across devices
 function diff(){S.x=S.x||{};let n=false;for(const k of SK){let v;try{v=localStorage.getItem(k)}catch(e){return false}const a=S.x[k];if(a?a.v===v:v==null)continue;S.x[k]={v,u:a?Date.now():1};n=true}
@@ -470,7 +470,9 @@ function apply(){const g=k=>S.x[KEY+k]?.v,j=k=>{try{return JSON.parse(g(k))}catc
  $("hrs").checked=hrs;$("bkx").checked=BK.x;for(const [id,f] of [["bkm","m"],["bkp","p"],["bkr","r"]])$(id).value=BK[f]||"";
  for(const [id,c] of [["showq","noq"],["showh","noh"],["showt","nob"]]){const on=g("-"+id)!="0";$(id).checked=on;document.querySelector("main").classList.toggle(c,!on)}
  theme(g("-theme")||"");if(g("-lang")&&g("-lang")!=lang){lang=g("-lang");translate()}
- trwLoad();pLoad();todoLoad();showRiv();last=total(cur());awake();tick();trDraw();drawDay()}
+ sndOn=g("-snd")!="0";snd=+g("-sndt")||0;amb=g("-amb")||"";showSnd();showAmb();ambient();
+ G={day:"",r:0,t:null,...j("-go")};pView=g("-pview")||"";
+ trwLoad();pLoad();todoLoad();drawStart();showRiv();last=total(cur());awake();tick();trDraw();drawDay()}
 setInterval(()=>{if(col||!ready||document.hidden)return;if(diff()||Date.now()-polled>15000){polled=Date.now();sync()}},1000);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)fresh=false});
 function save(id,data){
@@ -670,7 +672,7 @@ function gear(){const v=Object.keys(VIEWS).find(c=>document.querySelector("main"
 function openSet(s){scope=s;document.querySelectorAll("#panel>section").forEach(e=>e.hidden=s?!(e.dataset.s||"").split(" ").includes(s):!!e.dataset.s);const m=document.querySelector("main");if(m.classList.contains("cfgopen"))openView("cfgopen");openView("cfgopen");trDraw()}
 $("tg").onclick=()=>openSet($("tg").dataset.s);
 // just start: 2 -> 5 -> 10 -> 20 minutes
-const RUNGS=[2,5,10,20],GK=KEY+"-go",TIPS=[["Lies 1 Seite","Read 1 page"],["Mach 1–5 Anki-Karten","Do 1–5 Anki cards"],["Öffne die Datei und schreib 1 Satz","Open the file and write 1 sentence"],["Lös nur den ersten Teil einer Aufgabe","Do just the first part of one exercise"],["Schreib auf, was der nächste Schritt ist","Write down the next step"]];
+const RUNGS=[2,5,10,15,20],stepMin=r=>{r=Math.min(r,RUNGS.length-1);return RUNGS[r]-(RUNGS[r-1]||0)},GK=KEY+"-go",TIPS=[["Lies 1 Seite","Read 1 page"],["Mach 1–5 Anki-Karten","Do 1–5 Anki cards"],["Öffne die Datei und schreib 1 Satz","Open the file and write 1 sentence"],["Lös nur den ersten Teil einer Aufgabe","Do just the first part of one exercise"],["Schreib auf, was der nächste Schritt ist","Write down the next step"]];
 let G={day:"",r:0,t:null},tip=0,cbPick=0;try{G={...G,...JSON.parse(localStorage.getItem(GK))}}catch(e){}GO=G.t;
 const goKeep=()=>{GO=G.t||PR.run;try{localStorage.setItem(GK,JSON.stringify(G))}catch(e){}};
 function chime(){unlock();if(!AC||!sndOn)return;[523,659,784,1047,1319].forEach((f,i)=>{const t=AC.currentTime+.05+i*.11,o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+(i==4?1.4:.6));o.connect(g).connect(AC.destination);o.start(t);o.stop(t+1.5)})}
@@ -678,23 +680,23 @@ function goLog(m){logSpan(G.t,G.t+m*6e4,m)}
 function proof(){const n=new Date(),nm=n.getHours()*60+n.getMinutes(),list=[];for(const k in S.days){const d=S.days[k];if(k>=key(n)||total(k)<20)continue;const st=d.m.map((v,i)=>d.from?.[i]??(d.at?.[i]==null?null:d.at[i]-v));if(st.includes(null))continue;const first=Math.min(...st);if(first>=nm)list.push([k,first,total(k)])}
  if(!list.length)return"";const [k,f,m]=list[cbPick%list.length],day=new Date(k+"T12:00").toLocaleDateString(loc(),{day:"numeric",month:"long",year:"numeric"});return L(`Am ${day} hast du erst um ${hhmm(f)} angefangen und trotzdem ${dur(m)} geschafft.`,`On ${day} you started at ${hhmm(f)} and still got ${dur(m)} done.`)}
 function drawStart(){if(!document.querySelector("main").classList.contains("startopen"))return;if(!G.t&&G.day!=cur()){G.r=0}
- const run=!!G.t,r=Math.min(G.r,RUNGS.length-1),busy=!run&&!!(T||TR||PR.run),left=run?Math.max(0,G.t+RUNGS[r]*6e4-Date.now()):RUNGS[r]*6e4;
+ const run=!!G.t,r=Math.min(G.r,RUNGS.length-1),busy=!run&&!!(T||TR||PR.run),left=run?Math.max(0,G.t+stepMin(r)*6e4-Date.now()):stepMin(r)*6e4;
  $("gocount").textContent=$("streak").textContent.split(" · ")[0]+" · "+L("Gestartete Tage: ","Days started: ")+Object.keys(S.days).filter(k=>total(k)).length;
  $("gotip").textContent=L(...TIPS[tip%TIPS.length]);$("gotipb").textContent=L("Anderer Vorschlag","Another idea");$("goclock").textContent=clock(left+999);
- $("rungs").innerHTML=RUNGS.map((m,i)=>`<span class="${i<G.r?"ok":i==r?"on":""}">${m} min</span>`).join("");
- $("gobtn").hidden=run;$("gobtn").disabled=!ready||busy;$("gobtn").textContent=busy?L("Ein anderer Timer läuft","Another timer is running"):G.r?L(`Noch ${RUNGS[r]} Minuten`,`${RUNGS[r]} more minutes`):L("Nur 2 Minuten","Just 2 minutes");
+ $("rungs").innerHTML=RUNGS.slice(0,r+1).map((m,i)=>`<span class="${i<G.r?"ok":i==r?"on":""}">${m} min</span>`).join("");
+ $("gobtn").hidden=run;$("gobtn").disabled=!ready||busy;$("gobtn").textContent=busy?L("Ein anderer Timer läuft","Another timer is running"):G.r>=RUNGS.length?L("Noch 5 Minuten","5 more minutes"):G.r?L(`Noch ${stepMin(r)} Minuten → ${RUNGS[r]}`,`${stepMin(r)} more minutes → ${RUNGS[r]}`):L("Nur 2 Minuten","Just 2 minutes");
  $("gostop").hidden=!run;$("gostop").textContent=L("Aufhören","Stop");
  let on=true;try{on=localStorage.getItem(KEY+"-cbk")!="0"}catch(e){}$("cbk").checked=on;$("proof").textContent=on?proof():""}
 $("startbtn").onclick=()=>{openView("startopen");cbPick=Math.floor(Math.random()*1e4);drawStart()};
 $("gotipb").onclick=()=>{tip++;drawStart()};
 $("gobtn").onclick=()=>{if(!ready||T||TR||G.t||PR.run)return;unlock();if(G.day!=cur())G.r=0;G.day=cur();G.t=Date.now();goKeep();awake();drawStart()};
-$("gostop").onclick=()=>{if(!G.t||!ready)return;const m=Math.min(RUNGS[Math.min(G.r,3)],Math.floor((Date.now()-G.t)/6e4));if(m>0)goLog(m);G.t=null;goKeep();awake();drawStart()};
+$("gostop").onclick=()=>{if(!G.t||!ready)return;const m=Math.min(stepMin(G.r),Math.floor((Date.now()-G.t)/6e4));if(m>0)goLog(m);G.t=null;goKeep();awake();drawStart()};
 $("cbk").onchange=()=>{try{localStorage.setItem(KEY+"-cbk",$("cbk").checked?"1":"0")}catch(e){}};
-setInterval(()=>{if(G.t&&ready&&(col||fresh)){const m=RUNGS[Math.min(G.r,3)];if(Date.now()-G.t>=m*6e4){goLog(m);G.t=null;G.r++;goKeep();chime();navigator.vibrate?.([200,100,200]);awake()}}drawStart()},500);
+setInterval(()=>{if(G.t&&ready&&(col||fresh)){const m=stepMin(G.r);if(Date.now()-G.t>=m*6e4){goLog(m);G.t=null;G.r++;goKeep();chime();navigator.vibrate?.([200,100,200]);awake()}}drawStart()},500);
 gear();
 // projects: tracked apart from focus time
 $("trainpanel").after($("projpanel"));$("trainpanel").prepend(Object.assign(document.createElement("h2"),{id:"pname"}));$("chore").after(Object.assign(document.createElement("div"),{id:"pstep"}));
-var pView="",pDrag=null;
+var pView="",pDrag=null;try{pView=localStorage.getItem(KEY+"-pview")||""}catch(e){}
 function pLoad(){let x={};try{x=JSON.parse(localStorage.getItem(KEY+"-proj"))||{}}catch(e){}PR={l:[],run:null,sel:null,...x};if(PR.run?.train)PR.run=null;for(const y of PR.l){y.steps??=y.next?[y.next]:[];y.done??=[];delete y.next}GO=G.t||PR.run;pDraw()}
 function pKeep(){try{localStorage.setItem(KEY+"-proj",JSON.stringify(PR))}catch(e){}GO=G.t||PR.run;awake();pDraw()}
 function pAdd(x,from,ms){const m=Math.floor(ms/6e4),to=from+m*6e4,mid=new Date(to).setHours(0,0,0,0);if(m<1)return;const put=(a,b,v)=>{if(v>0)x.log.push([key(new Date(a)),v,b])};
@@ -711,13 +713,14 @@ function pDraw(){if(pDrag)return;const esc=t=>String(t).replace(/[&<>"]/g,c=>"&#
  $("plist").innerHTML=live.map(x=>{const run=PR.run?.id==x.id,busy=!!(T||TR||G.t||PR.run);return`<div class="pc" data-id="${x.id}"><button class="q pg" aria-label="${L("Ziehen zum Sortieren","Drag to reorder")}">≡</button><b>${esc(x.n)}</b>${top==x?`<small>${L("✓ Gewählt","✓ Chosen")}</small>`:TR?.h==2?"":btn("sel",L("Wählen","Choose"))}${on==x?"":btn("del","🗑",L("Projekt löschen","Delete project"))}${stats(x)}<button class="q pw" data-a="open" aria-expanded="${!!x.open}">${L("Schritte","Steps")} (${x.steps.length}) ${x.open?"▾":"▸"}</button>${x.open?`<div class="steps">${x.steps.map((t,i)=>`<div class="ps" data-i="${i}"><button class="q pg" aria-label="${L("Ziehen zum Sortieren","Drag to reorder")}">≡</button><span>${esc(t)}</span>${btn("ok","✓",L("Erledigt","Done"),i)}${btn("rm","✕",L("Schritt löschen","Delete step"),i)}</div>`).join("")}</div><input placeholder="${L("Schritt hinzufügen (Enter)","Add a step (Enter)")}">`:""}${run?`<p id="pclock">${clock(Date.now()-PR.run.t)}</p>`+btn("stop",L("Stopp","Stop")):busy?"":btn("timer",L("Timer starten","Start timer"))}${on==x||run?"":btn("arch",L("Archivieren","Archive"))}</div>`}).join("");
  const old=PR.l.filter(x=>x.arch);$("parch").textContent="📦 "+L("Archiv","Archive")+` (${old.length})`;
  $("alist").innerHTML=pView=="arch"?(old.length?"":`<p>${L("Noch nichts archiviert.","Nothing archived yet.")}</p>`)+old.map(x=>`<div class="pc" data-id="${x.id}"><b>${esc(x.n)}</b>${stats(x)}<p>${L("Tage gearbeitet","Days worked")}: ${new Set(x.log.map(e=>e[0])).size} · ${L("Erledigte Schritte","Steps done")}: ${x.done.length}</p>${btn("back",L("Zurückholen","Restore"))}${btn("del","🗑",L("Projekt löschen","Delete project"))}</div>`).join(""):""}
+function pSee(){try{localStorage.setItem(KEY+"-pview",pView)}catch(e){}pDraw()}
 function pDone(x,i){x.done.push(...x.steps.splice(i,1));pKeep()}
 $("projbtn").onclick=()=>{openView("projopen");pDraw();trDraw()};
 $("padd").onclick=()=>{const n=$("pnew").value.trim();if(!n||!ready)return;const id=Date.now();PR.l.push({id,n,open:true,steps:[],done:[],log:[]});if(!pSel())PR.sel=id;$("pnew").value="";pKeep();trDraw()};
 $("pnew").onkeydown=e=>{if(e.key=="Enter")$("padd").click()};
 $("plist").onkeydown=e=>{const t=e.target.value?.trim();if(e.key!="Enter"||!t||!ready)return;const id=e.target.closest(".pc").dataset.id;PR.l.find(y=>y.id==id).steps.push(t);pKeep();document.querySelector(`#plist [data-id="${id}"] input`).focus()};
 $("pstep").onclick=e=>{const x=PR.l.find(y=>y.id==TR?.p);if(x&&ready&&e.target.closest("button"))pDone(x,0)};
-$("parch").onclick=()=>{pView=pView=="arch"?"":"arch";pDraw()};$("pshow").onclick=()=>{pView=pView=="list"?"":"list";pDraw()};
+$("parch").onclick=()=>{pView=pView=="arch"?"":"arch";pSee()};$("pshow").onclick=()=>{pView=pView=="list"?"":"list";pSee()};
 $("plist").addEventListener("pointerdown",e=>{const g=e.target.closest(".pg");if(!g||!ready||pDrag)return;e.preventDefault();pDrag=g.parentNode;pDrag.classList.add("drag")});
 addEventListener("pointermove",e=>{if(!pDrag)return;const box=pDrag.parentNode;let a;while((a=pDrag.previousElementSibling)&&e.clientY<mid(a))box.insertBefore(a,pDrag.nextSibling);while((a=pDrag.nextElementSibling)&&e.clientY>mid(a))box.insertBefore(a,pDrag)});
 function pDrop(){if(!pDrag)return;const el=pDrag,els=[...el.parentNode.children];pDrag=null;

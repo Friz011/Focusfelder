@@ -708,7 +708,10 @@ function trDraw(){mixSync();mixView();const M=document.querySelector("main").cla
  nx=n=>{if(!isM)return"";const x=list.slice(n).find(x=>x.k=="f");return x?" → "+[L("Fokus","Focus"),"Work",L("Projekt","Project")][x.h]:""},
  note=(de,en,v,to="")=>v?`<div style="text-align:center;color:var(--mute);font-variant-numeric:tabular-nums">${hm(v)}${to}</div>`:"",
  times=n=>(mark(n-1)||isM&&list[n-1]?.k=="f"&&list[n].k=="f"&&list[n-1].h!=list[n].h?note("Nächste Einheit beginnt","Next session begins",n<i?TR.bt?.[n]:n==i&&TR?.start||at(n),nx(list[n-1]?.k=="s"?n-1:n)):"")+(!isM&&mark(n)?note("Letzte Einheit endet","Last session ends",n-1<i?TR?.et?.[n-1]:at(n),nx(n)):"");
- const rows=list.map((x,n)=>{const done=n<i,cur=n==i;return times(n)+`<div class="st k-${x.k}${x.k=="f"?"":" br"}${done?" done":cur?" cur":""}" style="--p:${done?100:cur?Math.min(100,t/(x.b-x.a)*100):0}%"><span>${done?"✓ ":""}${!isM?name[x.k]:x.k=="f"?[L("Fokus","Focus"),"Work",L("Projekt","Project")][x.h]:L("Pause","Break")}</span><span style="font-variant-numeric:tabular-nums">${cur&&TR.start&&own.cd!==false?clock(Math.max(0,x.b-x.a-t)+999):x.m+" min"}</span></div>`});const cut=Math.max(i,0)+1;$("track").innerHTML=rows.slice(0,cut).join("");$("track2").innerHTML=rows.slice(cut).join("");
+ // tapped sessions and breaks show their start and end
+ const span=(x,n)=>{if(!stOpen.has(stKey(n)))return"";const dur=x.b-x.a,a=n<i?TR.bt?.[n]:n==i&&TR.start||at(n),b=n<i?TR.et?.[n]:n==i&&TR.start?TR.start+dur:at(n)+dur;
+  return`<div style="flex-basis:100%;font-variant-numeric:tabular-nums">${a?hm(a):"?"} – ${b?hm(b):"?"}</div>`};
+ const rows=list.map((x,n)=>{const done=n<i,cur=n==i;return times(n)+`<div data-n="${n}" style="flex-wrap:wrap;cursor:pointer;--p:${n<i?100:n==i?Math.min(100,t/(x.b-x.a)*100):0}%" class="st k-${x.k}${x.k=="f"?"":" br"}${done?" done":cur?" cur":""}"><span>${done?"✓ ":""}${!isM?name[x.k]:x.k=="f"?[L("Fokus","Focus"),"Work",L("Projekt","Project")][x.h]:L("Pause","Break")}</span><span style="font-variant-numeric:tabular-nums">${cur&&TR.start&&own.cd!==false?clock(Math.max(0,x.b-x.a-t)+999):x.m+" min"}</span>${span(x,n)}</div>`});const cut=Math.max(i,0)+1;$("track").innerHTML=rows.slice(0,cut).join("");$("track2").innerHTML=rows.slice(cut).join("");
  $("trskip").hidden=!TR;$("trskip").disabled=!ready;if(TR)$("trskip").textContent=list[i].k=="f"?L("⏭ Einheit überspringen","⏭ Skip session"):L("⏭ Pause überspringen","⏭ Skip break");
  const f=wait&&list[i].k=="f";
  $("trlog").hidden=!wait;$("trlog").textContent=f?(house?L("▶ Work starten","▶ Start work"):L("▶ Fokus starten","▶ Start focus")):L("▶ Pause starten","▶ Start break");
@@ -717,6 +720,11 @@ function trDraw(){mixSync();mixView();const M=document.querySelector("main").cla
  if(!holdT)$("trgo").textContent=TR?L("Notstopp (3 s halten)","Emergency stop (hold 3 s)"):mode?L("Zug starten","Start train"):L("🚆 Zug starten","🚆 Start train");
  $("trgo").disabled=other||!TR&&(!!T||mode==2&&!pSel());if(mode==2&&!other&&!mix){if(!TR)$("trhint").textContent=T?"":pSel()?L("Zählt nur ins Projekt.","Counts only toward the project."):L("Wähle unten ein Projekt.","Choose a project below.")}if(house&&!other&&(!TR||!$("trhint").textContent))$("trhint").textContent=L("Zählt separat, nicht zur Fokuszeit.","Counted separately, not as focus time.");if(other)$("trhint").textContent=L("Der Zug im anderen Tab läuft schon.","The train on the other tab is running.");if(!TR&&T)$("trhint").textContent=L("Der andere Timer läuft schon.","The other timer is already running.");
  document.querySelectorAll("[data-tr]").forEach(e=>{e.disabled=!!TR;if(document.activeElement!==e)e.value=(TR&&!TR.c.list?TR.c:own)[e.dataset.tr]});TR=real;mixUI(other,list)}
+// listeners sit on the containers because the rows are redrawn every second
+var stOpen=new Set(),stDown=null;
+function stKey(n){return(isMix()?"m":trMode())+":"+n}
+for(const id of ["track","track2"]){$(id).onpointerdown=e=>{const r=e.target.closest(".st");stDown=r?[r.dataset.n,e.clientX,e.clientY]:null};
+ $(id).onpointerup=e=>{if(!stDown)return;const [n,x,y]=stDown;stDown=null;if(Math.hypot(e.clientX-x,e.clientY-y)>10)return;const k=stKey(+n);stOpen.has(k)?stOpen.delete(k):stOpen.add(k);trDraw()}}
 $("trskip").onclick=()=>{if(!TR||!ready)return;const list=stops(TR.c),x=list[TR.i];
  if(x.k=="f"){const done=TR.start?Math.min(x.m,Math.floor((Date.now()-TR.start)/6e4)):0;trSave();TR.cut=(TR.cut||0)+x.m-done;if(TR.c.list)(TR.cuts??={})[x.h]=(TR.cuts[x.h]||0)+x.m-done;
   // a skipped session also moves the planned arrival, so it never counts as being early

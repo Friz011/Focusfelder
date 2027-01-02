@@ -107,7 +107,7 @@ main>.seg:first-child button:not(#dtype){touch-action:none;user-select:none;-web
 .lane{margin:10px 0}.lane small{display:flex;justify-content:space-between;color:var(--mute)}.lane small b{color:var(--ink)}.lane.beat{opacity:.55}
 .way{position:relative;height:34px;margin:2px 0;padding:0;border-radius:8px;background:var(--card);border-right:8px dashed var(--ink)}.way i{position:absolute;top:2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
 .way i{margin:0;font-style:normal}.lane.me .way{outline:2px solid var(--gold)}
-main>.seg:first-child{flex-wrap:wrap}main>.seg:first-child #dtype{flex-basis:100%}main>.seg:first-child button:not(#dtype){flex:1 1 0!important;min-width:0!important;padding:0!important}
+main>.seg:first-child{flex-wrap:wrap}main>.seg:first-child #dtype{flex-basis:100%}main>.seg:first-child button:not(#dtype){flex:1 1 calc(20% - 5px)!important;min-width:0!important;min-height:44px;padding:0!important}
 .rank{text-align:center;font-weight:700;margin:6px 0}.rank b{font-size:2.6rem}
 #runpanel .lane{display:flex;align-items:center;gap:6px;margin:0;opacity:1}#runpanel .pos{width:1.8em;text-align:right;color:var(--ink)}
 #runpanel .way{flex:1;height:44px;margin:2px 0;border-radius:0;background:#c2603f;border:0;border-bottom:2px solid #fff;border-right:8px dashed #111;outline:0}
@@ -126,7 +126,7 @@ main>.seg:first-child{flex-wrap:wrap}main>.seg:first-child #dtype{flex-basis:100
 :root[data-c="schwarz"] #runpanel .way{background:var(--lane)}
 :root[data-c="schwarz"] #runpanel .way small{color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
 :root[data-c="schwarz"] .c.lock::after{filter:none;opacity:.9}
-#chore,#todo{display:none}main.choreopen>#trainpanel{display:block}main.choreopen>:not(#trainpanel):not(:first-child){display:none!important}main.choreopen #todo{display:block}main.choreopen #chore:not(:empty){display:flex}
+#chore,#todo{display:none}main.trainopen.goals #todo{display:block}main.trainopen.goals #chore:not(:empty){display:flex}main.trainopen.goals #blshow{display:block!important}main.trainopen.goals.blsub #backlog{display:block}main.trainopen.goals.blsub #trainpanel>:not(#backlog){display:none!important}main.choreopen>#trainpanel{display:block}main.choreopen>:not(#trainpanel):not(:first-child){display:none!important}main.choreopen #todo{display:block}main.choreopen #chore:not(:empty){display:flex}
 #chore,.td{align-items:center;gap:8px}#chore{margin:8px 0;padding:12px;border:2px solid var(--fill);border-radius:12px;font-weight:700}.td{display:flex;margin:6px 0}#chore span,.td span{flex:1;overflow-wrap:anywhere}#chore button,.td button{flex:none;min-width:44px;min-height:44px}.grip{touch-action:none;cursor:grab;user-select:none}.td.drag{opacity:.6;outline:2px solid var(--fill);border-radius:12px}.tdhead{display:flex;justify-content:space-between;gap:8px;margin-top:12px}.tdhead button{min-height:44px;min-width:44px}.td.ok span{text-decoration:line-through;color:var(--mute)}
 #startpanel{display:none;text-align:center}main.startopen>#startpanel{display:block}main.startopen>:not(#startpanel):not(:first-child){display:none!important}
 main>#subrow#subrow#subrow#subrow#subrow{display:flex!important;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin:8px 0}#subrow button{min-height:40px;padding:0 6px;font-size:.78rem;white-space:nowrap}
@@ -144,7 +144,7 @@ main>#subrow#subrow#subrow#subrow#subrow{display:flex!important;flex-wrap:wrap;j
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
 </head><body><main>
-<div class="seg"><button id="dtype"></button><button id="startbtn" style="flex:none;padding:0 10px" aria-label="Einfach anfangen" data-ena="Just start" aria-expanded="false">🌱</button><button id="daybtn" style="flex:none;padding:0 14px" aria-label="Heute" data-ena="Today" aria-expanded="false">🕒</button><button id="trainbtn" style="flex:none;padding:0 10px" aria-label="Pomodoro" aria-expanded="false">🚆</button><button id="chorebtn" style="flex:none;padding:0 10px" aria-label="To-do" aria-expanded="false">✅</button><button id="projbtn" aria-label="Projekte" data-ena="Projects" aria-expanded="false">🚀</button><button id="runbtn" style="flex:none;padding:0 10px" aria-label="Rennen" data-ena="Race" aria-expanded="false">🏃</button><button id="vizbtn" style="flex:none;padding:0 14px" aria-label="Felder" data-ena="Blocks" aria-expanded="false">🧱</button><button id="logbtn" style="flex:none;padding:0 14px" aria-label="Daten" data-ena="Stats" aria-expanded="false">📊</button><button id="gear" style="flex:none;padding:0 14px" aria-label="Einstellungen" data-ena="Settings" aria-expanded="false">⚙️</button></div>
+<div class="seg"><button id="dtype"></button><button id="startbtn" style="flex:none;padding:0 10px" aria-label="Einfach anfangen" data-ena="Just start" aria-expanded="false">🌱</button><button id="daybtn" style="flex:none;padding:0 14px" aria-label="Heute" data-ena="Today" aria-expanded="false">🕒</button><button id="trainbtn" style="flex:none;padding:0 10px" aria-label="Pomodoro" aria-expanded="false">🚆</button><button id="chorebtn" style="flex:none;padding:0 10px" aria-label="To-do" aria-expanded="false">✅</button><button id="projbtn" aria-label="Projekte" data-ena="Projects" aria-expanded="false">🚀</button><button id="mixbtn" style="flex:none;padding:0 10px" aria-label="Mix" aria-expanded="false">🔀</button><button id="runbtn" style="flex:none;padding:0 10px" aria-label="Rennen" data-ena="Race" aria-expanded="false">🏃</button><button id="vizbtn" style="flex:none;padding:0 14px" aria-label="Felder" data-ena="Blocks" aria-expanded="false">🧱</button><button id="logbtn" style="flex:none;padding:0 14px" aria-label="Daten" data-ena="Stats" aria-expanded="false">📊</button><button id="gear" style="flex:none;padding:0 14px" aria-label="Einstellungen" data-ena="Settings" aria-expanded="false">⚙️</button></div>
 <div id="subrow"><button id="blshow" class="sub" aria-expanded="false"></button><button id="pshow" class="sub"></button><button id="parch" class="sub"></button><button id="tg" hidden></button></div>
 
 <div id="startpanel"><p id="gocount"></p><p id="gotip"></p><button id="gotipb"></button><p id="goclock"></p><div id="rungs"></div><button id="gobtn" class="trbig"></button><button id="gostop" class="trbig"></button><p id="proof"></p></div>
@@ -171,7 +171,7 @@ main>#subrow#subrow#subrow#subrow#subrow{display:flex!important;flex-wrap:wrap;j
 <p id="status"></p>
 <p id="buf"></p>
 <div id="daypanel"><h2 data-en="Today">Heute</h2><div id="dslot"></div><div class="seg"><button data-dl="0" data-en="Static">Statisch</button><button data-dl="1">Live</button></div><div class="dh"><b id="dme"></b><b id="dfoe"></b><span id="dneed"></span></div><div id="dtl"></div><p id="dnote"></p></div>
-<div id="trainpanel"><button id="trlog" class="trbig"></button><button id="trskip" class="trbig" hidden>⏭ <span data-en="Skip break">Pause überspringen</span></button><p id="trhint"></p><p id="trarr"></p><p id="trdelay"></p><div id="track"></div><div id="chore"></div><div id="track2"></div><button id="trgo" class="trbig"></button><div id="todo"><div class="line"><input id="tdnew" maxlength="80"><button id="tdadd">+</button></div><div id="tdlist"></div></div><div id="backlog"><div class="line"><input id="blnew" maxlength="80"><button id="bladd">+</button></div><div id="bllist"></div></div></div>
+<div id="trainpanel"><button id="trlog" class="trbig"></button><button id="trskip" class="trbig" hidden>⏭ <span data-en="Skip break">Pause überspringen</span></button><p id="trhint"></p><p id="trarr"></p><p id="trdelay"></p><p id="wsum" style="text-align:center;margin:0 0 10px" hidden></p><select id="mxp" style="width:100%;min-height:44px" hidden></select><div id="mxbox" hidden><div id="mxlist"></div><div class="seg" id="mxadd"><button data-h="1">+ Work</button><button data-h="0">+ <span data-en="Focus">Fokus</span></button><button data-h="2">+ <span data-en="Project">Projekt</span></button><button data-h="-1">+ <span data-en="Break">Pause</span></button></div></div><div id="track"></div><div id="chore"></div><div id="track2"></div><button id="trgo" class="trbig"></button><div id="todo"><div class="line"><input id="tdnew" maxlength="80"><button id="tdadd">+</button></div><div id="tdlist"></div></div><div id="backlog"><div class="line"><input id="blnew" maxlength="80"><button id="bladd">+</button></div><div id="bllist"></div></div></div>
 <div id="runpanel"></div>
 <div id="logpanel"><section><h2 data-en="History">Verlauf</h2><div class="seg"><button data-p="week" data-en="Week">Woche</button><button data-p="month" data-en="Month">Monat</button><button data-p="year" data-en="Year">Jahr</button></div><div class="seg nav"><button id="cprev">‹</button><b id="ctitle"></b><button id="cnext">›</button></div><div id="week"></div><p id="ctotal"></p><p id="best"></p></section>
 <section><p id="wtxt"></p><div class="track"><div id="wbar"></div></div></section>
@@ -204,18 +204,19 @@ main>#subrow#subrow#subrow#subrow#subrow{display:flex!important;flex-wrap:wrap;j
 <label><span data-en="Longer break (min)">Längere Pause (min)</span><input data-tr="x" type="number" min="1" max="180" style="width:5em"></label>
 <label><span data-en="Longer break after every">Längere Pause nach je</span><input data-tr="xe" type="number" min="1" max="16" style="width:5em"></label>
 <label><span data-en="Show focus time next to arrival">Fokuszeit neben Ankunft zeigen</span><input id="trsum" type="checkbox"></label>
+<label><span data-en="Focus train: show goals">Fokus-Zug: Ziele zeigen</span><input id="sgoals" type="checkbox"></label><label><span data-en="Goals: delete as soon as they are done">Ziele beim Abhaken sofort löschen</span><input id="gdel" type="checkbox"></label>
 <label><span data-en="Count down the current station">Restzeit in der Station herunterzählen</span><input id="trcd" type="checkbox"></label></section>
 <section data-s="race main"><h2 data-en="Competition">Wettkampf</h2>
 <label><span data-en="Show last week">Letzte Woche zeigen</span><input type="checkbox" id="ghost"></label>
 <label><span data-en="Show rival (your past self)">Rivale zeigen (früheres Ich)</span><input type="checkbox" id="rival"></label>
 <div class="seg"><button data-l="0">Auto</button><button data-l="1" data-en="Easy">Leicht</button><button data-l="2" data-en="Medium">Mittel</button><button data-l="3" data-en="Hard">Schwer</button><button data-l="4">Thanos</button></div><button id="roll" data-en="🎲 Another opponent">🎲 Anderer Gegner</button><p data-en="Auto: one opponent per category. Beat their daily total to unlock the next one.">Auto: ein Gegner je Kategorie. Schlag seinen Tageswert, um den nächsten freizuschalten.</p></section>
 <section data-s="main"><label><span data-en="Show quote">Zitat zeigen</span><input type="checkbox" id="showq"></label><label><span data-en="Show inspiration of the day">Inspiration des Tages zeigen</span><input type="checkbox" id="showh"></label><label><span data-en="Show time left today">Restzeit heute zeigen</span><input type="checkbox" id="showt"></label></section>
-<section data-s="work"><label><span data-en="Work tab: delete tasks as soon as they are done">Work-Tab: Aufgaben beim Abhaken sofort löschen</span><input type="checkbox" id="tddel"></label></section>
+<section data-s="work"><label><span data-en="Work tab: show today's time">Work-Tab: Zeit von heute zeigen</span><input type="checkbox" id="wday"></label><label><span data-en="Work tab: show total time">Work-Tab: Gesamtzeit zeigen</span><input type="checkbox" id="wall"></label><label><span data-en="Work tab: delete tasks as soon as they are done">Work-Tab: Aufgaben beim Abhaken sofort löschen</span><input type="checkbox" id="tddel"></label></section>
 <section><label><span data-en="Show times in hours">Zeiten in Stunden zeigen</span><input type="checkbox" id="hrs"></label></section>
 <section><h2 data-en="Language">Sprache</h2><div class="seg"><button id="lang"></button></div></section>
 <section class="cfg"><h2 data-en="Settings">Einstellungen</h2><label><span data-en="Daily minimum (min)">Tagesminimum (min)</span> <input id="dmin" type="number" inputmode="numeric" min="1" max="1440"></label><label><span data-en="Just-start levels (min, comma-separated)">Anfangs-Stufen (min, mit Komma getrennt)</span> <input id="rungcfg" type="text" inputmode="decimal"></label><p data-en="Each number is the total reached. Add or remove numbers to change how many levels there are.">Jede Zahl ist die erreichte Gesamtzeit. Mehr oder weniger Zahlen ergeben mehr oder weniger Stufen.</p><p data-en="Levels on a day off (min)">Stufen freier Tag (min)</p><div class="line"><input type="number" inputmode="numeric" data-g="frei-0" aria-label="Stufe 1 freier Tag" data-ena="Level 1, day off"><input type="number" inputmode="numeric" data-g="frei-1" aria-label="Stufe 2 freier Tag" data-ena="Level 2, day off"><input type="number" inputmode="numeric" data-g="frei-2" aria-label="Stufe 3 freier Tag" data-ena="Level 3, day off"></div><label><span data-en="Day start, day off">Tagesbeginn freier Tag</span> <input id="s-frei" type="time"></label><p data-en="Levels on a workday (min)">Stufen Arbeitstag (min)</p><div class="line"><input type="number" inputmode="numeric" data-g="arbeit-0" aria-label="Stufe 1 Arbeitstag" data-ena="Level 1, workday"><input type="number" inputmode="numeric" data-g="arbeit-1" aria-label="Stufe 2 Arbeitstag" data-ena="Level 2, workday"><input type="number" inputmode="numeric" data-g="arbeit-2" aria-label="Stufe 3 Arbeitstag" data-ena="Level 3, workday"></div><label><span data-en="Day start, workday">Tagesbeginn Arbeitstag</span> <input id="s-arbeit" type="time"></label><label><span data-en="Weekly goal (min)">Wochenziel (min)</span> <input id="wgoal" type="number" inputmode="numeric"></label><label><span data-en="Day ends">Tagesende</span> <input id="end" type="time" value="22:00"></label></section>
 <section><h2 data-en="While the app is open">Solange die App offen ist</h2><label><span data-en="Keep the screen on">Bildschirm anlassen</span><input type="checkbox" id="keepon"></label><label><span data-en="Alarm every 5 min when no session or break is running">Alarm alle 5 Min., wenn weder Sitzung noch Pause läuft</span><input type="checkbox" id="remind"></label></section>
-<section><h2 data-en="Alarm sound">Alarmton</h2><label><span data-en="Play when a timer ends">Abspielen, wenn ein Timer endet</span><input type="checkbox" id="sndon" style="width:24px;height:24px;flex:none;padding:0"></label><div class="seg" style="margin-top:8px"><button data-snd="0" data-en="Alarm">Wecker</button><button data-snd="1" data-en="Bell">Glocke</button><button data-snd="2" data-en="Fanfare">Fanfare</button></div><p data-en="Tap a sound to hear it. Turn up your media volume.">Tippe einen Ton an, um ihn zu hören. Stell die Medienlautstärke laut.</p></section>
+<section><h2 data-en="Alarm sound">Alarmton</h2><label><span data-en="Play when a timer ends">Abspielen, wenn ein Timer endet</span><input type="checkbox" id="sndon" style="width:24px;height:24px;flex:none;padding:0"></label><div class="seg" style="margin-top:8px"><button data-snd="0" data-en="Alarm">Wecker</button><button data-snd="1" data-en="Bell">Glocke</button><button data-snd="2" data-en="Fanfare">Fanfare</button><button data-snd="3" data-en="Pomodoro">Pomodoro</button></div><p data-en="Tap a sound to hear it. Turn up your media volume.">Tippe einen Ton an, um ihn zu hören. Stell die Medienlautstärke laut.</p></section>
 <section><h2 data-en="Focus sounds">Fokus-Klänge</h2><div class="seg"><button data-amb="" data-en="Off">Aus</button><button data-amb="rain" data-en="Rain">Regen</button><button data-amb="forest" data-en="Forest">Wald</button><button data-amb="beach" data-en="Beach">Strand</button><button data-amb="stream" data-en="Stream">Bach</button></div><p data-en="Plays only while you focus.">Läuft nur, während du fokussierst.</p></section>
 <section><h2 data-en="Colours">Farben</h2><div class="seg"><button data-c="" data-en="Default">Standard</button><button data-c="wald" data-en="Forest">Wald</button><button data-c="ozean" data-en="Ocean">Ozean</button><button data-c="rose">Rosé</button><button data-c="schwarz" data-en="Black">Schwarz</button></div></section>
 <section><h2 data-en="Backup">Sicherung</h2><div class="line"><button id="exp" data-en="Save backup">Sicherung speichern</button><button id="imp" data-en="Load">Laden</button><input id="file" type="file" accept=".json" hidden></div><div class="line"><button id="forest" data-en="Import Forest CSV">Forest-CSV importieren</button><input id="ffile" type="file" accept=".csv,text/csv" hidden></div><p id="fmsg" role="status"></p><div class="line" id="fask" hidden><button id="fyes" data-en="Import">Importieren</button><button id="fno" data-en="Cancel">Abbrechen</button></div></section>
@@ -344,9 +345,16 @@ let AC=null,sndOn=true,snd=0;try{sndOn=localStorage.getItem(KEY+"-snd")!="0";snd
 function unlock(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state!="running")AC.resume()}catch(e){}}
 addEventListener("pointerdown",unlock,true);addEventListener("keydown",unlock,true);
 // [wave, notes, seconds per note, repeats]
-const SOUNDS=[["square",[1760,0,1760,0,1760,0,0],.14,5],["triangle",[1319,1047],.6,4],["sawtooth",[523,659,784,1047,1047,0],.18,4]];
-function ring(){unlock();if(!AC)return;const [type,notes,len,n]=SOUNDS[snd]||SOUNDS[0];let t=AC.currentTime+.05;
- for(let r=0;r<n;r++)for(const f of notes){if(f){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.9,t);g.gain.setValueAtTime(.9,t+len*.7);g.gain.linearRampToValueAtTime(0,t+len);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+len)}t+=len}}
+const SOUNDS=[["square",[1760,0,1760,0,1760,0,0],.14,5],["triangle",[1319,1047],.6,4],["sawtooth",[523,659,784,1047,1047,0],.18,4],["square",[...Array.from({length:30},(_,i)=>i%2?3322:2637),...Array(10).fill(0)],.033,5]];
+let ringing=[];
+const stopBtn=document.body.appendChild(Object.assign(document.createElement("button"),{id:"sndstop",hidden:true}));
+stopBtn.style.cssText="position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:99;min-height:64px;font-size:1.2em;font-weight:700;border-radius:14px;border:0;background:#c62828;color:#fff";
+function silence(){for(const o of ringing){o.onended=null;try{o.stop()}catch(e){}o.disconnect()}ringing=[];stopBtn.hidden=true}
+stopBtn.onclick=()=>{silence();navigator.vibrate?.(0)};
+// shows the button until the last tone has played
+function sounding(){const o=ringing.at(-1);if(!o)return;o.onended=()=>{ringing=[];stopBtn.hidden=true};stopBtn.textContent=L("🔕 Ton stoppen","🔕 Stop sound");stopBtn.hidden=false}
+function ring(){unlock();if(!AC)return;silence();const [type,notes,len,n]=SOUNDS[snd]||SOUNDS[0];let t=AC.currentTime+.05;
+ for(let r=0;r<n;r++)for(const f of notes){if(f){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.9,t);g.gain.setValueAtTime(.9,t+len*.7);g.gain.linearRampToValueAtTime(0,t+len);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+len);ringing.push(o)}t+=len}sounding()}
 // rings once on this device, even if another device already moved the timer on
 function bell(){let due=null,rung=null;const check=()=>{if(due&&Date.now()>=due){if(sndOn&&rung!=due&&Date.now()-due<6e4){rung=due;ring()}due=null}};return end=>{check();due=end;check()}}
 const timerBell=bell(),trainBell=bell();
@@ -452,7 +460,7 @@ function sync(){chain=chain.then(async()=>{
  if(!r.ok)throw r.status;
  const far=(await r.json())[0]?.data||{days:{}};let push=false;
  diff();const old=JSON.stringify(S),got=[];
- for(const k in far.x||{}){const a=S.x[k],b=far.x[k];if(!a||b.u>a.u||b.u==a.u&&b.v!==a.v){S.x[k]=b;try{b.v==null?localStorage.removeItem(k):localStorage.setItem(k,b.v)}catch(e){}got.push(k)}}
+ for(const k in far.x||{}){const a=S.x[k],b=far.x[k];if(k==KEY+"-wlog"&&a?.v&&b.v&&a.v!==b.v){const v=JSON.stringify({...JSON.parse(a.v),...JSON.parse(b.v)});S.x[k]={v,u:v===b.v?b.u:Math.max(Date.now(),b.u+1)};try{localStorage.setItem(k,v)}catch(e){}got.push(k);continue}if(!a||b.u>a.u||b.u==a.u&&b.v!==a.v){S.x[k]=b;try{b.v==null?localStorage.removeItem(k):localStorage.setItem(k,b.v)}catch(e){}got.push(k)}}
  for(const k in S.x)if(!far.x?.[k]||S.x[k].u>far.x[k].u)push=true;
  for(const k in far.days){const a=S.days[k],b=far.days[k];if(!a||(b.u||0)>(a.u||0))S.days[k]=b}
  for(const k in S.days){const a=S.days[k],b=far.days[k];if(!b||(a.u||0)>(b.u||0))push=true}
@@ -461,7 +469,7 @@ function sync(){chain=chain.then(async()=>{
  if(push){const w=await fetch(SB,{method:"POST",headers:{apikey:SBKEY,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:1,data:S})});if(!w.ok)throw w.status}
  synced=true;fresh=true;if(got.length)apply();status("Synchronisiert.","Synced.");if(got.length||old!=JSON.stringify(S))render();
 }).catch(e=>{synced=false;fresh=true;const c=typeof e=="number";status("Sync fehlgeschlagen"+(c?" (Fehler "+e+")":"")+". Dein Stand ist auf diesem Gerät gespeichert.","Sync failed"+(c?" (error "+e+")":"")+". Your data is saved on this device.")})}
-const SK=["-riv","-blk","-hrs","-train","-traincfg","-timer","-tm","-len","-theme","-lang","-showq","-showh","-showt","-todo","-tddel","-traincfgw","-cbk","-proj","-traincfgp","-lastp","-go","-tdfold","-pview","-amb","-snd","-sndt","-keepon","-remind","-tabs"].map(x=>KEY+x).concat("fokusfelder-dlive");
+const SK=["-riv","-blk","-hrs","-train","-traincfg","-timer","-tm","-len","-theme","-lang","-showq","-showh","-showt","-todo","-tddel","-traincfgw","-cbk","-proj","-traincfgp","-lastp","-go","-tdfold","-pview","-amb","-snd","-sndt","-keepon","-remind","-tabs","-wlog","-wday","-wall","-goals","-sgoals","-gdel","-mix"].map(x=>KEY+x).concat("fokusfelder-dlive");
 let fresh=false,polled=0;
 // stamps local changes so the newest one wins across devices
 function diff(){S.x=S.x||{};let n=false;for(const k of SK){let v;try{v=localStorage.getItem(k)}catch(e){return false}const a=S.x[k];if(a?a.v===v:v==null)continue;S.x[k]={v,u:a?Date.now():1};n=true}
@@ -562,8 +570,8 @@ function tabOrder(ids){if(!ids){try{ids=JSON.parse(localStorage.getItem(KEY+"-ta
 tabOrder();
 const tbox=$("timer"),thome=document.createComment("timer");tbox.before(thome);
 const placeTimer=()=>{if(document.querySelector("main").classList.contains("dayopen"))$("dslot").append(tbox);else thome.after(tbox)};
-const openView=name=>{const m=document.querySelector("main"),o=!m.classList.contains(name);m.classList.remove("choreopen","runopen","trainopen","startopen","projopen","cfgopen","logopen","vizopen","dayopen");if(o)m.classList.add(name);
- for(const [id,c,icon] of [["gear","cfgopen","⚙️"],["logbtn","logopen","📊"],["vizbtn","vizopen","🧱"],["daybtn","dayopen","🕒"],["trainbtn","trainopen","🚆"],["runbtn","runopen","🏃"],["chorebtn","choreopen","✅"],["startbtn","startopen","🌱"],["projbtn","projopen","🚀"]]){const on=o&&c==name;$(id).textContent=on?"✕":icon;$(id).setAttribute("aria-expanded",on)}scrollTo(0,0);placeTimer();gear()};
+const openView=name=>{const m=document.querySelector("main"),o=!m.classList.contains(name)||name!="mixopen"&&m.classList.contains("mixopen");m.classList.remove("mixopen","choreopen","runopen","trainopen","startopen","projopen","cfgopen","logopen","vizopen","dayopen");if(o)m.classList.add(name);
+ for(const [id,c,icon] of [["gear","cfgopen","⚙️"],["logbtn","logopen","📊"],["vizbtn","vizopen","🧱"],["daybtn","dayopen","🕒"],["trainbtn","trainopen","🚆"],["mixbtn","mixopen","🔀"],["runbtn","runopen","🏃"],["chorebtn","choreopen","✅"],["startbtn","startopen","🌱"],["projbtn","projopen","🚀"]]){const on=o&&c==name;$(id).textContent=on?"✕":icon;$(id).setAttribute("aria-expanded",on)}scrollTo(0,0);placeTimer();gear()};
 $("gear").onclick=()=>document.querySelector("main").classList.contains("cfgopen")?openView("cfgopen"):openSet("");$("sunday").onclick=()=>openSet("day");$("vizbtn").onclick=()=>openView("vizopen");$("logbtn").onclick=()=>{clearForm();armed=null;$("lmsg").textContent="";renderLog();openView("logopen")};
 const span=()=>{const f=toMin($("lfrom").value),t=toMin($("lto").value);return f==null||t==null?null:(t-f+1440)%1440};
 $("lfrom").oninput=$("lto").oninput=()=>{const x=span();if(x)$("ldur").value=x};
@@ -632,48 +640,90 @@ let trc={n:4,f:25,s:5,l:15,e:4,x:30,xe:8},holdT=null;
 try{trc={...trc,...JSON.parse(localStorage.getItem(TRK+"cfg"))};TR=JSON.parse(localStorage.getItem(TRK));if(TR&&TR.i==null)TR=null}catch(e){}
 trwLoad();
 const trKeep=()=>{try{TR?localStorage.setItem(TRK,JSON.stringify(TR)):localStorage.removeItem(TRK)}catch(e){}};
-function stops(c){const a=[];let at=0;const add=(k,m)=>{a.push({k,m,a:at,b:at+=m*6e4})};for(let i=1;i<=c.n;i++){add("f",c.f);if(i<c.n){const k=c.xe&&i%c.xe==0?"x":i%c.e?"s":"l";add(k,c[k])}}return a}
+function stops(c){const a=[];let at=0;const add=(k,m,o)=>{a.push({...o,k,m,a:at,b:at+=m*6e4})};if(c.list){for(const x of c.list)add(x.h<0?"s":"f",x.m,{h:x.h,p:x.p});return a}for(let i=1;i<=c.n;i++){add("f",c.f);if(i<c.n){const k=c.xe&&i%c.xe==0?"x":i%c.e?"s":"l";add(k,c[k])}}return a}
 // logs the focus time of the current stop, never past its end
 function logSpan(from,to,m){const cm=t=>{const d=new Date(t);return d.getHours()*60+d.getMinutes()},mid=new Date(to).setHours(0,0,0,0);
  const add=(k,v,f,t)=>{const push=d=>{d.m.push(v);d.from.push(f);d.at.push(t)};if(k==key(new Date())){const was=sel;sel=null;change(push);if(was){sel=was;render()}}else{const d=dayCopy(k);push(d);put(k,d);render()}};
  if(from!=null&&from<mid&&to>mid){const a=Math.round(m*(mid-from)/(to-from));if(a>0)add(key(new Date(from)),a,cm(from),0);m-=a;from=mid}
  if(m>0)add(key(new Date(from??to)),m,from==null?null:cm(from),cm(to))}
-function trSave(){if(TR?.h==1)return;const x=TR&&stops(TR.c)[TR.i];if(!x||x.k!="f"||!TR.start||!ready)return;const from=TR.start,to=Math.min(Date.now(),from+x.b-x.a),m=Math.floor((to-from)/6e4);if(m<1)return;
- if(TR.h==2){const y=PR.l.find(y=>y.id==TR.p);if(y){pAdd(y,from,to-from);pKeep()}}else logSpan(from,to,m)}
+// work train time: own log, never part of focus time; keyed by start so two devices can't count a session twice
+function wRead(){try{return JSON.parse(localStorage.getItem(KEY+"-wlog"))||{}}catch(e){return{}}}
+function wLog(from,to){const l=wRead(),mid=new Date(to).setHours(0,0,0,0),m=Math.floor((to-from)/6e4),a=from<mid?Math.min(m,Math.round((mid-from)/6e4)):0;
+ if(a>0)l[from+"a"]=[key(new Date(from)),a];if(m>a)l[from]=[key(new Date(to)),m-a];try{localStorage.setItem(KEY+"-wlog",JSON.stringify(l))}catch(e){}}
+function wDraw(mode){const on=id=>{let v;try{v=localStorage.getItem(KEY+"-"+id)}catch(e){}return $(id).checked=v!="0"},d=on("wday"),a=on("wall"),l=Object.values(wRead()),today=key(new Date()),sum=x=>dur(x.reduce((n,e)=>n+e[1],0)),t=[];
+ if(d)t.push(L("Heute: ","Today: ")+sum(l.filter(e=>e[0]==today)));if(a)t.push(L("Insgesamt: ","Total: ")+sum(l));$("wsum").hidden=mode!=1||!t.length;$("wsum").textContent=t.join(" · ")}
+function trSave(){const x=TR&&stops(TR.c)[TR.i];if(!x||x.k!="f"||!TR.start||!ready)return;const from=TR.start,to=Math.min(Date.now(),from+x.b-x.a),m=Math.floor((to-from)/6e4);if(m<1)return;
+ if(TR.h==1)wLog(from,to);else if(TR.h==2){const y=PR.l.find(y=>y.id==TR.p);if(y){pAdd(y,from,to-from);pKeep()}}else logSpan(from,to,m)}
 function trFocus(){return!!TR?.start&&stops(TR.c)[TR.i]?.k=="f"}
-function trDraw(){const M=document.querySelector("main").classList,mode=trMode(),house=mode==1,own=[trc,trw,trp][mode];
+// Mix train: each session carries its own type; TR.h/TR.p always mean the current or next session
+const isMix=()=>document.querySelector("main").classList.contains("mixopen");
+function mxRead(){try{return JSON.parse(localStorage.getItem(KEY+"-mix"))||[]}catch(e){return[]}}
+function mxWrite(l){try{localStorage.setItem(KEY+"-mix",JSON.stringify(l))}catch(e){}trDraw()}
+function mixSync(){if(!TR?.c.list)return;const x=TR.c.list.slice(TR.i).find(x=>x.h>=0)||TR.c.list.findLast(x=>x.h>=0);TR.mix=1;TR.h=x.h;TR.p=x.h==2?x.p||null:null;
+ if(x.h==2&&!x.p&&TR.c.list[TR.i]?.h==2)TR.start=null}
+function mixView(){if(!isMix())return;const h=TR?.mix?TR.h:mxRead().find(x=>x.h>=0)?.h??0,m=document.querySelector("main").classList;["trainopen","choreopen","projopen"].forEach((c,n)=>m.toggle(c,n==h))}
+var mxHtml="",mxDrag=null;
+function mixUI(other,list){const on=isMix(),run=on&&!!TR?.mix,esc=t=>String(t).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";"),
+ opts=p=>`<option value="">${L("Projekt wählen","Choose project")}</option>`+(PR?.l||[]).filter(y=>!y.arch).map(y=>`<option value="${y.id}"${y.id==p?" selected":""}>${esc(y.n)}</option>`).join("");
+ $("mxbox").hidden=!on||run;$("mxp").hidden=!run||TR.h!=2;if(run&&TR.h==2){const h=opts(TR.p);if($("mxp").dataset.h!=h)$("mxp").innerHTML=$("mxp").dataset.h=h}
+ if(!on)return;
+ if(!run&&!mxDrag){const h=mxRead().map((x,n)=>`<div class="td" data-n="${n}"><button class="grip" aria-label="${L("Ziehen zum Sortieren","Drag to reorder")}">≡</button><span>${x.h<0?L("Pause","Break"):[L("Fokus","Focus"),"Work",L("Projekt","Project")][x.h]}${x.h==2?`<select style="width:100%">${opts(x.p)}</select>`:""}</span><input type="number" min="1" max="180" value="${x.m}" style="width:4.5em">min<button aria-label="${L("Löschen","Delete")}">✕</button></div>`).join("");if(h!=mxHtml)$("mxlist").innerHTML=mxHtml=h}
+ if(run){const need=TR.h==2&&!TR.p&&list[TR.i].k=="f";if(need){$("trlog").disabled=true;$("trhint").textContent=L("Wähle ein Projekt, um zu starten.","Choose a project to start.")}else if(!TR.start&&!T)$("trhint").textContent=L("Wartet auf deine Bestätigung.","Waiting for your confirmation.")}
+ else{$("trgo").disabled=other||!!T||!list.some(x=>x.k=="f");$("trhint").textContent=other?L("Ein anderer Zug läuft schon.","Another train is running."):T?L("Der andere Timer läuft schon.","The other timer is already running."):list.length?"":L("Füge Einheiten hinzu.","Add sessions.")}}
+$("mxadd").onclick=e=>{const b=e.target.closest("button");if(!b)return;const h=+b.dataset.h;mxWrite([...mxRead(),{h,m:(h<0?trc.s:[trc,trw,trp][h].f)}])};
+$("mxlist").onchange=e=>{const l=mxRead(),x=l[e.target.closest(".td").dataset.n];if(e.target.tagName=="SELECT")x.p=PR.l.find(y=>y.id==e.target.value)?.id;else x.m=Math.max(1,Math.min(180,Math.round(+e.target.value)||x.m));mxHtml="";mxWrite(l)};
+$("mxlist").onclick=e=>{const b=e.target.closest("button");if(!b||b.className=="grip")return;const l=mxRead();l.splice(b.closest(".td").dataset.n,1);mxWrite(l)};
+$("mxlist").onpointerdown=e=>{const g=e.target.closest(".grip");if(!g)return;e.preventDefault();mxDrag=g.parentNode;mxDrag.classList.add("drag")};
+addEventListener("pointermove",e=>{if(!mxDrag)return;const mid=r=>{const b=r.getBoundingClientRect();return b.top+b.height/2};let a;while((a=mxDrag.previousElementSibling)&&e.clientY<mid(a))mxDrag.parentNode.insertBefore(a,mxDrag.nextSibling);while((a=mxDrag.nextElementSibling)&&e.clientY>mid(a))mxDrag.parentNode.insertBefore(a,mxDrag)});
+for(const ev of ["pointerup","pointercancel"])addEventListener(ev,()=>{if(!mxDrag)return;const l=mxRead(),n=[...$("mxlist").children].map(r=>l[r.dataset.n]);mxDrag=null;mxHtml="";mxWrite(n)});
+$("mxp").onchange=()=>{if(!TR?.mix)return;const x=TR.c.list.slice(TR.i).find(x=>x.h>=0),p=PR.l.find(y=>y.id==$("mxp").value)?.id;if(!x)return;x.p=p;TR.p=p||null;trKeep();trDraw()};
+function trDraw(){mixSync();mixView();const M=document.querySelector("main").classList,mode=trMode(),house=mode==1,mix=isMix(),own=mix?{...[trc,trw,trp][mode],list:mxRead()}:[trc,trw,trp][mode];
  let list=stops(TR?TR.c:own);
  trainBell(TR?.start?TR.start+list[TR.i].b-list[TR.i].a:null);
  // stop is over: log it, then wait for confirmation
- if(TR?.start&&ready&&(col||fresh)&&Date.now()-TR.start>=list[TR.i].b-list[TR.i].a){trSave();const was=list[TR.i].k;TR.i++;TR.start=null;if(TR.i>=list.length)TR=null;trKeep();navigator.vibrate?.(!TR?[500,200,500,200,800]:was=="f"?[800]:[400,150,400]);awake()}
- if((TR?.h==1)!==tdOn)todoDraw();
+ if(TR?.start&&ready&&(col||fresh)&&Date.now()-TR.start>=list[TR.i].b-list[TR.i].a){trSave();const was=list[TR.i].k;(TR.bt??={})[TR.i]=TR.start;(TR.et??={})[TR.i]=TR.start+list[TR.i].b-list[TR.i].a;TR.i++;TR.start=null;if(TR.i>=list.length)TR=null;mixSync();trKeep();navigator.vibrate?.(!TR?[500,200,500,200,800]:was=="f"?[800]:[400,150,400]);awake()}
+ if(todoSig()!==tdSig)todoDraw();
  const sig=TR?.h+"|"+TR?.p;if(PR&&sig!==pSig){pSig=sig;pDraw()}
- const real=TR,other=!!TR&&(TR.h||0)!=mode;if(other){TR=null;list=stops(own)}
+ wDraw(mode);
+ const real=TR,other=!!TR&&((TR.h||0)!=mode||!!TR.mix!=mix);if(other){TR=null;list=stops(own)}
  const i=TR?TR.i:-1,t=TR?.start?Date.now()-TR.start:0,wait=!!TR&&!TR.start;
  const name={f:mode==2?L("Projekt","Project"):house?"Work":L("Fokus","Focus"),s:L("Kurze Pause","Short break"),l:L("Lange Pause","Long break"),x:L("Längere Pause","Longer break")};
  // arrival at the last stop, assuming every further change is confirmed right away
- const left=list.at(-1).b-(TR?list[i].a+Math.min(t,list[i].b-list[i].a):0);
- $("trarr").textContent=L("Ankunft ","Arrival ")+new Date(Date.now()+left).toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"})+(own.sum===false?"":" · "+(mode==2?L("Projekt ","Project "):house?"Work ":L("Fokus ","Focus "))+fmt((TR?TR.c:own).n*(TR?TR.c:own).f));
+ const left=(list.at(-1)?.b||0)-(TR?list[i].a+Math.min(t,list[i].b-list[i].a):0);
+ $("trarr").textContent=L("Ankunft ","Arrival ")+new Date(Date.now()+left).toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"})+(own.sum===false?"":" · "+(mode==2?L("Projekt ","Project "):house?"Work ":L("Fokus ","Focus "))+fmt(list.reduce((q,x)=>q+(x.k=="f"?x.m:0),0)-(TR?.cut||0)));if(!list.length)$("trarr").textContent="";
  $("trsum").checked=own.sum!==false;$("trcd").checked=own.cd!==false;
  // difference to the arrival planned when the train started
  const late=TR?.plan?Math.round((Date.now()+left-TR.plan)/6e4):null;
  $("trdelay").textContent=late==null?"":late>0?L("🐢 Verspätung +"+late+" min","🐢 Delayed +"+late+" min"):late<0?L("⚡ "+-late+" min früher","⚡ "+-late+" min early"):L("✅ Pünktlich","✅ On time");
- const rows=list.map((x,n)=>{const done=n<i,cur=n==i;return`<div class="st k-${x.k}${x.k=="f"?"":" br"}${done?" done":cur?" cur":""}" style="--p:${done?100:cur?Math.min(100,t/(x.b-x.a)*100):0}%"><span>${done?"✓ ":""}${name[x.k]}</span><span style="font-variant-numeric:tabular-nums">${cur&&TR.start&&own.cd!==false?clock(Math.max(0,x.b-x.a-t)+999):x.m+" min"}</span></div>`});const cut=Math.max(i,0)+1;$("track").innerHTML=rows.slice(0,cut).join("");$("track2").innerHTML=rows.slice(cut).join("");
- $("trskip").hidden=!TR||list[i].k=="f";
+ // times around long breaks: real ones for the past, otherwise assuming every change is confirmed right away
+ const hm=v=>new Date(v).toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"}),isM=!!(TR?TR.c:own).list,long=x=>x?.k=="l"||x?.k=="x",
+ // Mix: only mark breaks where the type changes
+ mark=k=>!isM?long(list[k]):list[k]?.k=="s"&&list.slice(0,k).findLast(x=>x.k=="f")?.h!==list.slice(k+1).find(x=>x.k=="f")?.h,
+ at=n=>Date.now()+list[n].a-(TR?list[i].a+Math.min(t,list[i].b-list[i].a):0),
+ note=(de,en,v)=>v?`<div style="text-align:center;color:var(--mute);font-variant-numeric:tabular-nums">${hm(v)}</div>`:"",
+ times=n=>(mark(n-1)||isM&&list[n-1]?.k=="f"&&list[n].k=="f"&&list[n-1].h!=list[n].h?note("Nächste Einheit beginnt","Next session begins",n<i?TR.bt?.[n]:n==i&&TR?.start||at(n)):"")+(mark(n)?note("Letzte Einheit endet","Last session ends",n-1<i?TR?.et?.[n-1]:at(n)):"");
+ const rows=list.map((x,n)=>{const done=n<i,cur=n==i;return times(n)+`<div class="st k-${x.k}${x.k=="f"?"":" br"}${done?" done":cur?" cur":""}" style="--p:${done?100:cur?Math.min(100,t/(x.b-x.a)*100):0}%"><span>${done?"✓ ":""}${!isM?name[x.k]:x.k=="f"?[L("Fokus","Focus"),"Work",L("Projekt","Project")][x.h]:L("Pause","Break")}</span><span style="font-variant-numeric:tabular-nums">${cur&&TR.start&&own.cd!==false?clock(Math.max(0,x.b-x.a-t)+999):x.m+" min"}</span></div>`});const cut=Math.max(i,0)+1;$("track").innerHTML=rows.slice(0,cut).join("");$("track2").innerHTML=rows.slice(cut).join("");
+ $("trskip").hidden=!TR;$("trskip").disabled=!ready;if(TR)$("trskip").textContent=list[i].k=="f"?L("⏭ Einheit überspringen","⏭ Skip session"):L("⏭ Pause überspringen","⏭ Skip break");
  const f=wait&&list[i].k=="f";
  $("trlog").hidden=!wait;$("trlog").textContent=f?(house?L("▶ Work starten","▶ Start work"):L("▶ Fokus starten","▶ Start focus")):L("▶ Pause starten","▶ Start break");
  $("trlog").disabled=!ready||f&&!!T;
  $("trhint").textContent=!TR?L("Fokuszeit im Zug wird automatisch geloggt.","Focus time on the train is logged automatically."):f&&T?L("Der andere Timer läuft schon.","The other timer is already running."):wait?L("Wartet auf deine Bestätigung.","Waiting for your confirmation."):"";
  if(!holdT)$("trgo").textContent=TR?L("Notstopp (3 s halten)","Emergency stop (hold 3 s)"):mode?L("Zug starten","Start train"):L("🚆 Zug starten","🚆 Start train");
- $("trgo").disabled=other||!TR&&(!!T||mode==2&&!pSel());if(mode==2&&!other){if(!TR)$("trhint").textContent=T?"":pSel()?L("Zählt nur ins Projekt.","Counts only toward the project."):L("Wähle unten ein Projekt.","Choose a project below.")}if(house&&!other&&(!TR||!$("trhint").textContent))$("trhint").textContent=L("Hier wird nichts geloggt.","Nothing on this tab is logged.");if(other)$("trhint").textContent=L("Der Zug im anderen Tab läuft schon.","The train on the other tab is running.");if(!TR&&T)$("trhint").textContent=L("Der andere Timer läuft schon.","The other timer is already running.");
- document.querySelectorAll("[data-tr]").forEach(e=>{e.disabled=!!TR;if(document.activeElement!==e)e.value=(TR?TR.c:own)[e.dataset.tr]});TR=real}
-$("trskip").onclick=()=>{if(!TR||stops(TR.c)[TR.i].k=="f")return;TR.i++;TR.start=T?null:Date.now();trKeep();awake();trDraw();tick()};
+ $("trgo").disabled=other||!TR&&(!!T||mode==2&&!pSel());if(mode==2&&!other&&!mix){if(!TR)$("trhint").textContent=T?"":pSel()?L("Zählt nur ins Projekt.","Counts only toward the project."):L("Wähle unten ein Projekt.","Choose a project below.")}if(house&&!other&&(!TR||!$("trhint").textContent))$("trhint").textContent=L("Zählt separat, nicht zur Fokuszeit.","Counted separately, not as focus time.");if(other)$("trhint").textContent=L("Der Zug im anderen Tab läuft schon.","The train on the other tab is running.");if(!TR&&T)$("trhint").textContent=L("Der andere Timer läuft schon.","The other timer is already running.");
+ document.querySelectorAll("[data-tr]").forEach(e=>{e.disabled=!!TR;if(document.activeElement!==e)e.value=(TR&&!TR.c.list?TR.c:own)[e.dataset.tr]});TR=real;mixUI(other,list)}
+$("trskip").onclick=()=>{if(!TR||!ready)return;const list=stops(TR.c),x=list[TR.i];
+ if(x.k=="f"){const done=TR.start?Math.min(x.m,Math.floor((Date.now()-TR.start)/6e4)):0;trSave();TR.cut=(TR.cut||0)+x.m-done;
+  // a skipped session also moves the planned arrival, so it never counts as being early
+  if(TR.plan)TR.plan-=x.b-x.a-(TR.start?Math.min(x.b-x.a,Date.now()-TR.start):0)}
+ if(TR.start)(TR.bt??={})[TR.i]=TR.start;(TR.et??={})[TR.i]=Date.now();TR.i++;
+ if(TR.i>=list.length)TR=null;else TR.start=list[TR.i].k=="f"&&T?null:Date.now();mixSync();trKeep();awake();trDraw();tick()};
 const trEdit=fn=>{const n=trMode(),c=[trc,trw,trp][n];trwKeep();fn(c);try{localStorage.setItem(TRK+"cfg"+["","w","p"][n],JSON.stringify(c))}catch(x){}trDraw()};
 $("trsum").onchange=()=>trEdit(c=>c.sum=$("trsum").checked);
+for(const id of ["wday","wall"])$(id).onchange=()=>{try{localStorage.setItem(KEY+"-"+id,$(id).checked?"1":"0")}catch(e){}trDraw()};
 $("trcd").onchange=()=>trEdit(c=>c.cd=$("trcd").checked);
-$("trlog").onclick=()=>{if(!TR||TR.start||stops(TR.c)[TR.i].k=="f"&&T)return;TR.start=Date.now();trKeep();awake();trDraw();tick()};
+$("trlog").onclick=()=>{if(!TR||TR.mix&&TR.h==2&&!TR.p&&stops(TR.c)[TR.i].k=="f"||TR.start||stops(TR.c)[TR.i].k=="f"&&T)return;TR.start=Date.now();trKeep();awake();trDraw();tick()};
 let stoppedAt=0;
-$("trgo").onclick=()=>{if(TR||T||GO||Date.now()-stoppedAt<1500)return;const h=trMode(),c={...[trc,trw,trp][h]};if(h==2&&!pSel())return;TR={p:h==2?PR.sel:null,h,i:0,start:Date.now(),c,plan:Date.now()+stops(c).at(-1).b};trKeep();awake();trDraw()};
+$("trgo").onclick=()=>{if(TR||T||GO||Date.now()-stoppedAt<1500)return;if(isMix()){const l=mxRead();if(!l.some(x=>x.h>=0))return;const c={list:l};TR={mix:1,i:0,start:Date.now(),c,plan:Date.now()+stops(c).at(-1).b};mixSync();trKeep();awake();trDraw();return}const h=trMode(),c={...[trc,trw,trp][h]};if(h==2&&!pSel())return;TR={p:h==2?PR.sel:null,h,i:0,start:Date.now(),c,plan:Date.now()+stops(c).at(-1).b};trKeep();awake();trDraw()};
 const let_go=()=>{clearTimeout(holdT);holdT=null};
 $("trgo").onpointerdown=()=>{if(!TR||$("trgo").disabled)return;$("trgo").textContent=L("Weiter halten …","Keep holding …");holdT=setTimeout(()=>{holdT=null;trSave();TR=null;stoppedAt=Date.now();trKeep();awake();trDraw();tick()},3000)};
 for(const ev of ["pointerup","pointerleave","pointercancel"])$("trgo").addEventListener(ev,let_go);
@@ -687,7 +737,7 @@ $("tg").onclick=()=>openSet($("tg").dataset.s);
 const stepMin=r=>{const R=rungs();r=Math.min(r,R.length-1);return R[r]-(R[r-1]||0)},GK=KEY+"-go",TIPS=[["Lies 1 Seite","Read 1 page"],["Mach 1–5 Anki-Karten","Do 1–5 Anki cards"],["Öffne die Datei und schreib 1 Satz","Open the file and write 1 sentence"],["Lös nur den ersten Teil einer Aufgabe","Do just the first part of one exercise"],["Schreib auf, was der nächste Schritt ist","Write down the next step"]];
 let G={day:"",r:0,t:null},tip=0,cbPick=0;try{G={...G,...JSON.parse(localStorage.getItem(GK))}}catch(e){}GO=G.t;
 const goKeep=()=>{GO=G.t||PR.run;try{localStorage.setItem(GK,JSON.stringify(G))}catch(e){}};
-function chime(){unlock();if(!AC||!sndOn)return;[523,659,784,1047,1319].forEach((f,i)=>{const t=AC.currentTime+.05+i*.11,o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+(i==4?1.4:.6));o.connect(g).connect(AC.destination);o.start(t);o.stop(t+1.5)})}
+function chime(){unlock();if(!AC||!sndOn)return;silence();[523,659,784,1047,1319].forEach((f,i)=>{const t=AC.currentTime+.05+i*.11,o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+(i==4?1.4:.6));o.connect(g).connect(AC.destination);o.start(t);o.stop(t+1.5);ringing.push(o)});sounding()}
 function goLog(m){logSpan(G.t,G.t+m*6e4,m)}
 function proof(){const n=new Date(),nm=n.getHours()*60+n.getMinutes(),list=[];for(const k in S.days){const d=S.days[k];if(k>=key(n)||total(k)<20)continue;const st=d.m.map((v,i)=>d.from?.[i]??(d.at?.[i]==null?null:d.at[i]-v));if(st.includes(null))continue;const first=Math.min(...st);if(first>=nm)list.push([k,first,total(k)])}
  if(!list.length)return"";const [k,f,m]=list[cbPick%list.length],day=new Date(k+"T12:00").toLocaleDateString(loc(),{day:"numeric",month:"long",year:"numeric"});return L(`Am ${day} hast du erst um ${hhmm(f)} angefangen und trotzdem ${dur(m)} geschafft.`,`On ${day} you started at ${hhmm(f)} and still got ${dur(m)} done.`)}
@@ -760,20 +810,25 @@ for(const id of["keepon","remind"])$(id).onchange=()=>{try{localStorage.setItem(
 addEventListener("pointerdown",()=>{unlock();awake()});
 setInterval(()=>{if(!pref("-remind")||document.hidden||T||TR||G.t||PR?.run){idleFrom=Date.now();return}if(Date.now()-idleFrom>=3e5){idleFrom=Date.now();ring();navigator.vibrate?.([400,200,400])}},1000);
 idleDraw();awake();
+$("mixbtn").onclick=()=>{openView("mixopen");trDraw();todoDraw()};
 $("chorebtn").onclick=()=>{openView("choreopen");todoDraw();trDraw()};
-let TD={l:[],d:[],b:[]},tdOn=false,drag=null;
-function todoLoad(){try{TD={l:[],d:[],b:[],...JSON.parse(localStorage.getItem(KEY+"-todo"))}}catch(e){}todoDraw()}
-function todoDraw(){if(drag)return;tdOn=TR?.h==1;const esc=t=>t.replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";"),btn=(a,n,t,l)=>`<button data-a="${a}" data-n="${n}" aria-label="${l}">${t}</button>`,done=TD.d.filter(x=>x.day==key(new Date())),x=tdOn?TD.l[0]:null,from=tdOn?1:0,del=L("Löschen","Delete"),ok=L("Erledigt","Done");
+let TD={l:[],d:[],b:[]},tdOn=false,drag=null,tdSig="";
+// Work tab keeps "-todo", the focus train has its own "-goals"
+const isGoals=()=>trMode()!=1,tdKey=()=>KEY+(isGoals()?"-goals":"-todo"),tdDel=()=>isGoals()?"-gdel":"-tddel",todoSig=()=>tdKey()+(!!TR&&(TR.h||0)==(isGoals()?0:1));
+function todoRead(){TD={l:[],d:[],b:[]};try{TD={...TD,...JSON.parse(localStorage.getItem(tdKey()))}}catch(e){}}
+function todoLoad(){todoDraw()}
+function todoDraw(){if(drag)return;todoRead();tdSig=todoSig();tdOn=!!TR&&(TR.h||0)==(isGoals()?0:1);const G_=isGoals(),W=(de,en,gde,gen)=>G_?L(gde,gen):L(de,en);
+ {let on="1";try{on=localStorage.getItem(KEY+"-sgoals")||"1";$("gdel").checked=localStorage.getItem(KEY+"-gdel")=="1"}catch(e){}$("sgoals").checked=on=="1";document.querySelector("main").classList.toggle("goals",on=="1")}const esc=t=>t.replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";"),btn=(a,n,t,l)=>`<button data-a="${a}" data-n="${n}" aria-label="${l}">${t}</button>`,done=TD.d.filter(x=>x.day==key(new Date())),x=tdOn?TD.l[0]:null,from=tdOn?1:0,del=L("Löschen","Delete"),ok=L("Erledigt","Done");
  let fold=false;try{fold=localStorage.getItem(KEY+"-tdfold")=="1";$("tddel").checked=localStorage.getItem(KEY+"-tddel")=="1"}catch(e){}
- $("tdnew").placeholder=L("Neue Aufgabe","New task");$("tdadd").setAttribute("aria-label",L("Hinzufügen","Add"));
+ $("tdnew").placeholder=W("Neue Aufgabe","New task","Neues Ziel","New goal");$("tdadd").setAttribute("aria-label",L("Hinzufügen","Add"));
  {const o=document.querySelector("main").classList.contains("blsub");$("blshow").textContent=(o?"✕":"📥")+` Backlog (${TD.b.length})`;$("blshow").setAttribute("aria-label",`Backlog (${TD.b.length})`);$("blshow").setAttribute("aria-expanded",o)}$("blnew").placeholder=L("Für später merken","Save for later");$("bladd").setAttribute("aria-label",L("Zum Backlog hinzufügen","Add to backlog"));
-  $("bllist").innerHTML=TD.b.map((y,j)=>`<div class="td">${btn("bed",j,esc(y.t),L("Bearbeiten","Edit")+": "+esc(y.t)).replace("<button","<button class=\"ed\"")}${btn("up",j,"⬆️",L("Zu den Aufgaben","Move to tasks"))}${btn("bdel",j,"✕",del)}</div>`).join("");
+  $("bllist").innerHTML=TD.b.map((y,j)=>`<div class="td">${btn("bed",j,esc(y.t),L("Bearbeiten","Edit")+": "+esc(y.t)).replace("<button","<button class=\"ed\"")}${btn("up",j,"⬆️",W("Zu den Aufgaben","Move to tasks","Zu den Zielen","Move to goals"))}${btn("bdel",j,"✕",del)}</div>`).join("");
   const name=(y,n)=>`<button class="ed" data-a="ed" data-n="${n}">${esc(y.t)}</button>`;
   $("chore").innerHTML=x?`${name(x,0)}${btn("ok",0,"✓",ok)}${btn("del",0,"✕",del)}`:"";
  const open=TD.l.slice(from),grip=L("Ziehen zum Sortieren (oder Pfeiltasten)","Drag to reorder (or arrow keys)");
- $("tdlist").innerHTML=(open.length?`<h2>${tdOn?L("Als Nächstes","Up next"):L("Aufgaben","Tasks")}</h2>`:"")+`<div id="tdopen">${open.map((y,j)=>`<div class="td" data-n="${j+from}"><button class="grip" aria-label="${grip}">≡</button>${name(y,j+from)}${btn("later",j+from,"📥",L("Ins Backlog","Move to backlog"))}${btn("ok",j+from,"✓",ok)}${btn("del",j+from,"✕",del)}</div>`).join("")}</div>`+(done.length?`<div class="tdhead"><button data-a="fold" aria-expanded="${!fold}">${L("Erledigt","Finished")} (${done.length}) ${fold?"▸":"▾"}</button>${btn("clear",0,"🗑",L("Alle fertigen löschen","Delete all finished"))}</div>`+(fold?"":done.map((y,j)=>`<div class="td ok"><span>${esc(y.t)}</span>${btn("undo",j,"↩",L("Zurückholen","Undo"))}</div>`).join("")):"")}
+ $("tdlist").innerHTML=(open.length?`<h2>${tdOn?L("Als Nächstes","Up next"):W("Aufgaben","Tasks","Ziele","Goals")}</h2>`:"")+`<div id="tdopen">${open.map((y,j)=>`<div class="td" data-n="${j+from}"><button class="grip" aria-label="${grip}">≡</button>${name(y,j+from)}${btn("later",j+from,"📥",L("Ins Backlog","Move to backlog"))}${btn("ok",j+from,"✓",ok)}${btn("del",j+from,"✕",del)}</div>`).join("")}</div>`+(done.length?`<div class="tdhead"><button data-a="fold" aria-expanded="${!fold}">${L("Erledigt","Finished")} (${done.length}) ${fold?"▸":"▾"}</button>${btn("clear",0,"🗑",L("Alle fertigen löschen","Delete all finished"))}</div>`+(fold?"":done.map((y,j)=>`<div class="td ok"><span>${esc(y.t)}</span>${btn("undo",j,"↩",L("Zurückholen","Undo"))}</div>`).join("")):"")}
 const ask=old=>prompt(L("Bearbeiten","Edit"),old)?.trim();
-function todoAct(a,n){if(!ready)return;const l=TD.l;let done=TD.d.filter(x=>x.day==key(new Date()));
+function todoAct(a,n){if(!ready)return;todoRead();const l=TD.l;let done=TD.d.filter(x=>x.day==key(new Date()));
  if(a=="fold"){try{localStorage.setItem(KEY+"-tdfold",localStorage.getItem(KEY+"-tdfold")=="1"?"0":"1")}catch(e){}return todoDraw()}
  if(a=="ed"||a=="bed"){const y=(a=="ed"?l:TD.b)[n],t=y&&ask(y.t);if(!t)return;y.t=t}
   else if(a=="later")TD.b.push(...l.splice(n,1));
@@ -781,12 +836,12 @@ function todoAct(a,n){if(!ready)return;const l=TD.l;let done=TD.d.filter(x=>x.da
   else if(a=="bdel")TD.b.splice(n,1);
   else if(a=="bl"){const t=$("blnew").value.trim();if(!t)return;TD.b.push({t});$("blnew").value=""}
   else if(a=="add"){const t=$("tdnew").value.trim();if(!t)return;l.push({t});$("tdnew").value=""}
- else if(a=="ok"){const [y]=l.splice(n,1);if(!$("tddel").checked)done.push({...y,day:key(new Date())})}
+ else if(a=="ok"){const [y]=l.splice(n,1);if(!$(isGoals()?"gdel":"tddel").checked)done.push({...y,day:key(new Date())})}
  else if(a=="clear")done=[];
  else if(a=="undo")l.push({t:done.splice(n,1)[0].t});
  else if(a=="del")l.splice(n,1);
  TD.d=done;todoSave()}
-function todoSave(){try{localStorage.setItem(KEY+"-todo",JSON.stringify(TD))}catch(e){}todoDraw()}
+function todoSave(){try{localStorage.setItem(tdKey(),JSON.stringify(TD))}catch(e){}todoDraw()}
 $("tdadd").onclick=()=>todoAct("add");$("tdnew").onkeydown=e=>{if(e.key=="Enter")todoAct("add")};
 $("blshow").onclick=()=>{document.querySelector("main").classList.toggle("blsub");todoDraw()};
 $("bladd").onclick=()=>todoAct("bl");$("blnew").onkeydown=e=>{if(e.key=="Enter")todoAct("bl")};
@@ -800,9 +855,10 @@ addEventListener("pointermove",e=>{if(!drag)return;const box=drag.parentNode,row
  while(i>0&&e.clientY<mid(rows[i-1])){box.insertBefore(rows[i-1],drag.nextSibling);rows.splice(i-1,2,drag,rows[i-1]);i--}
  while(i<rows.length-1&&e.clientY>mid(rows[i+1])){box.insertBefore(rows[i+1],drag);rows.splice(i,2,rows[i+1],drag);i++}});
 const mid=el=>{const r=el.getBoundingClientRect();return r.top+r.height/2};
-function drop_task(){if(!drag)return;const order=[...drag.parentNode.children].map(r=>TD.l[+r.dataset.n]),from=TD.l.length-order.length;drag=null;TD.l.splice(from,order.length,...order);todoSave()}
+function drop_task(){if(!drag)return;todoRead();const order=[...drag.parentNode.children].map(r=>TD.l[+r.dataset.n]),from=TD.l.length-order.length;drag=null;TD.l.splice(from,order.length,...order);todoSave()}
 addEventListener("pointerup",drop_task);addEventListener("pointercancel",drop_task);
-$("tdlist").addEventListener("keydown",e=>{const g=e.target.closest(".grip"),d={ArrowUp:-1,ArrowDown:1}[e.key];if(!g||!d||!ready)return;e.preventDefault();const n=+g.parentNode.dataset.n,m=n+d;if(m<(tdOn?1:0)||m>=TD.l.length)return;[TD.l[n],TD.l[m]]=[TD.l[m],TD.l[n]];todoSave();document.querySelector(`#tdopen [data-n="${m}"] .grip`)?.focus()});
+$("tdlist").addEventListener("keydown",e=>{const g=e.target.closest(".grip"),d={ArrowUp:-1,ArrowDown:1}[e.key];if(!g||!d||!ready)return;e.preventDefault();todoRead();const n=+g.parentNode.dataset.n,m=n+d;if(m<(tdOn?1:0)||m>=TD.l.length)return;[TD.l[n],TD.l[m]]=[TD.l[m],TD.l[n]];todoSave();document.querySelector(`#tdopen [data-n="${m}"] .grip`)?.focus()});
+for(const id of ["sgoals","gdel"])$(id).onchange=()=>{try{localStorage.setItem(KEY+"-"+id,$(id).checked?"1":"0")}catch(e){}todoDraw()};
 $("tddel").onchange=()=>{try{localStorage.setItem(KEY+"-tddel",$("tddel").checked?"1":"0")}catch(e){}};
 todoLoad();
 $("runbtn").onclick=()=>{openView("runopen");render()};

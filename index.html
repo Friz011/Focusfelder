@@ -205,6 +205,7 @@ main>#subrow#subrow#subrow#subrow#subrow{display:flex!important;flex-wrap:wrap;j
 <label><span data-en="Longer break after every">Längere Pause nach je</span><input data-tr="xe" type="number" min="1" max="16" style="width:5em"></label>
 <label><span data-en="Show focus time next to arrival">Fokuszeit neben Ankunft zeigen</span><input id="trsum" type="checkbox"></label>
 <label><span data-en="Focus train: show goals">Fokus-Zug: Ziele zeigen</span><input id="sgoals" type="checkbox"></label><label><span data-en="Goals: delete as soon as they are done">Ziele beim Abhaken sofort löschen</span><input id="gdel" type="checkbox"></label>
+<label><span data-en="Mix train: show time per type">Mix-Zug: Zeit je Typ zeigen</span><input id="mxsum" type="checkbox"></label>
 <label><span data-en="Count down the current station">Restzeit in der Station herunterzählen</span><input id="trcd" type="checkbox"></label></section>
 <section data-s="race main"><h2 data-en="Competition">Wettkampf</h2>
 <label><span data-en="Show last week">Letzte Woche zeigen</span><input type="checkbox" id="ghost"></label>
@@ -215,7 +216,7 @@ main>#subrow#subrow#subrow#subrow#subrow{display:flex!important;flex-wrap:wrap;j
 <section><label><span data-en="Show times in hours">Zeiten in Stunden zeigen</span><input type="checkbox" id="hrs"></label></section>
 <section><h2 data-en="Language">Sprache</h2><div class="seg"><button id="lang"></button></div></section>
 <section class="cfg"><h2 data-en="Settings">Einstellungen</h2><label><span data-en="Daily minimum (min)">Tagesminimum (min)</span> <input id="dmin" type="number" inputmode="numeric" min="1" max="1440"></label><label><span data-en="Just-start levels (min, comma-separated)">Anfangs-Stufen (min, mit Komma getrennt)</span> <input id="rungcfg" type="text" inputmode="decimal"></label><p data-en="Each number is the total reached. Add or remove numbers to change how many levels there are.">Jede Zahl ist die erreichte Gesamtzeit. Mehr oder weniger Zahlen ergeben mehr oder weniger Stufen.</p><p data-en="Levels on a day off (min)">Stufen freier Tag (min)</p><div class="line"><input type="number" inputmode="numeric" data-g="frei-0" aria-label="Stufe 1 freier Tag" data-ena="Level 1, day off"><input type="number" inputmode="numeric" data-g="frei-1" aria-label="Stufe 2 freier Tag" data-ena="Level 2, day off"><input type="number" inputmode="numeric" data-g="frei-2" aria-label="Stufe 3 freier Tag" data-ena="Level 3, day off"></div><label><span data-en="Day start, day off">Tagesbeginn freier Tag</span> <input id="s-frei" type="time"></label><p data-en="Levels on a workday (min)">Stufen Arbeitstag (min)</p><div class="line"><input type="number" inputmode="numeric" data-g="arbeit-0" aria-label="Stufe 1 Arbeitstag" data-ena="Level 1, workday"><input type="number" inputmode="numeric" data-g="arbeit-1" aria-label="Stufe 2 Arbeitstag" data-ena="Level 2, workday"><input type="number" inputmode="numeric" data-g="arbeit-2" aria-label="Stufe 3 Arbeitstag" data-ena="Level 3, workday"></div><label><span data-en="Day start, workday">Tagesbeginn Arbeitstag</span> <input id="s-arbeit" type="time"></label><label><span data-en="Weekly goal (min)">Wochenziel (min)</span> <input id="wgoal" type="number" inputmode="numeric"></label><label><span data-en="Day ends">Tagesende</span> <input id="end" type="time" value="22:00"></label></section>
-<section><h2 data-en="While the app is open">Solange die App offen ist</h2><label><span data-en="Keep the screen on">Bildschirm anlassen</span><input type="checkbox" id="keepon"></label><label><span data-en="Alarm every 5 min when no session or break is running">Alarm alle 5 Min., wenn weder Sitzung noch Pause läuft</span><input type="checkbox" id="remind"></label></section>
+<section><h2 data-en="While the app is open">Solange die App offen ist</h2><label><span data-en="Keep the screen on">Bildschirm anlassen</span><input type="checkbox" id="keepon"></label><label><span data-en="Alarm when no session or break is running">Alarm, wenn weder Sitzung noch Pause läuft</span><input type="checkbox" id="remind"></label><label><span data-en="Alarm interval (min)">Alarm-Abstand (Min.)</span><input type="number" id="remmin" min="1" max="120" style="width:5em"></label></section>
 <section><h2 data-en="Alarm sound">Alarmton</h2><label><span data-en="Play when a timer ends">Abspielen, wenn ein Timer endet</span><input type="checkbox" id="sndon" style="width:24px;height:24px;flex:none;padding:0"></label><div class="seg" style="margin-top:8px"><button data-snd="0" data-en="Alarm">Wecker</button><button data-snd="1" data-en="Bell">Glocke</button><button data-snd="2" data-en="Fanfare">Fanfare</button><button data-snd="3" data-en="Pomodoro">Pomodoro</button></div><p data-en="Tap a sound to hear it. Turn up your media volume.">Tippe einen Ton an, um ihn zu hören. Stell die Medienlautstärke laut.</p></section>
 <section><h2 data-en="Focus sounds">Fokus-Klänge</h2><div class="seg"><button data-amb="" data-en="Off">Aus</button><button data-amb="rain" data-en="Rain">Regen</button><button data-amb="forest" data-en="Forest">Wald</button><button data-amb="beach" data-en="Beach">Strand</button><button data-amb="stream" data-en="Stream">Bach</button></div><p data-en="Plays only while you focus.">Läuft nur, während du fokussierst.</p></section>
 <section><h2 data-en="Colours">Farben</h2><div class="seg"><button data-c="" data-en="Default">Standard</button><button data-c="wald" data-en="Forest">Wald</button><button data-c="ozean" data-en="Ocean">Ozean</button><button data-c="rose">Rosé</button><button data-c="schwarz" data-en="Black">Schwarz</button></div></section>
@@ -469,7 +470,7 @@ function sync(){chain=chain.then(async()=>{
  if(push){const w=await fetch(SB,{method:"POST",headers:{apikey:SBKEY,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:1,data:S})});if(!w.ok)throw w.status}
  synced=true;fresh=true;if(got.length)apply();status("Synchronisiert.","Synced.");if(got.length||old!=JSON.stringify(S))render();
 }).catch(e=>{synced=false;fresh=true;const c=typeof e=="number";status("Sync fehlgeschlagen"+(c?" (Fehler "+e+")":"")+". Dein Stand ist auf diesem Gerät gespeichert.","Sync failed"+(c?" (error "+e+")":"")+". Your data is saved on this device.")})}
-const SK=["-riv","-blk","-hrs","-train","-traincfg","-timer","-tm","-len","-theme","-lang","-showq","-showh","-showt","-todo","-tddel","-traincfgw","-cbk","-proj","-traincfgp","-lastp","-go","-tdfold","-pview","-amb","-snd","-sndt","-keepon","-remind","-tabs","-wlog","-wday","-wall","-goals","-sgoals","-gdel","-mix"].map(x=>KEY+x).concat("fokusfelder-dlive");
+const SK=["-riv","-blk","-hrs","-train","-traincfg","-timer","-tm","-len","-theme","-lang","-showq","-showh","-showt","-todo","-tddel","-traincfgw","-cbk","-proj","-traincfgp","-lastp","-go","-tdfold","-pview","-amb","-snd","-sndt","-keepon","-remind","-tabs","-wlog","-wday","-wall","-goals","-sgoals","-gdel","-mix","-mxsum","-remmin"].map(x=>KEY+x).concat("fokusfelder-dlive");
 let fresh=false,polled=0;
 // stamps local changes so the newest one wins across devices
 function diff(){S.x=S.x||{};let n=false;for(const k of SK){let v;try{v=localStorage.getItem(k)}catch(e){return false}const a=S.x[k];if(a?a.v===v:v==null)continue;S.x[k]={v,u:a?Date.now():1};n=true}
@@ -676,6 +677,7 @@ $("mxlist").onclick=e=>{const b=e.target.closest("button");if(!b||b.className=="
 $("mxlist").onpointerdown=e=>{const g=e.target.closest(".grip");if(!g)return;e.preventDefault();mxDrag=g.parentNode;mxDrag.classList.add("drag")};
 addEventListener("pointermove",e=>{if(!mxDrag)return;const mid=r=>{const b=r.getBoundingClientRect();return b.top+b.height/2};let a;while((a=mxDrag.previousElementSibling)&&e.clientY<mid(a))mxDrag.parentNode.insertBefore(a,mxDrag.nextSibling);while((a=mxDrag.nextElementSibling)&&e.clientY>mid(a))mxDrag.parentNode.insertBefore(a,mxDrag)});
 for(const ev of ["pointerup","pointercancel"])addEventListener(ev,()=>{if(!mxDrag)return;const l=mxRead(),n=[...$("mxlist").children].map(r=>l[r.dataset.n]);mxDrag=null;mxHtml="";mxWrite(n)});
+$("mxsum").onchange=()=>{try{localStorage.setItem(KEY+"-mxsum",$("mxsum").checked?"1":"0")}catch(e){}trDraw()};
 $("mxp").onchange=()=>{if(!TR?.mix)return;const x=TR.c.list.slice(TR.i).find(x=>x.h>=0),p=PR.l.find(y=>y.id==$("mxp").value)?.id;if(!x)return;x.p=p;TR.p=p||null;trKeep();trDraw()};
 function trDraw(){mixSync();mixView();const M=document.querySelector("main").classList,mode=trMode(),house=mode==1,mix=isMix(),own=mix?{...[trc,trw,trp][mode],list:mxRead()}:[trc,trw,trp][mode];
  let list=stops(TR?TR.c:own);
@@ -691,6 +693,9 @@ function trDraw(){mixSync();mixView();const M=document.querySelector("main").cla
  // arrival at the last stop, assuming every further change is confirmed right away
  const left=(list.at(-1)?.b||0)-(TR?list[i].a+Math.min(t,list[i].b-list[i].a):0);
  $("trarr").textContent=L("Ankunft ","Arrival ")+new Date(Date.now()+left).toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"})+(own.sum===false?"":" · "+(mode==2?L("Projekt ","Project "):house?"Work ":L("Fokus ","Focus "))+fmt(list.reduce((q,x)=>q+(x.k=="f"?x.m:0),0)-(TR?.cut||0)));if(!list.length)$("trarr").textContent="";
+ {let on=true;try{on=localStorage.getItem(KEY+"-mxsum")!="0"}catch(e){}$("mxsum").checked=on;
+  if(mix&&list.length){const per=[1,0,2].map(h=>{const m=list.reduce((q,x)=>q+(x.k=="f"&&x.h==h?x.m:0),0);return m?[L("Fokus ","Focus "),"Work ",L("Projekt ","Project ")][h]+fmt(m-(TR?.cuts?.[h]||0)):""}).filter(Boolean);
+   $("trarr").textContent=$("trarr").textContent.split(" · ")[0];if(on)for(const t of per)$("trarr").append(Object.assign(document.createElement("div"),{textContent:t}))}}
  $("trsum").checked=own.sum!==false;$("trcd").checked=own.cd!==false;
  // difference to the arrival planned when the train started
  const late=TR?.plan?Math.round((Date.now()+left-TR.plan)/6e4):null;
@@ -700,8 +705,9 @@ function trDraw(){mixSync();mixView();const M=document.querySelector("main").cla
  // Mix: only mark breaks where the type changes
  mark=k=>!isM?long(list[k]):list[k]?.k=="s"&&list.slice(0,k).findLast(x=>x.k=="f")?.h!==list.slice(k+1).find(x=>x.k=="f")?.h,
  at=n=>Date.now()+list[n].a-(TR?list[i].a+Math.min(t,list[i].b-list[i].a):0),
- note=(de,en,v)=>v?`<div style="text-align:center;color:var(--mute);font-variant-numeric:tabular-nums">${hm(v)}</div>`:"",
- times=n=>(mark(n-1)||isM&&list[n-1]?.k=="f"&&list[n].k=="f"&&list[n-1].h!=list[n].h?note("Nächste Einheit beginnt","Next session begins",n<i?TR.bt?.[n]:n==i&&TR?.start||at(n)):"")+(mark(n)?note("Letzte Einheit endet","Last session ends",n-1<i?TR?.et?.[n-1]:at(n)):"");
+ nx=n=>{if(!isM)return"";const x=list.slice(n).find(x=>x.k=="f");return x?" → "+[L("Fokus","Focus"),"Work",L("Projekt","Project")][x.h]:""},
+ note=(de,en,v,to="")=>v?`<div style="text-align:center;color:var(--mute);font-variant-numeric:tabular-nums">${hm(v)}${to}</div>`:"",
+ times=n=>(mark(n-1)||isM&&list[n-1]?.k=="f"&&list[n].k=="f"&&list[n-1].h!=list[n].h?note("Nächste Einheit beginnt","Next session begins",n<i?TR.bt?.[n]:n==i&&TR?.start||at(n),nx(list[n-1]?.k=="s"?n-1:n)):"")+(!isM&&mark(n)?note("Letzte Einheit endet","Last session ends",n-1<i?TR?.et?.[n-1]:at(n),nx(n)):"");
  const rows=list.map((x,n)=>{const done=n<i,cur=n==i;return times(n)+`<div class="st k-${x.k}${x.k=="f"?"":" br"}${done?" done":cur?" cur":""}" style="--p:${done?100:cur?Math.min(100,t/(x.b-x.a)*100):0}%"><span>${done?"✓ ":""}${!isM?name[x.k]:x.k=="f"?[L("Fokus","Focus"),"Work",L("Projekt","Project")][x.h]:L("Pause","Break")}</span><span style="font-variant-numeric:tabular-nums">${cur&&TR.start&&own.cd!==false?clock(Math.max(0,x.b-x.a-t)+999):x.m+" min"}</span></div>`});const cut=Math.max(i,0)+1;$("track").innerHTML=rows.slice(0,cut).join("");$("track2").innerHTML=rows.slice(cut).join("");
  $("trskip").hidden=!TR;$("trskip").disabled=!ready;if(TR)$("trskip").textContent=list[i].k=="f"?L("⏭ Einheit überspringen","⏭ Skip session"):L("⏭ Pause überspringen","⏭ Skip break");
  const f=wait&&list[i].k=="f";
@@ -712,7 +718,7 @@ function trDraw(){mixSync();mixView();const M=document.querySelector("main").cla
  $("trgo").disabled=other||!TR&&(!!T||mode==2&&!pSel());if(mode==2&&!other&&!mix){if(!TR)$("trhint").textContent=T?"":pSel()?L("Zählt nur ins Projekt.","Counts only toward the project."):L("Wähle unten ein Projekt.","Choose a project below.")}if(house&&!other&&(!TR||!$("trhint").textContent))$("trhint").textContent=L("Zählt separat, nicht zur Fokuszeit.","Counted separately, not as focus time.");if(other)$("trhint").textContent=L("Der Zug im anderen Tab läuft schon.","The train on the other tab is running.");if(!TR&&T)$("trhint").textContent=L("Der andere Timer läuft schon.","The other timer is already running.");
  document.querySelectorAll("[data-tr]").forEach(e=>{e.disabled=!!TR;if(document.activeElement!==e)e.value=(TR&&!TR.c.list?TR.c:own)[e.dataset.tr]});TR=real;mixUI(other,list)}
 $("trskip").onclick=()=>{if(!TR||!ready)return;const list=stops(TR.c),x=list[TR.i];
- if(x.k=="f"){const done=TR.start?Math.min(x.m,Math.floor((Date.now()-TR.start)/6e4)):0;trSave();TR.cut=(TR.cut||0)+x.m-done;
+ if(x.k=="f"){const done=TR.start?Math.min(x.m,Math.floor((Date.now()-TR.start)/6e4)):0;trSave();TR.cut=(TR.cut||0)+x.m-done;if(TR.c.list)(TR.cuts??={})[x.h]=(TR.cuts[x.h]||0)+x.m-done;
   // a skipped session also moves the planned arrival, so it never counts as being early
   if(TR.plan)TR.plan-=x.b-x.a-(TR.start?Math.min(x.b-x.a,Date.now()-TR.start):0)}
  if(TR.start)(TR.bt??={})[TR.i]=TR.start;(TR.et??={})[TR.i]=Date.now();TR.i++;
@@ -805,10 +811,12 @@ setInterval(()=>{const c=$("pclock");if(c&&PR.run)c.textContent=clock(Date.now()
 pLoad();
 // screen stays on; reminder while nothing is running
 let idleFrom=Date.now();
-function idleDraw(){$("keepon").checked=pref("-keepon");$("remind").checked=pref("-remind")}
+function idleDraw(){$("keepon").checked=pref("-keepon");$("remind").checked=pref("-remind");if(document.activeElement!==$("remmin"))$("remmin").value=remMin()}
+function remMin(){let v;try{v=+localStorage.getItem(KEY+"-remmin")}catch(e){}return v>=1?v:5}
+$("remmin").onchange=()=>{const v=Math.min(120,Math.max(1,Math.round(+$("remmin").value)||5));$("remmin").value=v;try{localStorage.setItem(KEY+"-remmin",v)}catch(e){}idleFrom=Date.now()};
 for(const id of["keepon","remind"])$(id).onchange=()=>{try{localStorage.setItem(KEY+"-"+id,$(id).checked?"1":"0")}catch(e){}idleFrom=Date.now();awake()};
 addEventListener("pointerdown",()=>{unlock();awake()});
-setInterval(()=>{if(!pref("-remind")||document.hidden||T||TR||G.t||PR?.run){idleFrom=Date.now();return}if(Date.now()-idleFrom>=3e5){idleFrom=Date.now();ring();navigator.vibrate?.([400,200,400])}},1000);
+setInterval(()=>{if(!pref("-remind")||document.hidden||T||TR||G.t||PR?.run){idleFrom=Date.now();return}if(Date.now()-idleFrom>=remMin()*6e4){idleFrom=Date.now();ring();navigator.vibrate?.([400,200,400])}},1000);
 idleDraw();awake();
 $("mixbtn").onclick=()=>{openView("mixopen");trDraw();todoDraw()};
 $("chorebtn").onclick=()=>{openView("choreopen");todoDraw();trDraw()};
